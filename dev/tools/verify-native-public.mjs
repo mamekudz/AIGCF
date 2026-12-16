@@ -29,12 +29,23 @@ export async function VerifyNativePublic(_context, _docs, _extensionId, _output)
     try {
         await page.goto("https://mamekudz.github.io/Bolo-Orignal-1986/");
         await page.waitForFunction(() => !!window.aiFixture);
+        // Fixture authorization only once; subsequent reloads use the shipping listener.
+        await _context.serviceWorkers()[0].evaluate(async () => {
+            const tab = (await chrome.tabs.query({})).find((_tab) => _tab.url?.startsWith("https://mamekudz.github.io/Bolo-Orignal-1986/"));
+            await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+            await chrome.action.setBadgeText({ tabId: tab.id, text: "ON" });
+            await chrome.storage.session.set({ ["authorized-tab-" + tab.id]: new URL(tab.url).origin });
+        });
         for (const agent of ["native", "native-model"]) {
+        await page.reload();
+        await page.waitForFunction(() => !!window.aiFixture);
+        assert.equal(await page.evaluate(() => window.aiFixture.state().active), false);
         await page.selectOption("#ai-agent", agent);
         const before = await page.evaluate(() => window.aiMetrics().appliedTicks);
         await page.click("#ai-start");
         await page.waitForFunction((_ticks) => window.aiMetrics().appliedTicks > _ticks + 8, before);
         console.log("Public native actions received:", agent);
+        console.log("Authorized reload restored the bridge without automatically starting:", agent);
         for (const cause of ["blur", "visibilitychange"]) {
             await page.evaluate((_cause) => {
                 if (_cause === "blur") window.dispatchEvent(new Event("blur"));

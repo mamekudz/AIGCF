@@ -36,6 +36,7 @@ Einziger Zweck: Verbindung einer ausdrücklich freigegebenen Bolo-Spielseite mit
 | activeTab | Nach dem Klick auf das Symbol die URL des aktuellen Tabs prüfen und zeitlich begrenzten Zugriff erhalten. |
 | scripting | Nach der zusätzlichen Schaltfläche zur Tab-Freigabe die mitgelieferte Nachrichtenbrücke in genau diesen unterstützten Tab einfügen. |
 | nativeMessaging | Den separat installierten lokalen Host starten und strukturierte Beobachtungen/Aktionen austauschen. |
+| storage | Bereits ausdrücklich freigegebene Tab-IDs und ihre Herkunft ausschließlich in `chrome.storage.session` merken, um die Inhaltsbrücke nach Neuladen wiederherzustellen. Kein Sync, keine dauerhafte Speicherung von Spiel- oder Personendaten. |
 
 Keine allgemeinen Host-Berechtigungen, kein automatisches Content-Script im Store-Paket, kein nachgeladener Erweiterungscode. Der lokale Dienst verwendet die mitgelieferten Regeln und öffnet keinen Netzwerkport.
 

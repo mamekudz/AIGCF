@@ -25,6 +25,54 @@ test("native extension accepts only the supported game documents", () => {
 });
 
 const ORIGIN = "chrome-extension://" + "a".repeat(32) + "/";
+test("authorized tabs restore bridges after reload, without granting new tabs or restarting existing bridges", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { runInNewContext } = await import("node:vm");
+    const source = readFileSync(new URL("../pilots/bolo-native/background.mjs", import.meta.url), "utf8").replace(/^import .*;\r?\n/gm, "");
+    let badge = "", present = false, denied = false, injections = 0;
+    const grants = {};
+    const chrome = {
+        storage: { session: {
+            get: async () => ({ ...grants }),
+            set: async (_values) => Object.assign(grants, _values),
+            remove: async (_key) => { delete grants[_key]; }
+        } },
+        action: {
+            getBadgeText: async () => badge,
+            setBadgeText: async (_details) => { badge = _details.text; }
+        },
+        scripting: { executeScript: async (_details) => {
+            if (denied) throw new Error("activeTab revoked");
+            if (_details.func) return [{ result: present }];
+            injections++; present = true; return [{ result: { ready: true } }];
+        } },
+        tabs: { onUpdated: { addListener() {} }, onRemoved: { addListener() {} } },
+        runtime: { onMessage: { addListener() {} }, onConnect: { addListener() {} } }
+    };
+    const context = { chrome, AllowedPage, NativeError, URL };
+    runInNewContext(source + "\nglobalThis.Restore = _RestoreTab; globalThis.Connect = _ConnectTab;", context);
+    const tab = { id: 7, url: "https://mamekudz.github.io/Bolo-Orignal-1986/" };
+    await context.Restore(7, { status: "complete" }, tab);
+    assert.equal(injections, 0, "Unapproved tabs remain untouched");
+    await context.Connect(tab);
+    present = false;
+    // Recreate the worker while retaining Chrome-owned per-tab state.
+    runInNewContext(source + "\nglobalThis.Restore = _RestoreTab;", context);
+    await context.Restore(7, { status: "complete" }, tab);
+    assert.equal(injections, 2);
+    await context.Restore(7, { status: "complete" }, tab);
+    assert.equal(injections, 2, "Duplicate completion must not disconnect an active bridge");
+    await context.Restore(7, { url: "https://example.com/" }, tab);
+    assert.equal(badge, "");
+    present = false;
+    await context.Restore(7, { status: "complete" }, tab);
+    assert.equal(injections, 2, "Returning after leaving the allowed page requires authorization");
+    badge = "ON"; denied = true;
+    grants["authorized-tab-7"] = new URL(tab.url).origin;
+    await context.Restore(7, { status: "complete" }, tab);
+    assert.equal(badge, "", "Revoked Chrome permission clears the stale marker");
+});
+
 function _Frame(_value) {
     const bytes = Buffer.from(JSON.stringify(_value)), header = Buffer.alloc(4);
     header.writeUInt32LE(bytes.length); return Buffer.concat([header, bytes]);

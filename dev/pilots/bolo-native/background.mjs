@@ -1,10 +1,43 @@
 import { AllowedPage } from "./pages.mjs";
 import { NativeError } from "./native-errors.mjs";
 
+// Session storage survives worker suspension, but not a browser restart.
+// Chrome still enforces activeTab for every injection.
+async function _RestoreTab(_tabId, _change, _tab) {
+    const key = "authorized-tab-" + _tabId;
+    const origin = (await chrome.storage.session.get(key))[key];
+    if (!origin) return;
+    if (_change.url && (!AllowedPage(_change.url) || new URL(_change.url).origin !== origin)) {
+        await chrome.storage.session.remove(key);
+        await chrome.action.setBadgeText({ tabId: _tabId, text: "" });
+        return;
+    }
+    if (_change.status !== "complete") return;
+    try {
+        if (!AllowedPage(_tab.url) || new URL(_tab.url).origin !== origin) throw new Error("unsupported_page");
+        const existing = await chrome.scripting.executeScript({
+            target: { tabId: _tabId },
+            func: () => Boolean(globalThis.aigcfNativeBridge)
+        });
+        if (!existing.some((_result) => _result.result)) await _ConnectTab(_tab);
+    } catch {
+        // Navigation may revoke activeTab or close the tab. Never broaden access.
+        await chrome.storage.session.remove(key);
+        await chrome.action.setBadgeText({ tabId: _tabId, text: "" }).catch(() => {});
+    }
+}
+chrome.tabs.onUpdated.addListener((_tabId, _change, _tab) => {
+    void _RestoreTab(_tabId, _change, _tab).catch(() => {});
+});
+chrome.tabs.onRemoved.addListener((_tabId) => {
+    void chrome.storage.session.remove("authorized-tab-" + _tabId);
+});
+
 async function _ConnectTab(_tab) {
     if (!AllowedPage(_tab?.url)) throw new Error("unsupported_page");
     const results = await chrome.scripting.executeScript({ target: { tabId: _tab.id }, files: ["content.js"] });
     if (results.some((_result) => _result.result?.requiresReload)) throw new Error("page_reload_required");
+    await chrome.storage.session.set({ ["authorized-tab-" + _tab.id]: new URL(_tab.url).origin });
     await chrome.action.setBadgeText({ tabId: _tab.id, text: "ON" });
 }
 chrome.runtime.onMessage.addListener((_message, _sender, _reply) => {

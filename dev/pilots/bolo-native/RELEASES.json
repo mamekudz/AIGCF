@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 2,
+        "revision": 2,
+        "info": [
+            "Restore the native bridge after reloading an authorized Bolo tab without automatically starting an agent or broadening site access.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 18:31"
+    },
+    {
+        "main": 0,
+        "minor": 2,
         "revision": 1,
         "info": [
             "Replace stale native tab bridges on explicit reauthorization and explain required page reloads after legacy updates.<context=\"release note\"/>"

@@ -14,7 +14,8 @@ export function PublishNativeBeta() {
     if (Git("status", "--porcelain")) throw new Error("Publish the reviewed source through git:publish first.");
     const commit = Git("rev-parse", "HEAD");
     if (Git("ls-remote", "origin", "refs/heads/main").split(/\s+/)[0] !== commit) throw new Error("GitHub main differs from the local source.");
-    const version = Version(), extensionVersion = CheckExtensionVersion(), tag = "v" + version;
+    const version = Version(), extensionVersion = CheckExtensionVersion();
+    const tag = "v" + version + "-chrome-" + extensionVersion;
     const root = path.join(ROOT, "dist/native-beta", version);
     const prepared = ReadJson(path.join(root, "preparation.json"));
     if (prepared.version !== version || prepared.extensionVersion !== extensionVersion) throw new Error("Beta package version mismatch.");

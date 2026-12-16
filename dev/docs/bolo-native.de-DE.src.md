@@ -146,7 +146,19 @@ Technischer Hintergrund: [Chromiums Windows-UI-Automation](https://developer.chr
 
 Live-Nachprüfung auf Bolo 2.6.0 mit installiertem Dienst 0.17.0 / Erweiterung 0.2.0: drei Regelbot-Starts im Beobachtungsfenster von 4:19 Minuten, vier Modell-Starts in 4:11 Minuten. Die Fenster enthalten Spielenden und Menüzeiten, keine durchgehend aktive KI-Laufzeit. Verbundene Zustände und anschließende manuelle Zustände ohne KI-Fehler beobachtet; mehrfach Highscore-Menü nach Spielende. Keine Konsolenfehler und kein neuer Chrome-Crash. Ein manueller Regelbot-Zustand wurde bei sichtbarem Spielbild beobachtet; der genaue Auslöser dieses einzelnen Stopps wurde nicht erfasst. Dies ist daher kein Nachweis, dass jeder Stopp ausschließlich vom Spielende verursacht wurde. Die Korrektur 0.2.1 ist lokal als Paket vorbereitet und im isolierten Browser getestet, noch nicht in der persönlichen Chrome-Installation geladen oder auf GitHub veröffentlicht.
 
-### Nachprüfung mit lokal geladener Erweiterung 0.2.1
+### Wiederverbindung nach Neuladen ab Erweiterung 0.2.2
+
+Neue Beta-Download-Releases verwenden beide unabhängigen Versionsnummern im Git-Tag, beispielsweise `v0.17.1-chrome-0.2.2`. So kann eine korrigierte Erweiterung mit unverändertem Dienst veröffentlicht werden, ohne ältere Downloadpakete zu überschreiben. `beta:prepare` und `beta:publish` bleiben die vorgesehenen Tasks.
+
+Nach einmaliger Freigabe über das Symbol stellt die Erweiterung beim abgeschlossenen Neuladen desselben Bolo-Tabs die Inhaltsbrücke wieder her. Regelbot oder Modell anschließend wie gewohnt auswählen und starten. Es wird keine KI automatisch gestartet und keine alte Sitzung fortgesetzt. Bestehende Brücken werden beim Ladeereignis nicht ersetzt oder getrennt.
+
+Die Erweiterung merkt Tab-ID und Herkunft nur in `chrome.storage.session`; dafür kommt die Berechtigung `storage` hinzu. Keine zusätzlichen Hostberechtigungen. Die Freigabe überlebt das Ruhen des Hintergrundprozesses, aber keinen Browserneustart. Tab schließen, zu einer nicht unterstützten Seite beziehungsweise anderen Herkunft navigieren oder entzogenes `activeTab` beenden die Wiederverbindungsfreigabe. Dann erneut ausdrücklich freigeben. Nach einem Erweiterungsupdate ebenfalls einmal neu freigeben.
+
+Lokale Prüfung: Wiederherstellung ohne vorherige Freigabe ausgeschlossen, wiederholte Ladeereignisse ohne Sitzungstrennung, Hintergrundprozess-Neustart, fremde Navigation und verweigerte Skriptausführung geprüft. Der isolierte Browsertest lädt den öffentlichen Adapter für beide Agenten neu, ohne statische Inhaltsbrücke für dessen Herkunft; danach werden echte Native-Aktionen angewendet. Pause, Fortsetzen und manuelle Übernahme bleiben geprüft.
+
+Live-Nachprüfung: Die vorhandene entpackte Chrome-Erweiterung lokal auf 0.2.2 neu geladen, Bolo 2.6.1 auf GitHub Pages einmal freigegeben. Nach zwei getrennten Seitenneuladungen konnten Regelbot und Modell jeweils ohne weitere Symbolleistenfreigabe verbinden. Beide Agenten pausiert, erneut gestartet und manuell übernommen. Dienst blieb 0.17.1. Keine Store-Einreichung und keine GitHub-Veröffentlichung dieser Korrektur.
+
+### Historischer Prüfstand 0.2.1
 
 Chrome zeigte nach dem Neuladen der vorhandenen entpackten Erweiterung die Version 0.2.1. Auf der öffentlichen Bolo-Seite 2.6.0 wurden nativer Regelbot und natives Modell mit dem installierten Dienst 0.17.0 erneut verbunden; Start, Pause, erneuter Start und manuelle Übernahme funktionierten bei beiden. Ein beobachteter Modellstopp führte zur Bestenliste nach Spielende. Der vorher beobachtete manuelle Stopp bei laufendem Spielfeld ließ sich in dieser Nachprüfung nicht eindeutig reproduzieren und bleibt ungeklärt. Keine Aussage über eine behobene Ursache ableiten.
 
