@@ -4,6 +4,7 @@ import { BrowserAgent } from "/src/browser-agent.mjs";
 import { Gate } from "/src/gate.mjs";
 import { contract } from "/src/contract.mjs";
 import { Observe, ValidateAction, ACTION_SCHEMA } from "./profile.mjs";
+import { NativeWorker } from "/pilot/page-worker.mjs";
 import { Trans } from "./i18x.mjs";
 
 const TEXT = await (await fetch("/pilot/text.json?locale=" + encodeURIComponent(navigator.language))).json();
@@ -18,7 +19,8 @@ const CONTEXT = CANVAS.getContext("2d");
 const FRAME = CONTEXT.createImageData(640, 400);
 const STEP_SCHEMA = { ...ACTION_SCHEMA, properties: { ...ACTION_SCHEMA.properties, ticks: { const: 1 } } };
 const GATE = new Gate(contract({ title: "Bolo pilot", prefix: "bolo", step: "Advance one pilot tick.", inputs: { type: "array", items: STEP_SCHEMA, minItems: 1, maxItems: 1 } }).registry);
-const BOT = new BrowserAgent({ worker: () => new Worker("/pilot/worker.mjs", { type: "module" }), validate: ValidateAction });
+let nativeState = "disconnected";
+const BOT = new BrowserAgent({ lateAction: "remaining", worker: () => _Element("transport").value === "native" ? new NativeWorker({ onState: (_state) => { nativeState = _state; _Element("connection").textContent = _Text("native_" + _state); } }) : new Worker("/pilot/worker.mjs", { type: "module" }), validate: ValidateAction });
 let game, profile, active = false, previous = performance.now(), accumulated = 0, clockGaps = 0;
 let manualX = 0, manualY = 0, lastAction = null, journal = [], session = 0;
 const KEYS = new Set();
@@ -42,6 +44,7 @@ function _Reset() {
 }
 function _Request() {
     if (BOT.state !== "running") return;
+    if (_Element("transport").value === "native" && nativeState !== "ready") return;
     GATE.authorize("observe", { id: String(session) }, "research", GATE.epoch);
     BOT.Request(Observe(game));
 }
@@ -99,6 +102,7 @@ function _Tick(_time) {
     } catch (_error) { BOT.error = _error.message; _Release(); active = false; }
     requestAnimationFrame(_Tick);
 }
+_Element("transport").onchange = () => _Release();
 _Element("start").onclick = _Start;
 _Element("pause").onclick = () => _Release(true);
 _Element("stop").onclick = () => _Release();

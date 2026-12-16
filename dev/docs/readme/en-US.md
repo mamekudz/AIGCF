@@ -99,7 +99,7 @@ Internal concepts remain separate from the public export. The `private:prepare` 
 Since 0.8.0, Bolo and OxydClassics use the local AIGCF package dependency. Shared course evaluation, leaderboards, heatmaps and multiplayer workflows have been migrated into the framework. Adapters and private host configuration remain in the games. Bolo's published GitHub Pages edition offers a local browser rule-based bot with manual takeover. [Installation, package boundaries and acceptance checks](dev/docs/integration.de-DE.src.md).
 
 
-[Bolo 2.4.1 on GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/) offers the rule bot and the experimental `counterfactual-classifier-001` model. Both run locally on the CPU. The model was trained offline and does not learn during play. On eight fresh test seeds it averages 1,262.5 points, compared with 437.5 for its predecessor and 1,437.5 for the rule bot. Ball rescue remains unreliable; see the training report for details and limitations.
+[Bolo on GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/) offers the rule bot and the experimental `counterfactual-classifier-001` model. Both run locally on the CPU. The model was trained offline and does not learn during play. On eight fresh test seeds it averages 1,262.5 points, compared with 437.5 for its predecessor and 1,437.5 for the rule bot. Ball rescue remains unreliable; see the training report for details and limitations.
 
 NAS backup uses `MU_NAS_BACKUP` or `target` from `.local/backup.json`. `npx gulp backup:check` previews the incremental backup without writing files; `npx gulp backup:nas` performs it. Additional destination files are retained. Dependencies, `.local`, runtime data and temporary outputs are excluded. The local NAS address does not belong in the public repository.
 
@@ -112,3 +112,17 @@ The designation applies to this repository's development tasks, not to the game 
 Requirements: Node.js 22 or later, Git and `npm ci`; NAS backup additionally requires Windows/Robocopy and `MU_NAS_BACKUP` or `.local/backup.json` with `target`. Without the dashboard: `npx gulp releases`, `npx gulp backup:check`, `npx gulp backup:nas`. The CLI prints the release history as text. Backup is incremental and retains additional destination files; `backup:check` does not write.
 
 Checked on December 16, 2026 with AIGCF 0.14.1, gulp-mu-gulp-api 0.9.0, µGulp Internal 4.2.0 and Node.js 22.19.0 on Windows in the Cursor/Grok Build host and CLI: release output, NAS preview and backup. A missing NAS target is rejected with a configuration hint; project tests cover this failure. No claim about other operating systems or hosts. Maintainer self-declaration under the [µGulp Ready requirements](https://microgulp.dev/en/ready/).
+
+## Local Chrome Native Messaging pilot
+
+Since development version 0.15.0, the local Bolo pilot can run the reference rule bot in a separate Node process. A Manifest V3 extension connects the explicitly enabled game tab through Native Messaging. Browser workers remain available. Start, pause, abort, manual takeover and disconnections were verified locally with an isolated Edge/Chromium profile. The original prototype was also installed and operated through the toolbar in Chrome 143 on Windows. [Setup, architecture and limitations](dev/docs/bolo-native.de-DE.src.md).
+
+## Installable Chrome beta
+
+The **0.1.0** Chrome extension has its own release history. The **0.16.0** Windows x64 service includes its Node runtime and needs no project checkout. Both packages are available from the [GitHub beta downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.0). For now, load the unpacked extension in Chrome developer mode; nothing has been submitted to the Chrome Web Store.
+
+Extract the service ZIP, run `Install.cmd`, and enter the extension ID shown in the popup. Then open [Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/), enable the tab through the extension toolbar, select the local service, and start. Pause, the B shortcut and manual takeover remain available. The native service initially contains the reference rule bot, with no online learning. The existing browser agents remain independently usable.
+
+[Installation and local verification](dev/docs/bolo-native.de-DE.src.md) · [Privacy](dev/docs/chrome-privacy.de-DE.src.md)
+
+Publication sequence: `git:publish`, then `beta:prepare`, followed explicitly by `beta:publish`. The last task checks the source commit, versions and checksums, uploads to a GitHub draft, and publishes the prerelease only after verifying the uploaded hashes. It does not submit anything to the Chrome Web Store.

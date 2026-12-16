@@ -43,8 +43,9 @@ export async function PilotFiles(_reference = process.env.AIGCF_BOLO_ROOT) {
     for (const asset of ASSETS) files.set("/reference/" + asset, _Reference("../bolo-1986/docs/" + asset));
     files.set("/pilot/provenance.json", JSON.stringify(hashes));
     for (const file of ["index.html", "style.css", "app.mjs", "profile.mjs", "worker.mjs"]) files.set("/pilot/" + file, readFileSync(path.join(ROOT, "dev/pilots/bolo", file)));
+    files.set("/pilot/page-worker.mjs", readFileSync(path.join(ROOT, "dev/pilots/bolo-native/page-worker.mjs")));
     files.set("/", files.get("/pilot/index.html"));
-    for (const file of ["browser-agent.mjs", "gate.mjs", "contract.mjs", "validation.mjs", "protocol-version.mjs"]) files.set("/src/" + file, readFileSync(path.join(ROOT, "src", file)));
+    for (const file of ["browser-agent.mjs", "native-agent.mjs", "gate.mjs", "contract.mjs", "validation.mjs", "protocol-version.mjs"]) files.set("/src/" + file, readFileSync(path.join(ROOT, "src", file)));
     files.set("/assets/logo.svg", readFileSync(path.join(ROOT, "assets/logo.svg")));
     files.set("/pilot/i18x.mjs", readFileSync(path.join(ROOT, "node_modules/gulp-mu-gulp-api/src/i18x-engine.mjs")));
     return files;

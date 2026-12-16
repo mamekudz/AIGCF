@@ -1,3 +1,5 @@
+import { PrepareNativeBeta } from "./dev/tools/native-beta.mjs";
+import { PublishNativeBeta } from "./dev/tools/native-release.mjs";
 import { ServeBoloPilot, StopBoloPilot } from "./dev/tools/bolo-pilot.mjs";
 import { PreparePrivateGit, PublishPrivateGit } from "./dev/tools/private-git.mjs";
 import { LogAccordion } from "gulp-mu-gulp-api";
@@ -32,7 +34,7 @@ async function GitStatus() {
 }
 async function Build() { await Exclusive(BuildProject); }
 async function Check() { CheckProject(); }
-async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
+async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-native.test.mjs", "dev/tests/extension-version.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
 async function PilotServe() { await ServeBoloPilot(); }
 async function PilotStop() { await StopBoloPilot(); }
 async function Serve() { await ServeDocs(); }
@@ -45,6 +47,8 @@ async function I18xCheck() { CheckI18x(); }
 async function I18xExtract() { await Exclusive(ExtractI18x); }
 async function DocumentationDiff() { DocsDiff(); }
 async function DocumentationBuild() { await Exclusive(BuildDocs); }
+async function NativeBeta() { await Exclusive(PrepareNativeBeta); }
+async function NativePublish() { await Exclusive(PublishNativeBeta); }
 async function Export() { await Exclusive(ExportPublic); }
 async function ExportCheck() { VerifyExport(); }
 async function GitPrepare() { await Exclusive(PrepareGit); }
@@ -81,6 +85,8 @@ for (const [task, name, group, label, description, writes] of [
     [I18xExtract, "i18x:extract", DOCUMENTATION, 'Extract translation report<context="µDisplayName"/>'.i18xRegister(), 'Use the existing i18x parser to write a local report without changing translations.<context="µDescription"/>'.i18xRegister(), true],
     [DocumentationDiff, "docs:diff", DOCUMENTATION, 'Show documentation changes<context="µDisplayName"/>'.i18xRegister(), 'Compare German sources with the last translated baselines.<context="µDescription"/>'.i18xRegister()],
     [DocumentationBuild, "docs:build", DOCUMENTATION, 'Build documentation<context="µDisplayName"/>'.i18xRegister(), 'Assemble the README and convert existing Word language editions.<context="µDescription"/>'.i18xRegister(), true],
+    [NativeBeta, "beta:prepare", PUBLICATION, 'Prepare Chrome beta<context="µDisplayName"/>'.i18xRegister(), 'Build the extension ZIP and standalone Windows service without submitting or publishing.<context="µDescription"/>'.i18xRegister(), true],
+    [NativePublish, "beta:publish", PUBLICATION, 'Publish GitHub beta downloads<context="µDisplayName"/>'.i18xRegister(), 'Upload verified beta packages to the published source commit and verify GitHub asset checksums.<context="µDescription"/>'.i18xRegister(), true],
     [Export, "export", PUBLICATION, 'Create public package<context="µDisplayName"/>'.i18xRegister(), 'Export approved files and verify their hashes.<context="µDescription"/>'.i18xRegister(), true],
     [ExportCheck, "export:check", PUBLICATION, 'Verify public package<context="µDisplayName"/>'.i18xRegister(), 'Reject unexpected files and mismatched hashes.<context="µDescription"/>'.i18xRegister()],
     [GitPrepare, "git:prepare", PUBLICATION, 'Prepare Git publication<context="µDisplayName"/>'.i18xRegister(), 'Check the exact repository and public package without staging or pushing.<context="µDescription"/>'.i18xRegister(), true],
@@ -100,7 +106,7 @@ for (const [task, name, group, label, description, writes] of [
     if (writes) task.µExecutionConcurrency = false;
 }
 
-export { Info as info, Releases as releases, GitStatus as "git:status", Build as build, Check as check, Test as test, Serve as serve, Stop as stop,
+export { NativeBeta as "beta:prepare", NativePublish as "beta:publish", Info as info, Releases as releases, GitStatus as "git:status", Build as build, Check as check, Test as test, Serve as serve, Stop as stop,
     Dependencies as "check:dependencies", Clean as clean, Backup as "backup:nas", I18xCheck as "i18x:check", I18xExtract as "i18x:extract",
     DocumentationDiff as "docs:diff", DocumentationBuild as "docs:build", Export as "export", ExportCheck as "export:check",
     GitPrepare as "git:prepare", GitPublish as "git:publish", ServerPrepare as "server:prepare", ServerInspect as "server:status",

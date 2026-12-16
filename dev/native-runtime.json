@@ -1,0 +1,9 @@
+{
+    "version": "22.19.0",
+    "platform": "win-x64",
+    "sha256": "995a3fb3cefad590cd3f4b321532a4b9582fb9c6575320ed2e3e894caac3e362",
+    "source": "https://nodejs.org/dist/v22.19.0/win-x64/node.exe",
+    "checksums": "https://nodejs.org/dist/v22.19.0/SHASUMS256.txt",
+    "license": "licenses/node-v22.19.0.LICENSE",
+    "licenseSha256": "e991d81497a85bb24fc6bffae0a3637a6accd6c6bc5ce1f2c5698bd555cf9d49"
+}

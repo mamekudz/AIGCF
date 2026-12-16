@@ -30,3 +30,9 @@ Historical publishing contracts, commissioned artwork/music, translations and
 external contributions must be checked before relicensing or commercial reuse.
 Do not treat an absent license file as evidence of ownership. No third-party
 component is relicensed by the addition of the root LICENSE.
+
+## Standalone Windows native service beta
+
+The optional installer bundles the unmodified Node.js 22.19.0 Windows x64 runtime. Its complete license and bundled dependency notices are in `licenses/node-v22.19.0.LICENSE` in the source repository and `runtime/LICENSE` inside the installed payload. Official origin and checksums are recorded in `dev/native-runtime.json`. Node.js is not included in the Chrome extension ZIP.
+
+The native Bolo reference rule function is extracted from Bolo; its source hash and extraction boundary are recorded in `dev/pilots/bolo-native/provenance.json`. No Bolo engine, game assets or trained weights are bundled with the native service.

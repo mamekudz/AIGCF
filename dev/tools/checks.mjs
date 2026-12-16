@@ -4,8 +4,10 @@ import path from "node:path";
 import { ROOT, LOCALES, ReadJson, Version, Files, Run, Write, Git, PublicFiles, CheckTool } from "./core.mjs";
 import { CheckDocs, BuildDocs } from "./docs.mjs";
 import { BuildPython, CheckPython } from "./python.mjs";
+import { CheckExtensionVersion } from "./extension-version.mjs";
 
 export function CheckVersions() {
+    CheckExtensionVersion();
     const releases = ReadJson("RELEASES.json");
     if (!Array.isArray(releases) || !releases.length) throw new Error('RELEASES.json must contain a nonempty array.<context="build message"/>'.i18xTrans());
     let previous = [Infinity, Infinity, Infinity];

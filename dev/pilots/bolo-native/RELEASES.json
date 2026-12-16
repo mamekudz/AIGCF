@@ -1,0 +1,11 @@
+[
+    {
+        "main": 0,
+        "minor": 1,
+        "revision": 0,
+        "info": [
+            "Prepare the initial Chrome extension beta with toolbar controls, local service diagnostics and explicit Bolo tab access.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:12"
+    }
+]

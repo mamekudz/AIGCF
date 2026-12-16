@@ -37,7 +37,7 @@ export class BrowserAgent {
                 this.action = { ...structuredClone(reply.action), atTick: pending.tick };
             } catch (_error) { this.error = _error.message; this.Stop(); }
         };
-        this.worker.onerror = () => { if (generation === this.generation) { this.error = "worker_failed"; this.Stop(); } };
+        this.worker.onerror = (_event) => { if (generation === this.generation) { this.error = _event?.message || "worker_failed"; this.Stop(); } };
     }
 
     Request(_observation) {

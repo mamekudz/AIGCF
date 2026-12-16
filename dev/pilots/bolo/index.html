@@ -8,9 +8,12 @@
 <label><span data-text="seed"></span><input id="seed" type="number" min="0" max="4294967295" value="7"></label>
 <button id="new" data-text="reset"></button>
 </section>
+<label><span data-text="transport"></span><select id="transport"><option value="browser" data-text="browserTransport"></option><option value="native" data-text="nativeTransport"></option></select></label>
+<p data-text="nativeHint"></p>
 <label class="permission"><input id="allow" type="checkbox"><span data-text="permission"></span></label>
 <p class="disclosure" data-text="disclosure"></p>
 <section class="controls"><button id="start" data-text="start" disabled></button><button id="pause" data-text="pause" disabled></button><button id="stop" data-text="stop" disabled></button><button id="download" data-text="download"></button></section>
+<p id="connection" role="status"></p>
 <p id="status" role="status" aria-live="polite"></p>
 <canvas width="640" height="400" tabindex="0"></canvas>
 <p data-text="manual"></p><p data-text="pauseHint"></p>

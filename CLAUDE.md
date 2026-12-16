@@ -43,7 +43,7 @@ Programmtexte mit englischer Quellsprache sind von der deutsch gepflegten Dokume
 
 ## Versionierung
 
-- Einzige zentrale Pflegequelle: `RELEASES.json` im Projektstamm, exakt diese Schreibweise. Oberste Ebene Array, neueste Version an Index 0. `main`, `minor`, `revision` sind nichtnegative Ganzzahlen; `info` ist ein nichtleeres Array vollständiger en-US-Phrasen mit `<context="release note"/>`.
+- Zentrale Pflegequelle für das Framework und den lokalen Dienst: `RELEASES.json` im Projektstamm, exakt diese Schreibweise. Oberste Ebene Array, neueste Version an Index 0. `main`, `minor`, `revision` sind nichtnegative Ganzzahlen; `info` ist ein nichtleeres Array vollständiger en-US-Phrasen mit `<context="release note"/>`.
 - Neue Funktionen erhöhen `minor`, reine Korrekturen `revision`; wesentliche inkompatible Änderungen begründen eine neue Hauptversion. Bei wesentlichen Änderungen Version und Release-Notizen im selben Arbeitsschritt aktualisieren.
 - `date` (`YYYY-MM-DD HH:mm`, Ortszeit Europe/Berlin) erst bei tatsächlicher Veröffentlichung setzen. `commit` oder `commits` nur mit echten, im Repository auflösbaren Git-Bezügen ergänzen.
 - Die historischen Zeitangaben bis 0.14.1 wurden aus dem jeweils ersten Git-Commit mit dem betreffenden Release-Eintrag rekonstruiert. Gemeinsam eingecheckte Zwischenstände teilen sich dessen Zeitpunkt; dies belegt keine getrennten Veröffentlichungen.
@@ -124,3 +124,23 @@ eingeräumte Rechte erhalten. Vor kommerzieller Relizenzierung Rechtekette prüf
 - Gezieltes Nachtraining ab 0.12.0: Verlustfenster dürfen ausschließlich die Offline-Auswahl und Gewichtung beeinflussen, nicht Modellmerkmale. Reine Lehrerabfragen in `query-only`-Aufnahmen nicht als ausgeführte Rettungen bezeichnen. Bei paralleler Spielentwicklung einen eingefrorenen lokalen `AIGCF_BOLO_DOCS`-Stand für Aufnahme und Vergleich verwenden.
 
 - Gegenproben ab 0.14.0: Alternative Aktionen nur in isolierten Kopien der Originalphysik mit identischem Zufallszustand vergleichen. Den begrenzten Horizont ausweisen. Modell- und Checkpointauswahl ausschließlich anhand getrennter Validierung vor dem Test einfrieren. Schema 3 benötigt aktuelle Schlägerbewegung, Reibung und Gravitation. Die gelernte Manöverauswahl enthält einen eingefrorenen Vorgänger und feste Kandidaten; keine Gegenproben oder Lernschritte in der Browserlaufzeit.
+
+## Native-Messaging-Pilot ab 0.15.0
+
+- Der lokale Bolo-Pilot bietet optional einen nativen Regelbot-Prozess. Installation und Grenzen: `dev/docs/bolo-native.de-DE.src.md`. Browser-Worker bleibt Standard; veröffentlichte Spiele bleiben unverändert.
+- Native Messaging transportiert das Pilotprofil `bolo-tracking-observation/1`. Bestehende Gate-Freigaben und BrowserAgent-Aktionsfristen weiterverwenden.
+- Keine Ports öffnen, beliebige Befehle entgegennehmen oder lokale Pfade über Seiten-Nachrichten auswählen. Host nur für eine explizite Erweiterungs-ID registrieren. stdout ausschließlich für binär gerahmte JSON-Nachrichten.
+- Vorbereitung schreibt nur `.local/bolo-native`. Tests dürfen eine zuvor nicht vorhandene Testregistrierung anlegen und müssen sie anschließend entfernen. Kein produktives Browserprofil verändern.
+
+## Unabhängige Chrome-Versionierung
+
+- Die Chrome-Erweiterung hat eine eigene Pflegequelle `dev/pilots/bolo-native/RELEASES.json` und beginnt unabhängig vom Framework mit `0.1.0`. Neueste Version zuerst; gleiche Eintragsstruktur, i18x-Release-Notizen und Veröffentlichungszeit mit Uhrzeit wie im Stamm.
+- `manifest.json.version` muss dieser eigenen Historie entsprechen. `check` und `beta:prepare` prüfen das. Framework-Änderungen allein erhöhen die Erweiterungsversion nicht; Änderungen an der ausgelieferten Erweiterung schon.
+- Framework-/Dienstversion, Erweiterungsversion und Native-Messaging-Protokollversion getrennt halten. Die Beta-Metadaten dokumentieren beide Produktversionen. Kein Veröffentlichungsdatum für eine lediglich vorbereitete Beta setzen.
+
+## Installierbare Native-Beta ab 0.16.0
+
+- Dienstpaket und Store-Erweiterung separat bauen: `beta:prepare`. Anleitung und Grenzen in `dev/docs/bolo-native.de-DE.src.md`; Store-Unterlagen in `dev/docs/chrome-store-beta.de-DE.src.md`. Kein Store-Upload oder Einreichen durch den Build.
+- Der Dienst enthält die fixierte Node-Laufzeit mit Herstellerprüfsumme und vollständiger Lizenz. Runtime-Updates nur mit neuer Herkunfts-/Hashprüfung. Die Erweiterung enthält keine Node-Binaries.
+- Der öffentliche Bolo-Adapter bietet den nativen Dienst optional; Regelbot und Modell im Browser erhalten. Das native Pilotprofil bleibt spielbezogen.
+- Native-Browsertests verwenden ein isoliertes Edge-Profil und eine vorher nicht vorhandene temporäre Edge-Registrierung. Die bestehende Chrome-Installation nicht überschreiben. Allgemeine Tests und Beta-Tests sequenziell ausführen, da die Exportprüfung `dist/` erneuert.

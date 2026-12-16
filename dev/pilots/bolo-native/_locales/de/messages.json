@@ -1,0 +1,56 @@
+{
+    "name": {
+        "message": "AIGCF Lokale KI Beta"
+    },
+    "description": {
+        "message": "Verbindet Bolo nach ausdrücklicher Tabfreigabe mit einem lokalen KI-Dienst."
+    },
+    "subtitle": {
+        "message": "Lokale Spiele-KI · Beta"
+    },
+    "intro": {
+        "message": "Verbinde die gerade geöffnete Bolo-Spielseite."
+    },
+    "enable": {
+        "message": "Für diesen Tab freigeben"
+    },
+    "check": {
+        "message": "Lokalen Dienst prüfen"
+    },
+    "initial": {
+        "message": "Nicht verbunden. Dein Spiel bleibt unter manueller Kontrolle."
+    },
+    "hint": {
+        "message": "Nach der Freigabe in Bolo den lokalen Dienst wählen und den Bot starten. Pause und manuelle Übernahme bleiben jederzeit möglich."
+    },
+    "setup": {
+        "message": "Installation und Erweiterungs-ID"
+    },
+    "installer": {
+        "message": "Der Windows-Dienstinstaller benötigt diese Erweiterungs-ID:"
+    },
+    "help": {
+        "message": "Installationshilfe und Datenschutz"
+    },
+    "enabled": {
+        "message": "Tab freigegeben. In Bolo den lokalen Dienst wählen und starten."
+    },
+    "unsupported": {
+        "message": "Öffne Bolo 1986 auf mamekudz.github.io oder den lokalen Piloten."
+    },
+    "failed": {
+        "message": "Verbindung fehlgeschlagen. Seite neu laden und erneut freigeben."
+    },
+    "connecting": {
+        "message": "Lokaler Dienst wird geprüft…"
+    },
+    "missing": {
+        "message": "Lokaler Dienst nicht erreichbar. Für die unten angezeigte Erweiterungs-ID installieren und erneut prüfen."
+    },
+    "ready": {
+        "message": "Lokaler Dienst bereit. Agent: Referenz-Regelbot (kein Online-Lernen)."
+    },
+    "incompatible": {
+        "message": "Inkompatibler Dienst. Dienst und Erweiterung gemeinsam aktualisieren."
+    }
+}

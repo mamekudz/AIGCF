@@ -1,6 +1,24 @@
 [
     {
         "main": 0,
+        "minor": 16,
+        "revision": 0,
+        "info": [
+            "Prepare a standalone Windows native AI service, explicit connection diagnostics, the public Bolo adapter and Chrome Web Store beta artifacts.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:12"
+    },
+    {
+        "main": 0,
+        "minor": 15,
+        "revision": 0,
+        "info": [
+            "Add an opt-in Bolo Native Messaging pilot with a local agent host, bounded messages and control release on disconnect.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:12"
+    },
+    {
+        "main": 0,
         "minor": 14,
         "revision": 1,
         "info": [

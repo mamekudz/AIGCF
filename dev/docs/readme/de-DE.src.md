@@ -98,7 +98,7 @@ Interne Konzepte bleiben vom öffentlichen Export getrennt. Die Tasks `private:p
 
 Ab 0.8.0 verwenden Bolo und OxydClassics die lokale AIGCF-Paketabhängigkeit. Gemeinsame Kursauswertung, Ranglisten, Heatmaps und Mehrspielerabläufe sind zentral übernommen. Adapter und private Hostkonfiguration bleiben in den Spielen. Bolos veröffentlichte GitHub-Pages-Fassung bietet einen lokalen Browser-Regelbot mit manueller Übernahme. [Installation, Paketgrenzen und Abnahme](dev/docs/integration.de-DE.src.md).
 
-In [Bolo 2.4.1 auf GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/) sind Regelbot und das experimentelle Modell `counterfactual-classifier-001` auswählbar. Beide rechnen lokal auf der CPU. Das Modell wurde offline trainiert und lernt während der Partie nicht weiter. Auf acht neuen Test-Seeds erreicht es im Mittel 1.262,5 Punkte gegenüber 437,5 beim Vorgänger und 1.437,5 beim Regelbot. Die Ballrettung bleibt unzuverlässig; Details und Grenzen stehen im Trainingsbericht.
+In [Bolo auf GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/) sind Regelbot und das experimentelle Modell `counterfactual-classifier-001` auswählbar. Beide rechnen lokal auf der CPU. Das Modell wurde offline trainiert und lernt während der Partie nicht weiter. Auf acht neuen Test-Seeds erreicht es im Mittel 1.262,5 Punkte gegenüber 437,5 beim Vorgänger und 1.437,5 beim Regelbot. Die Ballrettung bleibt unzuverlässig; Details und Grenzen stehen im Trainingsbericht.
 
 Die NAS-Sicherung verwendet `MU_NAS_BACKUP` oder `target` aus `.local/backup.json`. `npx gulp backup:check` zeigt den inkrementellen Sicherungslauf ohne Schreibzugriff; `npx gulp backup:nas` führt ihn aus. Zusätzliche Zieldateien bleiben erhalten. Abhängigkeiten, `.local`, Laufzeitdaten und temporäre Ausgaben werden ausgeschlossen. Die lokale NAS-Adresse gehört nicht in das öffentliche Repository.
 
@@ -111,3 +111,17 @@ Die Kennzeichnung bezieht sich auf die Entwicklungsaufgaben dieses Repositorys, 
 Voraussetzungen: Node.js ab 22, Git und `npm ci`; für die NAS-Sicherung zusätzlich Windows/Robocopy sowie `MU_NAS_BACKUP` oder `.local/backup.json` mit `target`. Ohne Dashboard: `npx gulp releases`, `npx gulp backup:check`, `npx gulp backup:nas`. Die CLI gibt die Release-Historie als Text aus. Die Sicherung ist inkrementell und löscht keine zusätzlichen Zieldateien; `backup:check` schreibt nicht.
 
 Geprüft am 16.12.2026 mit AIGCF 0.14.1, gulp-mu-gulp-api 0.9.0, µGulp Internal 4.2.0 und Node.js 22.19.0 unter Windows im Cursor/Grok-Build-Host und auf der CLI: Release-Ausgabe, NAS-Vorschau und NAS-Sicherung. Ein fehlendes NAS-Ziel wird mit einem Konfigurationshinweis abgewiesen; Projektprüfungen decken diesen Fehlerfall ab. Keine Aussage über andere Betriebssysteme oder Hosts. Selbsterklärung nach den [µGulp-Ready-Anforderungen](https://microgulp.dev/de/ready/).
+
+## Lokaler Chrome-Native-Messaging-Pilot
+
+Ab Entwicklungsstand 0.15.0 kann der lokale Bolo-Pilot den Referenz-Regelbot optional in einem separaten Node-Prozess ausführen. Eine Manifest-V3-Erweiterung verbindet die ausdrücklich freigegebene lokale Spielseite über Native Messaging mit diesem Dienst. Browser-Worker bleibt Standard. Start, Pause, Abbruch, manuelle Übernahme und Verbindungsfehler sind lokal geprüft; der automatisierte Browsernachweis verwendet ein isoliertes Edge/Chromium-Profil mit vorab freigegebener Testseite. Zusätzlich sind die echte Installation, Symbolleistenfreigabe und Steuerung in Chrome 143 unter Windows geprüft. [Einrichtung, Architektur und Grenzen](dev/docs/bolo-native.de-DE.src.md).
+
+## Installierbare Chrome-Beta
+
+Die Chrome-Erweiterung **0.1.0** hat eine eigene Versionshistorie. Der lokale Windows-x64-Dienst **0.16.0** enthält seine Node-Laufzeit und benötigt keinen Projektcheckout. Beide Pakete liegen bei den [GitHub-Beta-Downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.0). Die Erweiterung wird vorerst entpackt im Chrome-Entwicklermodus geladen; noch keine Chrome-Web-Store-Einreichung.
+
+Dienst-ZIP entpacken, `Install.cmd` starten und die Erweiterungs-ID aus dem Popup eingeben. Danach in [Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/) den Tab über das Erweiterungssymbol freigeben, „Lokaler Dienst“ auswählen und starten. Pause, Taste B und manuelle Übernahme bleiben verfügbar. Der native Dienst enthält zunächst den Referenz-Regelbot, kein Online-Lernen. Die bisherigen Browser-Agenten bleiben unabhängig davon nutzbar.
+
+[Installation und lokale Abnahme](dev/docs/bolo-native.de-DE.src.md) · [Datenschutz](dev/docs/chrome-privacy.de-DE.src.md)
+
+Veröffentlichungsablauf: `git:publish`, danach `beta:prepare` und ausdrücklich `beta:publish`. Der letzte Task prüft Quellcommit, Versionen und Prüfsummen, lädt zuerst in einen GitHub-Entwurf hoch und schaltet erst nach erfolgreicher Hashprüfung die Vorabversion frei. Er reicht nichts im Chrome Web Store ein.

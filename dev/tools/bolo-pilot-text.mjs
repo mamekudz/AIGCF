@@ -1,6 +1,19 @@
 import "./core.mjs";
 
 export const PILOT_TEXT = {
+    native_disconnected: 'Local service disconnected. You can start again.<context="pilot"/>'.i18xRegister(),
+    native_connecting: 'Connecting to the local AI service...<context="pilot"/>'.i18xRegister(),
+    native_ready: 'Local service connected: reference rule bot.<context="pilot"/>'.i18xRegister(),
+    native_host_missing: 'Install the local service for this extension ID, then try again.<context="pilot"/>'.i18xRegister(),
+    native_host_disconnected: 'Local service disconnected. Control returned to you.<context="pilot"/>'.i18xRegister(),
+    native_extension_unavailable: 'Enable this tab in the AIGCF extension, then try again.<context="pilot"/>'.i18xRegister(),
+    native_host_timeout: 'The local service did not respond. Check it in the extension.<context="pilot"/>'.i18xRegister(),
+    native_protocol_mismatch: 'Update the local service and extension together.<context="pilot"/>'.i18xRegister(),
+    native_invalid_request: 'The service rejected this request.<context="pilot"/>'.i18xRegister(),
+    transport: 'Agent runtime<context="pilot"/>'.i18xRegister(),
+    browserTransport: 'Browser worker<context="pilot"/>'.i18xRegister(),
+    nativeTransport: 'Local service via Chrome extension<context="pilot"/>'.i18xRegister(),
+    nativeHint: 'For the local service, install the native pilot and click its extension toolbar button for this tab before starting.<context="pilot"/>'.i18xRegister(),
     title: 'Bolo 1986 · Browser agent pilot<context="pilot"/>'.i18xRegister(),
     subtitle: 'Frozen tracking rules · local worker · no model training<context="pilot"/>'.i18xRegister(),
     permission: 'Allow the research pilot to read ball motion and paddle position.<context="pilot"/>'.i18xRegister(),

@@ -1,4 +1,4 @@
-import { validateValue } from "/src/gate.mjs";
+import { validateValue } from "../../../src/gate.mjs";
 
 const NUMBER = { type: "number" };
 const _Object = (_properties) => ({ type: "object", properties: _properties, required: Object.keys(_properties), additionalProperties: false });

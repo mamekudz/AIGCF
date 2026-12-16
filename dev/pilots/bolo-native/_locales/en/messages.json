@@ -1,0 +1,56 @@
+{
+    "name": {
+        "message": "AIGCF Local AI Beta"
+    },
+    "description": {
+        "message": "Connect Bolo to a local AI service with explicit tab permission."
+    },
+    "subtitle": {
+        "message": "Local game AI · Beta"
+    },
+    "intro": {
+        "message": "Connect the Bolo page you are currently viewing."
+    },
+    "enable": {
+        "message": "Enable for this tab"
+    },
+    "check": {
+        "message": "Check local service"
+    },
+    "initial": {
+        "message": "Not connected. Your game stays under manual control."
+    },
+    "hint": {
+        "message": "After enabling, select Local service in Bolo and start the bot. Pause or take over at any time."
+    },
+    "setup": {
+        "message": "Installation and extension ID"
+    },
+    "installer": {
+        "message": "The Windows service installer needs this extension ID:"
+    },
+    "help": {
+        "message": "Installation help and privacy"
+    },
+    "enabled": {
+        "message": "Tab enabled. Select the local service in Bolo, then start."
+    },
+    "unsupported": {
+        "message": "Open Bolo 1986 on mamekudz.github.io or the local pilot."
+    },
+    "failed": {
+        "message": "Connection failed. Reload the page and enable it again."
+    },
+    "connecting": {
+        "message": "Checking the local service…"
+    },
+    "missing": {
+        "message": "Local service unavailable. Install it for the extension ID shown below, then check again."
+    },
+    "ready": {
+        "message": "Local service ready. Agent: reference rule bot (no online learning)."
+    },
+    "incompatible": {
+        "message": "Incompatible service. Update the service and extension together."
+    }
+}
