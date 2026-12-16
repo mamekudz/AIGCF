@@ -1,17 +1,17 @@
 # Chrome-Web-Store-Beta – vorbereitete Einreichung
 
-Status: lokal vorbereitet, **nicht hochgeladen und nicht eingereicht**.
-GitHub-Beta: Erweiterung 0.2.3 mit optionaler Fokusdiagnose und AIGCF/Windows-Dienst 0.17.1. Beide Versionsquellen bleiben getrennt. Noch keine Chrome-Web-Store-Einreichung.
+Status: Store-Entwurf angelegt (ID `ljfhomialieanjhfopfnflmddemldlhe`), **zur Überprüfung eingereicht**. Erweiterung 0.2.4 aktualisiert die Produktbeschreibung; Laufzeit und unterstützte Seiten bleiben unverändert.
+GitHub-Beta: Erweiterung 0.2.4 mit optionaler Fokusdiagnose und AIGCF/Windows-Dienst 0.17.1. Beide Versionsquellen bleiben getrennt. Die Einreichung wurde am 16.12.2026 durch die vom Benutzer gezeigte Store-Bestätigung belegt; eine Freigabe ist noch nicht bestätigt.
 
 ## Store-Eintrag
 
 Name: **AIGCF Local AI Beta**
 
-Kurzbeschreibung: Verbindet Bolo nach ausdrücklicher Tab-Freigabe mit einem lokalen KI-Dienst.
+Kurzbeschreibung: Verbindet Spiele mit AIGCF-Anbindung mit lokaler KI. Erster unterstützter Pilot: Bolo 1986.
 
 Beschreibung für den Store:
 
-Lass einen lokalen Agenten Bolo 1986 spielen. Gib die Spielseite über das Erweiterungssymbol frei, wähle im Spiel den lokalen Dienst und starte. Pause und manuelle Übernahme stehen jederzeit zur Verfügung.
+Verbinde Spiele mit AIGCF-Anbindung mit einem lokalen KI-Dienst. Diese Beta unterstützt zunächst Bolo 1986 als ersten Piloten. Gib die Spielseite über das Erweiterungssymbol frei, wähle im Spiel den lokalen Dienst und starte. Pause und manuelle Übernahme stehen jederzeit zur Verfügung.
 
 Diese Windows-x64-Beta benötigt zusätzlich das separat installierte AIGCF-Dienstpaket. Es enthält seine Laufzeit; Node.js und ein Projektcheckout sind nicht erforderlich. Das Popup prüft die Verbindung und zeigt die Erweiterungs-ID für die Installation an.
 
@@ -21,7 +21,7 @@ Spielbeobachtungen werden ausschließlich auf diesem Computer verarbeitet. Keine
 
 Englischer Beschreibungsvorschlag:
 
-Connect Bolo 1986 to an AI agent running on your own computer. Explicitly enable the current game tab, select the local service in Bolo, and start. Pause or take over manually at any time.
+Connect games with AIGCF integration to an AI agent running on your own computer. This beta currently supports Bolo 1986 as its first pilot. Explicitly enable the current game tab, select the local service in Bolo, and start. Pause or take over manually at any time.
 
 This Windows x64 beta requires the separate AIGCF native service package. Its runtime is included; no Node.js installation or project checkout is required. The popup checks connectivity and displays your extension ID.
 
@@ -29,7 +29,7 @@ Choose a reference rule bot or an offline-trained model; neither learns during p
 
 ## Zweck und Berechtigungen
 
-Einziger Zweck: Verbindung einer ausdrücklich freigegebenen Bolo-Spielseite mit dem lokalen AIGCF-Agenten.
+Einziger Zweck: Verbindung ausdrücklich freigegebener Spiele mit AIGCF-Anbindung mit einem lokalen KI-Dienst. Derzeit ist Bolo 1986 der erste unterstützte Pilot; die Erweiterung akzeptiert weiterhin ausschließlich die bisherigen Bolo-Adressen.
 
 | Berechtigung | Konkrete Verwendung |
 | --- | --- |
@@ -55,15 +55,12 @@ Datenschutzerklärung: chrome-privacy.de-DE.src.md. Im Dashboard die tatsächlic
 
 npm run beta:prepare erzeugt die getrennten Erweiterungs- und Dienst-ZIPs, Prüfsummen und preparation.json mit beiden Versionsnummern. Nur aigcf-chrome-beta.zip ist das spätere Store-Uploadpaket. Das Node-Binary gehört ausschließlich zum separat verteilten Dienst. Die Erweiterung enthält ihr 128-Pixel-Symbol. Die Browserprüfung erzeugt echte Bedienungsaufnahmen für die Store-Materialien. Testaufnahmen nicht als Aufnahme einer bereits live veröffentlichten Version darstellen.
 
-## Vor der späteren Einreichung noch erforderlich
+## Veröffentlichungsstand und nächste Prüfung
 
-- Bereits erfüllt: öffentlicher Bolo-Adapter. Beta-Downloads mit Diagnose- und Datenschutzstand: https://github.com/mamekudz/AIGCF/releases/tag/v0.17.1-chrome-0.2.3.
-- Eintrag im gewünschten Chrome-Entwicklerkonto anlegen; die dabei zugewiesene Store-ID mit der nativen Installation prüfen. Keine ID erfinden.
-- Öffentlich erreichbare Datenschutz- und Hilfeseiten bereitstellen, deren URLs im Store hinterlegen; Texte und Berechtigungsangaben auf den dann ausgelieferten Stand prüfen.
-- Sichtbarkeit/Testerkreis für die Beta im Dashboard festlegen.
-- Abschließende Bedienprüfung mit der tatsächlich vom Store zugewiesenen ID.
-
-Das Paket wurde nicht an Google übermittelt. Ein bestehender lokaler Entwicklermodus-Eintrag hat eine andere ID als ein späterer Store-Eintrag.
+- GitHub-Beta: https://github.com/mamekudz/AIGCF/releases/tag/v0.17.1-chrome-0.2.4.
+- Store-Beschreibung auf Deutsch und Englisch, Berechtigungsbegründungen, Datenschutzlink und Prüfanleitung sind hinterlegt. Bilder und Publisher-Kontaktbestätigung wurden durch den Benutzer ergänzt.
+- Die Store-Einreichung ist bestätigt; die endgültige Freigabe und Installation aus dem Store stehen aus. Der Benutzer meldete den Upload von 0.2.4; die Versionsanzeige der eingereichten Fassung wurde anschließend nicht unabhängig geprüft.
+- Nach Freigabe die Store-Installation und Native-Messaging-Verbindung mit der Store-ID `ljfhomialieanjhfopfnflmddemldlhe` prüfen. Ein lokaler Entwicklermodus-Eintrag besitzt eine andere ID.
 
 ## Offizielle Referenzen
 

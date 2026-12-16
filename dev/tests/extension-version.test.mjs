@@ -5,7 +5,7 @@ import { CheckExtensionVersion } from "../tools/extension-version.mjs";
 const RELEASE = { main: 0, minor: 1, revision: 0, info: ['Initial beta.<context="release note"/>'] };
 
 test("extension version is independent and matches its own manifest", () => {
-    assert.equal(CheckExtensionVersion(), "0.2.3");
+    assert.equal(CheckExtensionVersion(), "0.2.4");
     assert.equal(CheckExtensionVersion([RELEASE], { version: "0.1.0" }), "0.1.0");
     assert.throws(() => CheckExtensionVersion([RELEASE], { version: "0.16.0" }), /mismatch/);
 });

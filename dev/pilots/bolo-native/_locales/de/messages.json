@@ -1,19 +1,27 @@
 {
-    "diagnosticTitle": { "message": "Fokusdiagnose" },
-    "diagnosticHint": { "message": "Optional, nur für diese Browsersitzung: maximal 100 Zeit-, Fokus-, Tab- und Verbindungsereignisse. Keine URLs, Seitentexte oder Spielaktionen. Ausschalten löscht das Protokoll. Das Öffnen dieses Popups kann selbst eine Fokuspause auslösen." },
-    "diagnosticEnable": { "message": "Lokale Diagnose aktivieren" },
-    "diagnosticRefresh": { "message": "Diagnose anzeigen" },
+    "diagnosticTitle": {
+        "message": "Fokusdiagnose"
+    },
+    "diagnosticHint": {
+        "message": "Optional, nur für diese Browsersitzung: maximal 100 Zeit-, Fokus-, Tab- und Verbindungsereignisse. Keine URLs, Seitentexte oder Spielaktionen. Ausschalten löscht das Protokoll. Das Öffnen dieses Popups kann selbst eine Fokuspause auslösen."
+    },
+    "diagnosticEnable": {
+        "message": "Lokale Diagnose aktivieren"
+    },
+    "diagnosticRefresh": {
+        "message": "Diagnose anzeigen"
+    },
     "name": {
         "message": "AIGCF Lokale KI Beta"
     },
     "description": {
-        "message": "Verbindet Bolo nach ausdrücklicher Tabfreigabe mit einem lokalen KI-Dienst."
+        "message": "Verbindet Spiele mit AIGCF-Anbindung mit lokaler KI. Erster unterstützter Pilot: Bolo 1986."
     },
     "subtitle": {
         "message": "Lokale Spiele-KI · Beta"
     },
     "intro": {
-        "message": "Verbinde die gerade geöffnete Bolo-Spielseite."
+        "message": "Verbinde ein Spiel mit AIGCF-Anbindung. Diese Beta unterstützt Bolo 1986 als ersten Piloten."
     },
     "enable": {
         "message": "Für diesen Tab freigeben"
@@ -25,7 +33,7 @@
         "message": "Nicht verbunden. Dein Spiel bleibt unter manueller Kontrolle."
     },
     "hint": {
-        "message": "Nach der Freigabe in Bolo den lokalen Dienst wählen und den Bot starten. Pause und manuelle Übernahme bleiben jederzeit möglich."
+        "message": "Nach der Freigabe im Spiel den lokalen Dienst wählen und den Agenten starten. Pause und manuelle Übernahme bleiben jederzeit möglich."
     },
     "setup": {
         "message": "Installation und Erweiterungs-ID"
@@ -37,10 +45,10 @@
         "message": "Installationshilfe und Datenschutz"
     },
     "enabled": {
-        "message": "Tab freigegeben. In Bolo den lokalen Dienst wählen und starten."
+        "message": "Tab freigegeben. Im Spiel den lokalen Dienst wählen und starten."
     },
     "unsupported": {
-        "message": "Öffne Bolo 1986 auf mamekudz.github.io oder den lokalen Piloten."
+        "message": "Diese Beta unterstützt derzeit Bolo 1986 als ersten AIGCF-Piloten. Öffne die öffentliche Bolo-Seite oder den lokalen Piloten."
     },
     "failed": {
         "message": "Verbindung fehlgeschlagen. Seite neu laden und erneut freigeben."
@@ -70,6 +78,6 @@
         "message": "Der lokale Dienst hat die Verbindung vor der Bereitschaft getrennt. Installation prüfen und erneut versuchen."
     },
     "reload": {
-        "message": "Die Erweiterung wurde aktualisiert. Bolo einmal neu laden und diesen Tab erneut freigeben."
+        "message": "Die Erweiterung wurde aktualisiert. Das Spiel einmal neu laden und diesen Tab erneut freigeben."
     }
 }

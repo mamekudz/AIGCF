@@ -39,14 +39,14 @@ export function PublishNativeBeta() {
         "",
         "Download and extract both ZIPs. Load the extension unpacked in Chrome developer mode. Run Install.cmd from the Windows service ZIP and enter the extension ID shown in its popup.",
         "The Windows x64 service includes its runtime. No Node.js installation or project checkout is required.",
-        "Open Bolo, enable the tab through the extension toolbar, select the local service, and start. Pause and manual takeover remain available.",
+        "Connect games with AIGCF integration to local AI. Bolo 1986 is the first supported pilot. Open Bolo, enable the tab through the extension toolbar, select the local service, and start. Pause and manual takeover remain available.",
         "Choose the local reference rule bot or the offline-trained experimental Bolo model. Both run on the CPU; neither learns during play. Existing browser agents remain available.",
         "",
         "Bolo: https://mamekudz.github.io/Bolo-Orignal-1986/",
         "Installation: https://github.com/" + REPOSITORY + "/blob/" + tag + "/dev/docs/bolo-native.de-DE.src.md",
         "Privacy: https://github.com/" + REPOSITORY + "/blob/" + tag + "/dev/docs/chrome-privacy.de-DE.src.md",
         "",
-        "Unsigned Windows beta. Verify SHA256SUMS.txt. No Chrome Web Store submission has been made.",
+        "Unsigned Windows beta. Verify SHA256SUMS.txt. Chrome Web Store submission status is documented in dev/docs/chrome-store-beta.de-DE.src.md; GitHub publication does not imply Store approval.",
         "Source commit: " + commit
     ].join("\n");
     Write(".local/beta-release-notes.md", notes + "\n");

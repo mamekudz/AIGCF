@@ -1,19 +1,27 @@
 {
-    "diagnosticTitle": { "message": "Focus diagnostics" },
-    "diagnosticHint": { "message": "Optional, for this browser session only: up to 100 timestamp, focus, tab and connection events. No URLs, page text or game actions. Turning this off clears the log. Opening this popup can itself cause a focus pause." },
-    "diagnosticEnable": { "message": "Enable local diagnostics" },
-    "diagnosticRefresh": { "message": "Show diagnostics" },
+    "diagnosticTitle": {
+        "message": "Focus diagnostics"
+    },
+    "diagnosticHint": {
+        "message": "Optional, for this browser session only: up to 100 timestamp, focus, tab and connection events. No URLs, page text or game actions. Turning this off clears the log. Opening this popup can itself cause a focus pause."
+    },
+    "diagnosticEnable": {
+        "message": "Enable local diagnostics"
+    },
+    "diagnosticRefresh": {
+        "message": "Show diagnostics"
+    },
     "name": {
         "message": "AIGCF Local AI Beta"
     },
     "description": {
-        "message": "Connect Bolo to a local AI service with explicit tab permission."
+        "message": "Connect games with AIGCF integration to local AI. First supported pilot: Bolo 1986."
     },
     "subtitle": {
         "message": "Local game AI · Beta"
     },
     "intro": {
-        "message": "Connect the Bolo page you are currently viewing."
+        "message": "Connect a game with AIGCF integration. This beta supports Bolo 1986 as its first pilot."
     },
     "enable": {
         "message": "Enable for this tab"
@@ -25,7 +33,7 @@
         "message": "Not connected. Your game stays under manual control."
     },
     "hint": {
-        "message": "After enabling, select Local service in Bolo and start the bot. Pause or take over at any time."
+        "message": "After enabling, select the local service in the game and start the agent. Pause or take over at any time."
     },
     "setup": {
         "message": "Installation and extension ID"
@@ -37,10 +45,10 @@
         "message": "Installation help and privacy"
     },
     "enabled": {
-        "message": "Tab enabled. Select the local service in Bolo, then start."
+        "message": "Tab enabled. Select the local service in the game, then start."
     },
     "unsupported": {
-        "message": "Open Bolo 1986 on mamekudz.github.io or the local pilot."
+        "message": "This beta currently supports Bolo 1986 as its first AIGCF pilot. Open the public Bolo page or the local pilot."
     },
     "failed": {
         "message": "Connection failed. Reload the page and enable it again."
@@ -70,6 +78,6 @@
         "message": "The local service disconnected before it was ready. Verify the installation and try again."
     },
     "reload": {
-        "message": "The extension was updated. Reload Bolo once, then enable this tab again."
+        "message": "The extension was updated. Reload the game once, then enable this tab again."
     }
 }

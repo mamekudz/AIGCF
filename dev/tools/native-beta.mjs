@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { ROOT, Files, Version, Run, ReadJson } from "./core.mjs";
@@ -16,6 +16,14 @@ const PAYLOAD_FILES = [
     "dev/pilots/bolo-native/host.mjs", "dev/pilots/bolo-native/rules.mjs", "dev/pilots/bolo-native/provenance.json",
     "LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md", "AI_POLICY.json", "TDM_POLICY.md"
 ];
+
+export function CreateNativeArchive(_folder, _archive) {
+    // Explicit root entries avoid the ./ prefix rejected by the store importer.
+    Run("tar", ["-a", "-cf", _archive, "-C", _folder, ...readdirSync(_folder).sort()]);
+    const entries = Run("tar", ["-tf", _archive]).trim().split(/\r?\n/);
+    if (entries.some((_entry) => _entry.startsWith("./") || _entry.includes("\\"))) throw new Error("invalid_archive_paths");
+    if (existsSync(path.join(_folder, "manifest.json")) && !entries.includes("manifest.json")) throw new Error("missing_root_manifest");
+}
 
 export function PrepareNativeBeta() {
     if (process.platform !== "win32" || process.arch !== "x64") throw new Error('Prepare this beta on Windows x64.<context="build message"/>'.i18xTrans());
@@ -47,7 +55,7 @@ export function PrepareNativeBeta() {
     writeFileSync(path.join(service, "Install.cmd"), '@echo off\r\npowershell.exe -NoProfile -File "%~dp0install.ps1"\r\npause\r\n');
     writeFileSync(path.join(service, "Uninstall.cmd"), '@echo off\r\npowershell.exe -NoProfile -File "%~dp0install.ps1" -Action Uninstall\r\npause\r\n');
     writeFileSync(path.join(service, "README.txt"), "AIGCF local AI beta " + version + "\r\nExtract all files, then run Install.cmd. Enter the ID shown in the Chrome extension popup.\r\nNo Node.js installation or project checkout is needed. The service is started only by Chrome.\r\nInstall.ps1 also supports -Action Verify, Repair, Rollback and Uninstall. No global execution policy is changed.\r\nUnsigned evaluation package. Review LICENSE and runtime/LICENSE. Selectable rule bot or offline-trained experimental model; no online learning.\r\n");
-    for (const [folder, name] of [[extension, "aigcf-chrome-beta.zip"], [service, "aigcf-native-windows-x64.zip"]]) Run("tar", ["-a", "-cf", path.join(root, name), "-C", folder, "."]);
+    for (const [folder, name] of [[extension, "aigcf-chrome-beta.zip"], [service, "aigcf-native-windows-x64.zip"]]) CreateNativeArchive(folder, path.join(root, name));
     const artifacts = ["aigcf-chrome-beta.zip", "aigcf-native-windows-x64.zip"].map((_name) => ({ name: _name, sha256: HASH(readFileSync(path.join(root, _name))) }));
     writeFileSync(path.join(root, "SHA256SUMS.txt"), artifacts.map((_entry) => _entry.sha256 + "  " + _entry.name).join("\n") + "\n");
     writeFileSync(path.join(root, "preparation.json"), JSON.stringify({ version, extensionVersion, serviceVersion: version, submitted: false, storeId: null, artifacts, extensionFiles: EXTENSION_FILES, nativeAgent: "tracking-1" }, null, 4) + "\n");

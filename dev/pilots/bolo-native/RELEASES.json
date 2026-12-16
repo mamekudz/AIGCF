@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 2,
+        "revision": 4,
+        "info": [
+            "Describe AIGCF-enabled games as the extension purpose and Bolo 1986 as the first supported pilot.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 20:07"
+    },
+    {
+        "main": 0,
+        "minor": 2,
         "revision": 3,
         "info": [
             "Add opt-in session-only focus diagnostics to correlate browser focus, tab changes and native connection events.<context=\"release note\"/>"
