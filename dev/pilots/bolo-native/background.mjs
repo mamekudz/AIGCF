@@ -3,7 +3,8 @@ import { NativeError } from "./native-errors.mjs";
 
 async function _ConnectTab(_tab) {
     if (!AllowedPage(_tab?.url)) throw new Error("unsupported_page");
-    await chrome.scripting.executeScript({ target: { tabId: _tab.id }, files: ["content.js"] });
+    const results = await chrome.scripting.executeScript({ target: { tabId: _tab.id }, files: ["content.js"] });
+    if (results.some((_result) => _result.result?.requiresReload)) throw new Error("page_reload_required");
     await chrome.action.setBadgeText({ tabId: _tab.id, text: "ON" });
 }
 chrome.runtime.onMessage.addListener((_message, _sender, _reply) => {
@@ -11,7 +12,7 @@ chrome.runtime.onMessage.addListener((_message, _sender, _reply) => {
     chrome.tabs.query({ active: true, currentWindow: true }).then(async ([_tab]) => {
         await _ConnectTab(_tab);
         _reply({ ok: true });
-    }).catch((_error) => _reply({ error: _error.message === "unsupported_page" ? "unsupported_page" : "connection_failed" }));
+    }).catch((_error) => _reply({ error: ["unsupported_page", "page_reload_required"].includes(_error.message) ? _error.message : "connection_failed" }));
     return true;
 });
 chrome.runtime.onConnect.addListener((_port) => {

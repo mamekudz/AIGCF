@@ -64,5 +64,8 @@
     },
     "host_disconnected": {
         "message": "Der lokale Dienst hat die Verbindung vor der Bereitschaft getrennt. Installation prüfen und erneut versuchen."
+    },
+    "reload": {
+        "message": "Die Erweiterung wurde aktualisiert. Bolo einmal neu laden und diesen Tab erneut freigeben."
     }
 }

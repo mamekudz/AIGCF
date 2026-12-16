@@ -9,7 +9,7 @@ const STATUS = document.getElementById("status");
 document.getElementById("enable").onclick = async () => {
     try {
         const result = await chrome.runtime.sendMessage({ type: "enable-tab" });
-        STATUS.textContent = TEXT(result?.ok ? "enabled" : result?.error === "unsupported_page" ? "unsupported" : "failed");
+        STATUS.textContent = TEXT(result?.ok ? "enabled" : result?.error === "unsupported_page" ? "unsupported" : result?.error === "page_reload_required" ? "reload" : "failed");
     } catch { STATUS.textContent = TEXT("failed"); }
 };
 document.getElementById("check").onclick = () => {

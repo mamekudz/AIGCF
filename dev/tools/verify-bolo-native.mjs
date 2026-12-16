@@ -18,6 +18,8 @@ const id = [...createHash("sha256").update(key).digest().subarray(0, 16)].flatMa
 const manifest = JSON.parse(readFileSync(root + "/dev/pilots/bolo-native/manifest.json"));
 manifest.key = key.toString("base64");
 // Only the isolated test fixture pre-grants the loopback document; shipping extension uses toolbar activeTab.
+// Only the isolated test extension receives an exact fixture origin for reinjection checks.
+manifest.host_permissions = ["https://mamekudz.github.io/Bolo-Orignal-1986/*"];
 manifest.content_scripts = [{ matches: ["http://127.0.0.1/*", "https://mamekudz.github.io/Bolo-Orignal-1986/*"], js: ["content.js"] }];
 writeFileSync(directory + "/manifest.json", JSON.stringify(manifest));
 for (const name of EXTENSION_FILES.filter(name => name !== "manifest.json")) {

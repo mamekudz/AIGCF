@@ -35,6 +35,29 @@ export async function VerifyNativePublic(_context, _docs, _extensionId, _output)
         await page.click("#ai-start");
         await page.waitForFunction((_ticks) => window.aiMetrics().appliedTicks > _ticks + 8, before);
         console.log("Public native actions received:", agent);
+        for (const cause of ["blur", "visibilitychange"]) {
+            await page.evaluate((_cause) => {
+                if (_cause === "blur") window.dispatchEvent(new Event("blur"));
+                else {
+                    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+                    document.dispatchEvent(new Event("visibilitychange"));
+                }
+            }, cause);
+            assert.equal(await page.evaluate(() => window.aiFixture.state().active), false);
+            assert.match(await page.textContent("#ai-stop-reason"), cause === "blur" ? /lost focus|Fokus verloren/ : /tab was hidden|Spieltab ausgeblendet/);
+            const stoppedTicks = await page.evaluate(() => window.aiMetrics().appliedTicks);
+            await page.evaluate(() => {
+                delete document.hidden;
+                window.dispatchEvent(new Event("focus"));
+                document.dispatchEvent(new Event("visibilitychange"));
+            });
+            await page.waitForTimeout(150);
+            assert.equal(await page.evaluate(() => window.aiMetrics().appliedTicks), stoppedTicks);
+            assert.equal(await page.evaluate(() => window.aiFixture.state().active), false);
+            await page.click("#ai-start");
+            await page.waitForFunction((_ticks) => window.aiMetrics().appliedTicks > _ticks, stoppedTicks);
+        }
+        console.log("Simulated focus/visibility events pause and require explicit restart:", agent);
         assert.match(await page.textContent("#ai-connection"), /connected|verbunden/i);
         assert.equal(await page.evaluate(() => window.aiFixture.state().assisted), true);
         await page.click("#ai-pause");
@@ -50,6 +73,15 @@ export async function VerifyNativePublic(_context, _docs, _extensionId, _output)
         await page.evaluate(() => document.querySelector("canvas").dispatchEvent(new MouseEvent("mousemove", { movementX: 12, movementY: -4 })));
         await page.waitForFunction((_x) => window.aiFixture.state().x !== _x, x);
         assert.equal(await page.evaluate(() => window.aiFixture.state().active), false);
+        await page.click("#ai-start");
+        await page.waitForFunction(() => /connected|verbunden/i.test(document.querySelector("#ai-connection").textContent));
+        const worker = _context.serviceWorkers()[0];
+        await worker.evaluate(async () => {
+            const tabs = await chrome.tabs.query({});
+            const tab = tabs.find((_tab) => _tab.url?.startsWith("https://mamekudz.github.io/Bolo-Orignal-1986/"));
+            await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+        });
+        await page.waitForFunction(() => !window.aiFixture.state().active);
         await page.click("#ai-start");
         await page.waitForFunction(() => document.querySelector("#ai-connection").textContent.match(/connected|verbunden/i));
         await page.screenshot({ path: path.join(_output, "bolo-native.png") });

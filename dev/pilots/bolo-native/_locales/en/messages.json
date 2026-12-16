@@ -64,5 +64,8 @@
     },
     "host_disconnected": {
         "message": "The local service disconnected before it was ready. Verify the installation and try again."
+    },
+    "reload": {
+        "message": "The extension was updated. Reload Bolo once, then enable this tab again."
     }
 }

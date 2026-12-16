@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.17.0",
+    "version": "0.17.1",
     "private": true,
     "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",

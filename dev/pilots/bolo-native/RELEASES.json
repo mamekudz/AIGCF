@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 2,
+        "revision": 1,
+        "info": [
+            "Replace stale native tab bridges on explicit reauthorization and explain required page reloads after legacy updates.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 17:42"
+    },
+    {
+        "main": 0,
+        "minor": 2,
         "revision": 0,
         "info": [
             "Negotiate rule bot or trained model sessions with the local Bolo service.<context=\"release note\"/>"

@@ -93,3 +93,70 @@ test("native host rejects foreign origin, malformed handshake and oversized fram
         assert.equal((await host.exited)[0], 3);
     } finally { if (host.child.exitCode === null) host.child.kill(); }
 });
+
+
+test("tab bridge reinjection replaces old listeners and reports legacy update state", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { runInNewContext } = await import("node:vm");
+    const source = readFileSync(new URL("../pilots/bolo-native/content.js", import.meta.url), "utf8");
+    function _Fixture() {
+        const listeners = new Map(), ports = [], messages = [];
+        const window = {
+            addEventListener(_type, _listener) { if (!listeners.has(_type)) listeners.set(_type, new Set()); listeners.get(_type).add(_listener); },
+            removeEventListener(_type, _listener) { listeners.get(_type)?.delete(_listener); },
+            postMessage(_message) { messages.push(_message); }
+        };
+        const context = { window, location: { origin: "https://mamekudz.github.io" }, chrome: { runtime: {
+            connect() {
+                const port = { onMessage: { addListener(_listener) { this.listener = _listener; } },
+                    onDisconnect: { addListener(_listener) { this.listener = _listener; } },
+                    postMessage(_message) { this.sent = _message; }, disconnect() { this.closed = true; this.onDisconnect.listener?.(); } };
+                ports.push(port); return port;
+            }
+        } } };
+        function Open() { for (const listener of listeners.get("message") || []) listener({ source: window, origin: context.location.origin,
+            data: { source: "aigcf-native-page", channel: "test", type: "open", request: { agent: "model" } } }); }
+        return { context, listeners, ports, messages, Open };
+    }
+    const fixture = _Fixture();
+    runInNewContext(source, fixture.context); fixture.Open();
+    assert.equal(fixture.ports.length, 1);
+    assert.equal(fixture.ports[0].sent.agent, "model");
+    runInNewContext(source, fixture.context);
+    assert.equal(fixture.ports[0].closed, true);
+    assert.equal(fixture.listeners.get("message").size, 1);
+    fixture.Open();
+    assert.equal(fixture.ports.length, 2);
+    fixture.ports[0].onMessage.listener({ type: "connection", error: "host_disconnected" });
+    assert.equal(fixture.messages.length, 1, "stale ports must not report errors into the new session");
+    assert.equal(fixture.messages[0].error, "host_disconnected", "reinjection immediately releases the old session");
+    fixture.ports[1].onMessage.listener({ type: "connection", state: "ready" });
+    assert.equal(fixture.messages.at(-1).state, "ready");
+    const legacy = _Fixture(); legacy.context.aigcfNativePilotInstalled = true;
+    assert.equal(runInNewContext(source, legacy.context).requiresReload, true);
+    assert.equal(legacy.ports.length, 0);
+});
+
+
+test("both native agents sustain 10000 sequential framed requests", { timeout: 60000 }, async () => {
+    for (const agent of ["rule", "model"]) {
+        const host = _Host();
+        try {
+            host.child.stdin.write(_Frame({ type: "hello", protocol: "aigcf-bolo-native/1", agent }));
+            assert.equal((await host.reply()).type, "ready");
+            const observation = { schema: agent === "model" ? "bolo-counterfactual/3" : "bolo-tracking-observation/1", tick: 0,
+                ball: { x: 300, y: 200, vx: 4, vy: -2 }, paddle: { x: 320, y: 300 } };
+            if (agent === "model") Object.assign(observation, { clearance: [96,80,40,60,30,10,5,50],
+                stall: { ballStillTicks: 0, noProgressTicks: 0, blocked: false }, motion: { vx: 2, vy: -1, friction: 0.9, gravityX: 0, gravityY: 0 } });
+            for (let id = 1; id <= 10000; id++) {
+                observation.tick = id * 4;
+                host.child.stdin.write(_Frame({ id, generation: 1, observation }));
+                const reply = await host.reply();
+                assert.equal(reply.id, id); assert.equal(reply.generation, 1);
+                assert.equal(reply.action.ticks, 4);
+                assert.ok(Number.isInteger(reply.action.dx) && Math.abs(reply.action.dx) <= 16);
+            }
+            host.child.stdin.end(); assert.equal((await host.exited)[0], 0);
+        } finally { if (host.child.exitCode === null) host.child.kill(); }
+    }
+});
