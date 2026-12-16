@@ -1,6 +1,6 @@
 // Worker-compatible page transport. No engine, Node or extension APIs are required here.
 export class NativeWorker {
-    constructor({ onState: _onState = () => {} } = {}) {
+    constructor({ agent: _agent = "rule", onState: _onState = () => {} } = {}) {
         this.channel = crypto.randomUUID();
         this.closed = false;
         this.onState = _onState;
@@ -36,7 +36,7 @@ export class NativeWorker {
             this.onState(this.error);
             this.onerror?.({ message: this.error });
         }, 900);
-        this.Send("open");
+        this.Send("open", { agent: _agent });
     }
 
     Send(_type, _request) {

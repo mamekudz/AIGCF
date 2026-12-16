@@ -1,0 +1,7 @@
+{
+    "experiment": "counterfactual-classifier-001",
+    "sha256": "898b82ce5b270389ff29b585cda08ea0ea38b0c46ba6bb2c2335283862e111d2",
+    "featureSchema": "bolo-counterfactual/3",
+    "method": "offline counterfactual-supervised maneuver selection",
+    "productionReady": false
+}

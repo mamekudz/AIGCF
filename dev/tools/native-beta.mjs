@@ -10,6 +10,8 @@ export const EXTENSION_FILES = [
     "_locales/en/messages.json", "_locales/de/messages.json", "icons/16.png", "icons/32.png", "icons/48.png", "icons/128.png"
 ];
 const PAYLOAD_FILES = [
+    "dev/pilots/bolo-native/model.json", "dev/pilots/bolo-native/model-provenance.json", "dev/pilots/bolo-native/model-profile.mjs",
+    "dev/pilots/bolo-learning/policy.mjs", "dev/pilots/bolo-learning/observation.mjs",
     "src/gate.mjs", "src/validation.mjs", "dev/pilots/bolo/profile.mjs",
     "dev/pilots/bolo-native/host.mjs", "dev/pilots/bolo-native/rules.mjs", "dev/pilots/bolo-native/provenance.json",
     "LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md", "AI_POLICY.json", "TDM_POLICY.md"
@@ -17,6 +19,8 @@ const PAYLOAD_FILES = [
 
 export function PrepareNativeBeta() {
     if (process.platform !== "win32" || process.arch !== "x64") throw new Error('Prepare this beta on Windows x64.<context="build message"/>'.i18xTrans());
+    const model = ReadJson("dev/pilots/bolo-native/model-provenance.json");
+    if (HASH(readFileSync(path.join(ROOT, "dev/pilots/bolo-native/model.json"))) !== model.sha256) throw new Error("model_digest_mismatch");
     const runtime = ReadJson("dev/native-runtime.json");
     const executable = process.env.AIGCF_NATIVE_NODE || process.execPath;
     if (HASH(readFileSync(executable)) !== runtime.sha256) throw new Error('The native runtime differs from its pinned official checksum.<context="build message"/>'.i18xTrans());
@@ -42,7 +46,7 @@ export function PrepareNativeBeta() {
     writeFileSync(path.join(service, "bundle-manifest.json"), JSON.stringify({ product: "AIGCF.NativeService", version, runtime, files }, null, 4) + "\n");
     writeFileSync(path.join(service, "Install.cmd"), '@echo off\r\npowershell.exe -NoProfile -File "%~dp0install.ps1"\r\npause\r\n');
     writeFileSync(path.join(service, "Uninstall.cmd"), '@echo off\r\npowershell.exe -NoProfile -File "%~dp0install.ps1" -Action Uninstall\r\npause\r\n');
-    writeFileSync(path.join(service, "README.txt"), "AIGCF local AI beta " + version + "\r\nExtract all files, then run Install.cmd. Enter the ID shown in the Chrome extension popup.\r\nNo Node.js installation or project checkout is needed. The service is started only by Chrome.\r\nInstall.ps1 also supports -Action Verify, Repair, Rollback and Uninstall. No global execution policy is changed.\r\nUnsigned evaluation package. Review LICENSE and runtime/LICENSE. Rule bot only; no online learning.\r\n");
+    writeFileSync(path.join(service, "README.txt"), "AIGCF local AI beta " + version + "\r\nExtract all files, then run Install.cmd. Enter the ID shown in the Chrome extension popup.\r\nNo Node.js installation or project checkout is needed. The service is started only by Chrome.\r\nInstall.ps1 also supports -Action Verify, Repair, Rollback and Uninstall. No global execution policy is changed.\r\nUnsigned evaluation package. Review LICENSE and runtime/LICENSE. Selectable rule bot or offline-trained experimental model; no online learning.\r\n");
     for (const [folder, name] of [[extension, "aigcf-chrome-beta.zip"], [service, "aigcf-native-windows-x64.zip"]]) Run("tar", ["-a", "-cf", path.join(root, name), "-C", folder, "."]);
     const artifacts = ["aigcf-chrome-beta.zip", "aigcf-native-windows-x64.zip"].map((_name) => ({ name: _name, sha256: HASH(readFileSync(path.join(root, _name))) }));
     writeFileSync(path.join(root, "SHA256SUMS.txt"), artifacts.map((_entry) => _entry.sha256 + "  " + _entry.name).join("\n") + "\n");

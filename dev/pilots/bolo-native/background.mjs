@@ -18,7 +18,7 @@ chrome.runtime.onConnect.addListener((_port) => {
     const sender = _port.sender;
     if (_port.name !== "aigcf-bolo-native/1" || sender?.id !== chrome.runtime.id || sender.frameId !== 0 || !sender.tab || !AllowedPage(sender.url)) { _port.disconnect(); return; }
     const native = chrome.runtime.connectNative("org.aigcf.bolo_pilot");
-    let ready = false, pending = null, closed = false;
+    let ready = false, pending = null, closed = false, selected = null;
     function _Close(_error) {
         if (closed) return;
         closed = true;
@@ -33,7 +33,7 @@ chrome.runtime.onConnect.addListener((_port) => {
     _port.postMessage({ type: "connection", state: "connecting" });
     native.onMessage.addListener((_message) => {
         if (!ready) {
-            if (_message.type !== "ready" || _message.protocol !== "aigcf-bolo-native/1" || _message.observation !== "bolo-tracking-observation/1") { _Close("protocol_mismatch"); return; }
+            if (_message.type !== "ready" || _message.protocol !== "aigcf-bolo-native/1" || _message.observation !== (selected === "model" ? "bolo-counterfactual/3" : "bolo-tracking-observation/1")) { _Close("protocol_mismatch"); return; }
             ready = true;
             clearTimeout(timer);
             _port.postMessage({ type: "connection", state: "ready" });
@@ -46,10 +46,15 @@ chrome.runtime.onConnect.addListener((_port) => {
     });
     _port.onDisconnect.addListener(() => _Close());
     _port.onMessage.addListener((_message) => {
+        if (selected === null) {
+            if (_message?.type !== "select" || !["rule", "model"].includes(_message.agent)) { _Close("invalid_request"); return; }
+            selected = _message.agent;
+            native.postMessage({ type: "hello", protocol: "aigcf-bolo-native/1", agent: selected });
+            return;
+        }
         if (JSON.stringify(_message).length > 16000) { _Close("invalid_request"); return; }
         if (ready) native.postMessage(_message);
         else if (!pending) pending = _message;
         else _Close("invalid_request");
     });
-    native.postMessage({ type: "hello", protocol: "aigcf-bolo-native/1" });
 });

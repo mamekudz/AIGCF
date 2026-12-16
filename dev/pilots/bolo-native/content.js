@@ -15,6 +15,7 @@
                 return;
             }
             port = current;
+            current.postMessage({ type: "select", agent: message.request?.agent || "rule" });
             let reportedError = false;
             const currentChannel = channel;
             current.onMessage.addListener((_reply) => {

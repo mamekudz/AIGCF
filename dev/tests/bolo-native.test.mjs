@@ -68,3 +68,28 @@ test("native host rejects foreign origin, malformed handshake and oversized fram
         assert.equal((await host.exited)[0], 3);
     }
 });
+
+ test("native model uses the packaged policy and rejects incomplete observations", { timeout: 10000 }, async () => {
+    const { readFileSync } = await import("node:fs");
+    const { CreatePolicy } = await import("../pilots/bolo-learning/policy.mjs");
+    const model = JSON.parse(readFileSync(new URL("../pilots/bolo-native/model.json", import.meta.url)));
+    const policy = CreatePolicy(model);
+    const host = _Host();
+    try {
+        host.child.stdin.write(_Frame({ type: "hello", protocol: "aigcf-bolo-native/1", agent: "model" }));
+        const ready = await host.reply();
+        assert.equal(ready.agent, "counterfactual-classifier-001");
+        assert.equal(ready.observation, "bolo-counterfactual/3");
+        for (let tick = 0; tick < 32; tick++) {
+            const observation = { schema: "bolo-counterfactual/3", tick, ball: { x: 200 + tick, y: 120 + tick * 8, vx: 4, vy: 5 }, paddle: { x: 220, y: 270 },
+                clearance: [0, 0, 60, 30, 90, 5, 0, 50], stall: { ballStillTicks: tick, noProgressTicks: tick * 5, blocked: tick > 16 },
+                motion: { vx: 1, vy: -2, friction: 0.9, gravityX: 0, gravityY: 0.1 } };
+            host.child.stdin.write(_Frame({ id: tick + 1, generation: 3, observation }));
+            const reply = await host.reply();
+            assert.equal(reply.generation, 3);
+            assert.deepEqual(reply.action, JSON.parse(JSON.stringify(policy.Action({ tick, research: observation }))));
+        }
+        host.child.stdin.write(_Frame({ id: 33, generation: 3, observation: { schema: "bolo-counterfactual/3", tick: 0 } }));
+        assert.equal((await host.exited)[0], 3);
+    } finally { if (host.child.exitCode === null) host.child.kill(); }
+});

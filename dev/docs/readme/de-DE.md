@@ -118,10 +118,12 @@ Ab Entwicklungsstand 0.15.0 kann der lokale Bolo-Pilot den Referenz-Regelbot opt
 
 ## Installierbare Chrome-Beta
 
-Die Chrome-Erweiterung **0.1.1** hat eine eigene Versionshistorie. Der lokale Windows-x64-Dienst **0.16.1** enthält seine Node-Laufzeit und benötigt keinen Projektcheckout. Beide Pakete liegen bei den [GitHub-Beta-Downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.1). Die Erweiterung wird vorerst entpackt im Chrome-Entwicklermodus geladen; noch keine Chrome-Web-Store-Einreichung.
+Die Chrome-Erweiterung **0.2.0** hat eine eigene Versionshistorie. Der lokale Windows-x64-Dienst **0.17.0** enthält seine Node-Laufzeit und benötigt keinen Projektcheckout. Beide Pakete liegen bei den [GitHub-Beta-Downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.17.0). Die Erweiterung wird vorerst entpackt im Chrome-Entwicklermodus geladen; noch keine Chrome-Web-Store-Einreichung.
 
-Dienst-ZIP entpacken, `Install.cmd` starten und die Erweiterungs-ID aus dem Popup eingeben. Danach in [Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/) den Tab über das Erweiterungssymbol freigeben, „Lokaler Dienst“ auswählen und starten. Pause, Taste B und manuelle Übernahme bleiben verfügbar. Der native Dienst enthält zunächst den Referenz-Regelbot, kein Online-Lernen. Die bisherigen Browser-Agenten bleiben unabhängig davon nutzbar.
+Dienst-ZIP entpacken, `Install.cmd` starten und die Erweiterungs-ID aus dem Popup eingeben. Danach in [Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/) den Tab über das Erweiterungssymbol freigeben, „Lokaler Dienst“ auswählen und starten. Pause, Taste B und manuelle Übernahme bleiben verfügbar. Im nativen Dienst sind Referenz-Regelbot und trainiertes Modell getrennt wählbar; kein Online-Lernen. Die bisherigen Browser-Agenten bleiben unabhängig davon nutzbar.
 
 [Installation und lokale Abnahme](dev/docs/bolo-native.de-DE.src.md) · [Datenschutz](dev/docs/chrome-privacy.de-DE.src.md)
 
 Veröffentlichungsablauf: `git:publish`, danach `beta:prepare` und ausdrücklich `beta:publish`. Der letzte Task prüft Quellcommit, Versionen und Prüfsummen, lädt zuerst in einen GitHub-Entwurf hoch und schaltet erst nach erfolgreicher Hashprüfung die Vorabversion frei. Er reicht nichts im Chrome Web Store ein.
+
+Ab Entwicklungsstand **0.17.0** bietet der lokale Dienst zusätzlich das bereits trainierte Bolo-Modell. Mit Erweiterung **0.2.0** stehen in Bolo getrennte Optionen für den lokalen Regelbot und das lokale Modell bereit. Die Inferenz läuft auf der CPU im lokalen Dienst; kein Online-Lernen. Die Dienstpakete sind lokal und auf der öffentlichen Bolo-Seite in Chrome geprüft.

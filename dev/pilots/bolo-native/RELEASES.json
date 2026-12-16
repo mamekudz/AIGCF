@@ -1,6 +1,15 @@
 [
     {
         "main": 0,
+        "minor": 2,
+        "revision": 0,
+        "info": [
+            "Negotiate rule bot or trained model sessions with the local Bolo service.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:48"
+    },
+    {
+        "main": 0,
         "minor": 1,
         "revision": 1,
         "info": [

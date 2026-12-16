@@ -29,10 +29,12 @@ export async function VerifyNativePublic(_context, _docs, _extensionId, _output)
     try {
         await page.goto("https://mamekudz.github.io/Bolo-Orignal-1986/");
         await page.waitForFunction(() => !!window.aiFixture);
-        await page.selectOption("#ai-agent", "native");
+        for (const agent of ["native", "native-model"]) {
+        await page.selectOption("#ai-agent", agent);
+        const before = await page.evaluate(() => window.aiMetrics().appliedTicks);
         await page.click("#ai-start");
-        await page.waitForFunction(() => window.aiMetrics().appliedTicks > 8);
-        console.log("Public native actions received.");
+        await page.waitForFunction((_ticks) => window.aiMetrics().appliedTicks > _ticks + 8, before);
+        console.log("Public native actions received:", agent);
         assert.match(await page.textContent("#ai-connection"), /connected|verbunden/i);
         assert.equal(await page.evaluate(() => window.aiFixture.state().assisted), true);
         await page.click("#ai-pause");
@@ -53,6 +55,7 @@ export async function VerifyNativePublic(_context, _docs, _extensionId, _output)
         await page.screenshot({ path: path.join(_output, "bolo-native.png") });
         await page.click("#ai-stop");
         assert.deepEqual(errors, []);
+        }
         const popup = await _context.newPage();
         popup.setDefaultTimeout(15000);
         await popup.setViewportSize({ width: 1280, height: 800 });
