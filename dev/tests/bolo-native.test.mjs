@@ -6,6 +6,14 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { ROOT } from "../tools/core.mjs";
 import { AllowedPage } from "../pilots/bolo-native/pages.mjs";
+import { NativeError } from "../pilots/bolo-native/native-errors.mjs";
+
+test("native host diagnostics distinguish registration, access denial, launch failure and disconnect", () => {
+    assert.equal(NativeError("Specified native messaging host not found."), "host_missing");
+    assert.equal(NativeError("Access to the specified native messaging host is forbidden."), "host_forbidden");
+    assert.equal(NativeError("Failed to start native messaging host."), "host_start_failed");
+    assert.equal(NativeError("Native host has exited.", true), "host_disconnected");
+});
 
 test("native extension accepts only the supported game documents", () => {
     assert.ok(AllowedPage("https://mamekudz.github.io/Bolo-Orignal-1986/"));

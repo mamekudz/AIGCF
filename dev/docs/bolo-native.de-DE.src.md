@@ -115,3 +115,11 @@ Automatisierte Abnahme: erst `npm test`, danach `npm run beta:prepare`, `node de
 - ZIP-Inhalte, Prüfsummen, getrennte Versionen und Ausschluss lokaler Arbeitsdaten geprüft. Die gebündelten Referenzregeln stimmen mit der dokumentierten Bolo-Pflegequelle überein.
 
 Die abschließenden Beta-Tests wurden in einem isolierten Edge-Profil durchgeführt. Die frühere echte Chrome-Prüfung betraf den vorherigen Prototyp. Noch keine Store-ID, Store-Einreichung oder Live-Veröffentlichung dieser Beta.
+
+## Registrierungskorrektur ab Dienst 0.16.1
+
+Aus einer paketierten Desktop-Umgebung kann Windows AppData-Dateizugriffe in einen Paket-Cache umleiten. Der Installer ermittelt deshalb die tatsächlichen Dateipfade über geöffnete Dateihandles und verwendet sie für Chrome-Registrierung, Hostmanifest und Starter. Die Freigabe bleibt auf genau die installierte Erweiterungs-ID beschränkt.
+
+Mit dem korrigierten Installer repariert `powershell.exe -NoProfile -File install.ps1 -Action Repair` eine vorhandene eigene Installation ohne erneutes Kopieren der Laufzeit. Danach `-Action Verify` ausführen. Bei einem eigenen Installationsziel jeweils `-InstallRoot` ergänzen. Verify prüft zusätzlich Hostname, Transport, physischen Manifest-/Starterpfad und die exakte Erweiterungs-ID. Eine fremde Registrierung wird weiterhin nicht überschrieben.
+
+Am 16.12.2026 wurde die vorhandene Installation lokal repariert und in echtem Chrome auf der veröffentlichten Bolo-Seite geprüft: Dienstverbindung, Start, Pause, erneuter Start und manuelle Übernahme erfolgreich. Die Prüfung verwendete den Referenz-Regelbot des lokalen Dienstes; sie belegt kein Online-Lernen. Kein Chrome-Web-Store-Upload oder Einreichen.

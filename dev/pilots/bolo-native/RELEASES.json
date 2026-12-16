@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 1,
+        "revision": 1,
+        "info": [
+            "Distinguish missing, forbidden and failed native service connections in extension diagnostics.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:32"
+    },
+    {
+        "main": 0,
+        "minor": 1,
         "revision": 0,
         "info": [
             "Prepare the initial Chrome extension beta with toolbar controls, local service diagnostics and explicit Bolo tab access.<context=\"release note\"/>"

@@ -52,5 +52,17 @@
     },
     "incompatible": {
         "message": "Incompatible service. Update the service and extension together."
+    },
+    "host_missing": {
+        "message": "Local service registration was not found. Install or repair the service for the extension ID below."
+    },
+    "host_forbidden": {
+        "message": "Chrome denied access to the local service. Check the registered extension ID and browser policy."
+    },
+    "host_start_failed": {
+        "message": "Chrome found the service but could not start it. Repair the installation and verify the installed files."
+    },
+    "host_disconnected": {
+        "message": "The local service disconnected before it was ready. Verify the installation and try again."
     }
 }

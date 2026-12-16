@@ -6,7 +6,7 @@ import { CheckExtensionVersion } from "./extension-version.mjs";
 
 const HASH = (_bytes) => createHash("sha256").update(_bytes).digest("hex");
 export const EXTENSION_FILES = [
-    "manifest.json", "RELEASES.json", "background.mjs", "content.js", "pages.mjs", "popup.html", "popup.css", "popup.mjs", "help.html",
+    "manifest.json", "RELEASES.json", "background.mjs", "native-errors.mjs", "content.js", "pages.mjs", "popup.html", "popup.css", "popup.mjs", "help.html",
     "_locales/en/messages.json", "_locales/de/messages.json", "icons/16.png", "icons/32.png", "icons/48.png", "icons/128.png"
 ];
 const PAYLOAD_FILES = [
@@ -42,7 +42,7 @@ export function PrepareNativeBeta() {
     writeFileSync(path.join(service, "bundle-manifest.json"), JSON.stringify({ product: "AIGCF.NativeService", version, runtime, files }, null, 4) + "\n");
     writeFileSync(path.join(service, "Install.cmd"), '@echo off\r\npowershell.exe -NoProfile -File "%~dp0install.ps1"\r\npause\r\n');
     writeFileSync(path.join(service, "Uninstall.cmd"), '@echo off\r\npowershell.exe -NoProfile -File "%~dp0install.ps1" -Action Uninstall\r\npause\r\n');
-    writeFileSync(path.join(service, "README.txt"), "AIGCF local AI beta " + version + "\r\nExtract all files, then run Install.cmd. Enter the ID shown in the Chrome extension popup.\r\nNo Node.js installation or project checkout is needed. The service is started only by Chrome.\r\nInstall.ps1 also supports -Action Verify, Rollback and Uninstall. No global execution policy is changed.\r\nUnsigned evaluation package. Review LICENSE and runtime/LICENSE. Rule bot only; no online learning.\r\n");
+    writeFileSync(path.join(service, "README.txt"), "AIGCF local AI beta " + version + "\r\nExtract all files, then run Install.cmd. Enter the ID shown in the Chrome extension popup.\r\nNo Node.js installation or project checkout is needed. The service is started only by Chrome.\r\nInstall.ps1 also supports -Action Verify, Repair, Rollback and Uninstall. No global execution policy is changed.\r\nUnsigned evaluation package. Review LICENSE and runtime/LICENSE. Rule bot only; no online learning.\r\n");
     for (const [folder, name] of [[extension, "aigcf-chrome-beta.zip"], [service, "aigcf-native-windows-x64.zip"]]) Run("tar", ["-a", "-cf", path.join(root, name), "-C", folder, "."]);
     const artifacts = ["aigcf-chrome-beta.zip", "aigcf-native-windows-x64.zip"].map((_name) => ({ name: _name, sha256: HASH(readFileSync(path.join(root, _name))) }));
     writeFileSync(path.join(root, "SHA256SUMS.txt"), artifacts.map((_entry) => _entry.sha256 + "  " + _entry.name).join("\n") + "\n");

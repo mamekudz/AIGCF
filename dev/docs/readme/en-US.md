@@ -119,7 +119,7 @@ Since development version 0.15.0, the local Bolo pilot can run the reference rul
 
 ## Installable Chrome beta
 
-The **0.1.0** Chrome extension has its own release history. The **0.16.0** Windows x64 service includes its Node runtime and needs no project checkout. Both packages are available from the [GitHub beta downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.0). For now, load the unpacked extension in Chrome developer mode; nothing has been submitted to the Chrome Web Store.
+The **0.1.1** Chrome extension has its own release history. The **0.16.1** Windows x64 service includes its Node runtime and needs no project checkout. Both packages are available from the [GitHub beta downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.1). For now, load the unpacked extension in Chrome developer mode; nothing has been submitted to the Chrome Web Store.
 
 Extract the service ZIP, run `Install.cmd`, and enter the extension ID shown in the popup. Then open [Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/), enable the tab through the extension toolbar, select the local service, and start. Pause, the B shortcut and manual takeover remain available. The native service initially contains the reference rule bot, with no online learning. The existing browser agents remain independently usable.
 

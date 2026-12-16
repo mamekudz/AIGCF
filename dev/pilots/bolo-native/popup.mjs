@@ -1,3 +1,5 @@
+import { NativeError } from "./native-errors.mjs";
+
 const TEXT = (_key) => chrome.i18n.getMessage(_key);
 for (const element of document.querySelectorAll("[data-text]")) element.textContent = TEXT(element.dataset.text);
 document.documentElement.lang = chrome.i18n.getUILanguage();
@@ -20,6 +22,9 @@ document.getElementById("check").onclick = () => {
     }
     const timer = setTimeout(() => _Finish("missing"), 6000);
     port.onMessage.addListener((_message) => _Finish(_message.type === "ready" && _message.protocol === "aigcf-bolo-native/1" ? "ready" : "incompatible"));
-    port.onDisconnect.addListener(() => { void chrome.runtime.lastError; _Finish("missing"); });
+    port.onDisconnect.addListener(() => {
+        const error = chrome.runtime.lastError?.message || "";
+        _Finish(NativeError(error));
+    });
     port.postMessage({ type: "hello", protocol: "aigcf-bolo-native/1" });
 };

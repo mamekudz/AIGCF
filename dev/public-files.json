@@ -54,6 +54,7 @@
     "dev/pilots/bolo-native/icons/48.png",
     "dev/pilots/bolo-native/install.ps1",
     "dev/pilots/bolo-native/manifest.json",
+    "dev/pilots/bolo-native/native-errors.mjs",
     "dev/pilots/bolo-native/page-worker.mjs",
     "dev/pilots/bolo-native/pages.mjs",
     "dev/pilots/bolo-native/popup.css",

@@ -118,7 +118,7 @@ Ab Entwicklungsstand 0.15.0 kann der lokale Bolo-Pilot den Referenz-Regelbot opt
 
 ## Installierbare Chrome-Beta
 
-Die Chrome-Erweiterung **0.1.0** hat eine eigene Versionshistorie. Der lokale Windows-x64-Dienst **0.16.0** enthält seine Node-Laufzeit und benötigt keinen Projektcheckout. Beide Pakete liegen bei den [GitHub-Beta-Downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.0). Die Erweiterung wird vorerst entpackt im Chrome-Entwicklermodus geladen; noch keine Chrome-Web-Store-Einreichung.
+Die Chrome-Erweiterung **0.1.1** hat eine eigene Versionshistorie. Der lokale Windows-x64-Dienst **0.16.1** enthält seine Node-Laufzeit und benötigt keinen Projektcheckout. Beide Pakete liegen bei den [GitHub-Beta-Downloads](https://github.com/mamekudz/AIGCF/releases/tag/v0.16.1). Die Erweiterung wird vorerst entpackt im Chrome-Entwicklermodus geladen; noch keine Chrome-Web-Store-Einreichung.
 
 Dienst-ZIP entpacken, `Install.cmd` starten und die Erweiterungs-ID aus dem Popup eingeben. Danach in [Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/) den Tab über das Erweiterungssymbol freigeben, „Lokaler Dienst“ auswählen und starten. Pause, Taste B und manuelle Übernahme bleiben verfügbar. Der native Dienst enthält zunächst den Referenz-Regelbot, kein Online-Lernen. Die bisherigen Browser-Agenten bleiben unabhängig davon nutzbar.
 

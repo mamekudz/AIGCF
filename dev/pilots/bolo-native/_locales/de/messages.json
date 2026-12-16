@@ -52,5 +52,17 @@
     },
     "incompatible": {
         "message": "Inkompatibler Dienst. Dienst und Erweiterung gemeinsam aktualisieren."
+    },
+    "host_missing": {
+        "message": "Die Registrierung des lokalen Dienstes wurde nicht gefunden. Dienst für die unten angezeigte Erweiterungs-ID installieren oder reparieren."
+    },
+    "host_forbidden": {
+        "message": "Chrome verweigert den Zugriff auf den lokalen Dienst. Registrierte Erweiterungs-ID und Browserrichtlinie prüfen."
+    },
+    "host_start_failed": {
+        "message": "Chrome hat den Dienst gefunden, konnte ihn aber nicht starten. Installation reparieren und installierte Dateien prüfen."
+    },
+    "host_disconnected": {
+        "message": "Der lokale Dienst hat die Verbindung vor der Bereitschaft getrennt. Installation prüfen und erneut versuchen."
     }
 }

@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 16,
+        "revision": 1,
+        "info": [
+            "Fix Windows native host registration with resolved physical paths and add verified installation repair.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:32"
+    },
+    {
+        "main": 0,
+        "minor": 16,
         "revision": 0,
         "info": [
             "Prepare a standalone Windows native AI service, explicit connection diagnostics, the public Bolo adapter and Chrome Web Store beta artifacts.<context=\"release note\"/>"

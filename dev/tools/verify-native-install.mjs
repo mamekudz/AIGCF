@@ -22,6 +22,12 @@ function _Frame(_value) {
 }
 try {
     _Run("Install", ["-ExtensionId", ID]); _Run("Verify");
+    const hostFile = path.join(INSTALL, "host.json");
+    const manifest = JSON.parse(readFileSync(hostFile));
+    manifest.allowed_origins = ["chrome-extension://" + "b".repeat(32) + "/"];
+    writeFileSync(hostFile, JSON.stringify(manifest));
+    assert.throws(() => _Run("Verify"));
+    _Run("Repair"); _Run("Verify");
     const origin = "chrome-extension://" + ID + "/";
     const payload = path.join(INSTALL, "versions", Version());
     const response = execFileSync(path.join(payload, "runtime/node.exe"),
@@ -47,7 +53,7 @@ try {
     assert.throws(() => _Run("Verify"));
     writeFileSync(path.join(ROOT, ".local/native-install-result.json"), JSON.stringify({
         passed: true, version: Version(), directory: DIRECTORY,
-        tests: ["install", "verify", "bundled runtime without checkout", "update", "rollback", "checksum rejection", "uninstall preserves user files"]
+        tests: ["install", "verify", "manifest tamper rejection", "registration repair", "bundled runtime without checkout", "update", "rollback", "checksum rejection", "uninstall preserves user files"]
     }, null, 4));
     console.log("Standalone installer: installation, framing, update, rollback, tamper rejection and safe uninstall passed.");
 } finally {

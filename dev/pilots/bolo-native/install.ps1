@@ -1,11 +1,35 @@
 param(
-    [ValidateSet('Install', 'Verify', 'Rollback', 'Uninstall')][string]$Action = 'Install',
+    [ValidateSet('Install', 'Verify', 'Repair', 'Rollback', 'Uninstall')][string]$Action = 'Install',
     [string]$ExtensionId,
     [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'AIGCF\NativeService'),
     [string]$RegistryKey = 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\org.aigcf.bolo_pilot'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+if (-not ('AigcfNativePath' -as [type])) {
+Add-Type -TypeDefinition @'
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
+public static class AigcfNativePath {
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern uint GetFinalPathNameByHandle(SafeFileHandle file, StringBuilder path, uint length, uint flags);
+}
+'@
+}
+function Resolve-HostFile([string]$File) {
+    $stream = [IO.File]::Open($File, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    try {
+        $buffer = [Text.StringBuilder]::new(32768)
+        $length = [AigcfNativePath]::GetFinalPathNameByHandle($stream.SafeFileHandle, $buffer, $buffer.Capacity, 0)
+        if ($length -eq 0 -or $length -ge $buffer.Capacity) { throw 'Cannot resolve the native host file location.' }
+        $resolved = $buffer.ToString()
+        if ($resolved.StartsWith('\\?\UNC\')) { return '\\' + $resolved.Substring(8) }
+        if ($resolved.StartsWith('\\?\')) { return $resolved.Substring(4) }
+        return $resolved
+    } finally { $stream.Dispose() }
+}
 if ($RegistryKey -ne 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\org.aigcf.bolo_pilot' -and
     $RegistryKey -notmatch '^HKCU:\\Software\\AIGCF\\InstallerTests\\[a-zA-Z0-9-]+$') { throw 'Unsupported registry destination.' }
 $InstallRoot = [IO.Path]::GetFullPath($InstallRoot)
@@ -16,12 +40,17 @@ $launcherPath = Join-Path $InstallRoot 'host.cmd'
 $state = $null
 if (Test-Path -LiteralPath $statePath) {
     $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
-    if ($state.product -ne 'AIGCF.NativeService' -or $state.root -ne $InstallRoot) { throw 'Installation ownership mismatch.' }
+    if ($state.product -ne 'AIGCF.NativeService' -or
+        (Resolve-HostFile (Join-Path $state.root 'install-state.json')) -ne (Resolve-HostFile $statePath)) { throw 'Installation ownership mismatch.' }
 } elseif ((Test-Path -LiteralPath $InstallRoot) -and @(Get-ChildItem -LiteralPath $InstallRoot -Force).Count) {
     throw 'The target directory is not an AIGCF installation.'
 }
 if ((Test-Path -LiteralPath $InstallRoot) -and ((Get-Item -LiteralPath $InstallRoot).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Installation links are not supported.' }
-if ((Test-Path $RegistryKey) -and (Get-Item $RegistryKey).GetValue('') -ne $hostPath) { throw 'Another native host is registered. Remove that registration explicitly before installing.' }
+$registeredPath = if (Test-Path -LiteralPath $hostPath) { Resolve-HostFile $hostPath } else { $hostPath }
+if (Test-Path $RegistryKey) {
+    $existingPath = (Get-Item $RegistryKey).GetValue('')
+    if ($existingPath -ne $registeredPath -and $existingPath -ne $hostPath) { throw 'Another native host is registered. Reconfigure that registration explicitly before installing.' }
+}
 
 function Get-OwnedPath([string]$Base, [string]$Relative) {
     if ($Relative -notmatch '^[a-zA-Z0-9._/-]+$' -or $Relative.Split('/') -contains '..') { throw 'Invalid package path.' }
@@ -50,16 +79,16 @@ function Set-Active($Record) {
     if ($Record.version -notmatch '^\d+\.\d+\.\d+$' -or $Record.extensionId -notmatch '^[a-p]{32}$') { throw 'Invalid installed version or extension ID.' }
     $versionRoot = Get-OwnedPath $InstallRoot ('versions/' + $Record.version)
     Assert-Payload $versionRoot $Record.files
-    $node = Join-Path $versionRoot 'runtime\node.exe'
-    $hostScript = Join-Path $versionRoot 'dev\pilots\bolo-native\host.mjs'
+    $node = Resolve-HostFile (Join-Path $versionRoot 'runtime\node.exe')
+    $hostScript = Resolve-HostFile (Join-Path $versionRoot 'dev\pilots\bolo-native\host.mjs')
     if (($node + $hostScript + $InstallRoot) -match '[%!\r\n"]') { throw 'Unsupported launcher path characters.' }
     $origin = 'chrome-extension://' + $Record.extensionId + '/'
     $launcher = '@echo off' + [Environment]::NewLine + 'set "AIGCF_NATIVE_ORIGIN=' + $origin + '"' + [Environment]::NewLine + '"' + $node + '" "' + $hostScript + '" %*' + [Environment]::NewLine
     [IO.File]::WriteAllText($launcherPath, $launcher, [Text.UTF8Encoding]::new($false))
-    $hostManifest = @{ name = 'org.aigcf.bolo_pilot'; description = 'AIGCF local Bolo AI service'; path = $launcherPath; type = 'stdio'; allowed_origins = @($origin) }
+    $hostManifest = @{ name = 'org.aigcf.bolo_pilot'; description = 'AIGCF local Bolo AI service'; path = (Resolve-HostFile $launcherPath); type = 'stdio'; allowed_origins = @($origin) }
     [IO.File]::WriteAllText($hostPath, ($hostManifest | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
     New-Item -Path $RegistryKey -Force | Out-Null
-    Set-Item -Path $RegistryKey -Value $hostPath
+    Set-Item -Path $RegistryKey -Value (Resolve-HostFile $hostPath)
 }
 switch ($Action) {
     'Install' {
@@ -82,7 +111,7 @@ switch ($Action) {
         $previous = if ($state) { $state.current } else { $null }
         try { Set-Active $record } catch { if ($previous) { Set-Active $previous }; throw }
         $records = if ($state) { @($state.installed) + @($record) } else { @($record) }
-        $next = @{ product = 'AIGCF.NativeService'; root = $InstallRoot; current = $record; previous = $previous; installed = $records }
+        $next = @{ product = 'AIGCF.NativeService'; root = [IO.Path]::GetDirectoryName((Resolve-HostFile $hostPath)); current = $record; previous = $previous; installed = $records }
         [IO.File]::WriteAllText($statePath, ($next | ConvertTo-Json -Depth 10), [Text.UTF8Encoding]::new($false))
         Write-Output "Installed AIGCF $($record.version). Use Check local service in the Chrome extension."
     }
@@ -90,7 +119,21 @@ switch ($Action) {
         if (-not $state) { throw 'No installation found.' }
         Assert-Payload (Get-OwnedPath $InstallRoot ('versions/' + $state.current.version)) $state.current.files
         if (-not (Test-Path $RegistryKey)) { throw 'Native host registration is missing.' }
+        if ((Get-Item $RegistryKey).GetValue('') -ne $registeredPath) { throw 'Native host registration uses an unresolved path. Run -Action Repair.' }
+        $manifest = Get-Content -LiteralPath $hostPath -Raw | ConvertFrom-Json
+        $origin = 'chrome-extension://' + $state.current.extensionId + '/'
+        if ($manifest.name -ne 'org.aigcf.bolo_pilot' -or $manifest.type -ne 'stdio' -or
+            $manifest.path -ne (Resolve-HostFile $launcherPath) -or @($manifest.allowed_origins).Count -ne 1 -or
+            $manifest.allowed_origins[0] -cne $origin) { throw 'Native host manifest does not match the installed extension ID. Run -Action Repair.' }
+        if (-not (Test-Path -LiteralPath $launcherPath -PathType Leaf)) { throw 'Native host launcher is missing. Run -Action Repair.' }
         Write-Output "AIGCF $($state.current.version): files and registration verified."
+    }
+    'Repair' {
+        if (-not $state) { throw 'No owned installation found.' }
+        Set-Active $state.current
+        $state.root = [IO.Path]::GetDirectoryName((Resolve-HostFile $hostPath))
+        [IO.File]::WriteAllText($statePath, ($state | ConvertTo-Json -Depth 10), [Text.UTF8Encoding]::new($false))
+        Write-Output "Repaired the native host manifest, launcher and registration for extension $($state.current.extensionId)."
     }
     'Rollback' {
         if (-not $state -or -not $state.previous) { throw 'No previous installation is available.' }

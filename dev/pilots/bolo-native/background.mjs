@@ -1,4 +1,5 @@
 import { AllowedPage } from "./pages.mjs";
+import { NativeError } from "./native-errors.mjs";
 
 async function _ConnectTab(_tab) {
     if (!AllowedPage(_tab?.url)) throw new Error("unsupported_page");
@@ -41,7 +42,7 @@ chrome.runtime.onConnect.addListener((_port) => {
     });
     native.onDisconnect.addListener(() => {
         const error = chrome.runtime.lastError?.message || "";
-        _Close(!ready && /not found|not registered|specified native messaging host/i.test(error) ? "host_missing" : "host_disconnected");
+        _Close(NativeError(error, ready));
     });
     _port.onDisconnect.addListener(() => _Close());
     _port.onMessage.addListener((_message) => {
