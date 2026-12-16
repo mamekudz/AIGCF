@@ -1,4 +1,8 @@
 {
+    "diagnosticTitle": { "message": "Focus diagnostics" },
+    "diagnosticHint": { "message": "Optional, for this browser session only: up to 100 timestamp, focus, tab and connection events. No URLs, page text or game actions. Turning this off clears the log. Opening this popup can itself cause a focus pause." },
+    "diagnosticEnable": { "message": "Enable local diagnostics" },
+    "diagnosticRefresh": { "message": "Show diagnostics" },
     "name": {
         "message": "AIGCF Local AI Beta"
     },

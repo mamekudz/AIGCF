@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 2,
+        "revision": 3,
+        "info": [
+            "Add opt-in session-only focus diagnostics to correlate browser focus, tab changes and native connection events.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 18:48"
+    },
+    {
+        "main": 0,
+        "minor": 2,
         "revision": 2,
         "info": [
             "Restore the native bridge after reloading an authorized Bolo tab without automatically starting an agent or broadening site access.<context=\"release note\"/>"

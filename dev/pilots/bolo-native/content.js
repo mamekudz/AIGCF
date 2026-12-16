@@ -4,11 +4,18 @@
     previous?.Dispose();
     globalThis.aigcfNativePilotInstalled = true;
     let port = null, channel = null;
+    function Trace(_event) {
+        try {
+            chrome.runtime.sendMessage({ type: "focus-diagnostic", event: typeof _event === "string" ? _event : _event.type,
+                focused: document.hasFocus(), hidden: document.hidden, trusted: _event?.isTrusted === true }).catch(() => {});
+        } catch {}
+    }
     function Close() { const previous = port; port = null; channel = null; try { previous?.disconnect(); } catch {} }
     function OnMessage(_event) {
         const message = _event.data;
         if (_event.source !== window || _event.origin !== location.origin || message?.source !== "aigcf-native-page" || typeof message.channel !== "string") return;
         if (message.type === "open") {
+            Trace("open");
             Close(); channel = message.channel;
             let current;
             try { current = chrome.runtime.connect({ name: "aigcf-bolo-native/1" }); }
@@ -34,17 +41,19 @@
             });
             current.postMessage({ type: "select", agent: message.request?.agent || "rule" });
         } else if (channel === message.channel && port) {
-            if (message.type === "close") Close();
+            if (message.type === "close") { Trace("close"); Close(); }
             else if (message.type === "request") port.postMessage(message.request);
         }
     }
     window.addEventListener("message", OnMessage);
     window.addEventListener("pagehide", Close);
+    for (const event of ["blur", "focus", "visibilitychange", "pagehide", "pageshow"]) window.addEventListener(event, Trace, true);
     globalThis.aigcfNativeBridge = { Dispose() {
         if (channel) window.postMessage({ source: "aigcf-native-extension", channel, error: "host_disconnected" }, location.origin);
         Close();
         window.removeEventListener("message", OnMessage);
         window.removeEventListener("pagehide", Close);
+        for (const event of ["blur", "focus", "visibilitychange", "pagehide", "pageshow"]) window.removeEventListener(event, Trace, true);
     } };
     return { ready: true };
 })();

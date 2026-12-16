@@ -6,6 +6,14 @@ document.documentElement.lang = chrome.i18n.getUILanguage();
 document.querySelector("h1").textContent = "AIGCF · " + chrome.runtime.getManifest().version;
 document.getElementById("extension-id").textContent = chrome.runtime.id;
 const STATUS = document.getElementById("status");
+async function _Diagnostics(_enabled) {
+    const state = await chrome.runtime.sendMessage({ type: "diagnostic", enabled: _enabled });
+    document.getElementById("diagnostic-enabled").checked = state.enabled;
+    document.getElementById("diagnostic-output").textContent = state.events.map((_entry) => JSON.stringify(_entry)).join("\n");
+}
+document.getElementById("diagnostic-enabled").onchange = (_event) => { void _Diagnostics(_event.target.checked); };
+document.getElementById("diagnostic-refresh").onclick = () => { void _Diagnostics(); };
+void _Diagnostics();
 document.getElementById("enable").onclick = async () => {
     try {
         const result = await chrome.runtime.sendMessage({ type: "enable-tab" });

@@ -148,6 +148,16 @@ Live-Nachprüfung auf Bolo 2.6.0 mit installiertem Dienst 0.17.0 / Erweiterung 0
 
 ### Wiederverbindung nach Neuladen ab Erweiterung 0.2.2
 
+### Optionale Fokusdiagnose ab lokalem Entwicklungsstand 0.2.3
+
+Im Popup „Fokusdiagnose“ öffnen und „Lokale Diagnose aktivieren“ wählen. Vor dem Spielen das Popup schließen. Nach einer unerwarteten Pause das Popup erneut öffnen und das Protokoll ablesen. Das Öffnen des Popups kann selbst Fokusverlust erzeugen und wird als `popup-open` aufgezeichnet. Ausschalten löscht das Protokoll; standardmäßig bleibt es deaktiviert. Höchstens 100 Ereignisse in `chrome.storage.session`, keine URLs, Texte oder Spielaktionen und keine Übertragung.
+
+`page-blur` mit `focused:false` bedeutet tatsächlichen Verlust des Dokumentfokus. Die Capture-Beobachtung sieht auch Fokuswechsel zwischen Seitenelementen (`focused:true`); diese allein belegen keine Fokuspause. `page-visibilitychange` mit `hidden:true` und `active-tab` helfen beim Tabwechsel. `browser-window-focus` mit `windowId:-1` bedeutet, dass Chrome keinen fokussierten Browserbereich meldet; die andere Anwendung lässt sich damit nicht identifizieren. Browserereignisse und Seitenmeldungen kommen über getrennte asynchrone Kanäle: Zeitstempel sind Empfangszeiten, kein lückenloser OS-Ereignistrace.
+
+Live-Prüfung am 16.12.2026 auf Bolo 2.6.1 mit Dienst 0.17.1: Regelbot und Modell starteten und verbanden wieder nach Adressleisten- und Alt+Tab-Fokuswechsel. Beim Regelbot wurde `page-blur focused:false trusted:true` um 17:44:55.093 UTC aufgezeichnet, danach `page-close` und `native-close error:null` um 17:44:55.105 UTC. Beim Modell dieselbe Reihenfolge um 17:46:13.715–727 UTC. Keine Native-Fehlermeldung. Das Modell beendete eine unbeeinflusste Spielphase regulär. Die ältere ungeplante Pause ist ohne damalige Diagnose nicht rückwirkend eindeutig auf eine Anwendung zurückzuführen; kein behobener Modellfehler behauptet. Diagnose nach Prüfung ausgeschaltet, manuelle Steuerung wiederhergestellt.
+
+### Verhalten der Reload-Freigabe
+
 Neue Beta-Download-Releases verwenden beide unabhängigen Versionsnummern im Git-Tag, beispielsweise `v0.17.1-chrome-0.2.2`. So kann eine korrigierte Erweiterung mit unverändertem Dienst veröffentlicht werden, ohne ältere Downloadpakete zu überschreiben. `beta:prepare` und `beta:publish` bleiben die vorgesehenen Tasks.
 
 Nach einmaliger Freigabe über das Symbol stellt die Erweiterung beim abgeschlossenen Neuladen desselben Bolo-Tabs die Inhaltsbrücke wieder her. Regelbot oder Modell anschließend wie gewohnt auswählen und starten. Es wird keine KI automatisch gestartet und keine alte Sitzung fortgesetzt. Bestehende Brücken werden beim Ladeereignis nicht ersetzt oder getrennt.

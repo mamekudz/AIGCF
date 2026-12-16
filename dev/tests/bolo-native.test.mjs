@@ -46,7 +46,8 @@ test("authorized tabs restore bridges after reload, without granting new tabs or
             if (_details.func) return [{ result: present }];
             injections++; present = true; return [{ result: { ready: true } }];
         } },
-        tabs: { onUpdated: { addListener() {} }, onRemoved: { addListener() {} } },
+        windows: { onFocusChanged: { addListener() {} } },
+        tabs: { onUpdated: { addListener() {} }, onRemoved: { addListener() {} }, onActivated: { addListener() {} } },
         runtime: { onMessage: { addListener() {} }, onConnect: { addListener() {} } }
     };
     const context = { chrome, AllowedPage, NativeError, URL };
@@ -57,7 +58,9 @@ test("authorized tabs restore bridges after reload, without granting new tabs or
     await context.Connect(tab);
     present = false;
     // Recreate the worker while retaining Chrome-owned per-tab state.
-    runInNewContext(source + "\nglobalThis.Restore = _RestoreTab;", context);
+    const restarted = { chrome, AllowedPage, NativeError, URL };
+    runInNewContext(source + "\nglobalThis.Restore = _RestoreTab;", restarted);
+    context.Restore = restarted.Restore;
     await context.Restore(7, { status: "complete" }, tab);
     assert.equal(injections, 2);
     await context.Restore(7, { status: "complete" }, tab);
@@ -77,6 +80,38 @@ function _Frame(_value) {
     const bytes = Buffer.from(JSON.stringify(_value)), header = Buffer.alloc(4);
     header.writeUInt32LE(bytes.length); return Buffer.concat([header, bytes]);
 }
+
+test("focus diagnostics are opt-in, bounded, sanitized and cleared when disabled", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { runInNewContext } = await import("node:vm");
+    const source = readFileSync(new URL("../pilots/bolo-native/background.mjs", import.meta.url), "utf8").replace(/^import .*;\r?\n/gm, "");
+    const state = {}, messages = [], focus = [], activation = [];
+    const chrome = {
+        storage: { session: { get: async () => ({ ...state }), set: async (_values) => Object.assign(state, _values) } },
+        windows: { onFocusChanged: { addListener: (_listener) => focus.push(_listener) } },
+        tabs: { onActivated: { addListener: (_listener) => activation.push(_listener) }, onUpdated: { addListener() {} }, onRemoved: { addListener() {} } },
+        runtime: { id: "test", onMessage: { addListener: (_listener) => messages.push(_listener) }, onConnect: { addListener() {} } }
+    };
+    const context = { chrome, AllowedPage, NativeError, URL };
+    runInNewContext(source + "\nglobalThis.Flush = () => diagnosticQueue;", context);
+    const request = (_enabled) => new Promise((_resolve) => messages[0]({ type: "diagnostic", enabled: _enabled }, { id: "test" }, _resolve));
+    focus[0](-1); await context.Flush(); assert.equal(state.diagnosticEvents, undefined);
+    await request(true);
+    const sender = { id: "test", tab: { id: 7, windowId: 3 }, frameId: 0, url: "https://mamekudz.github.io/Bolo-Orignal-1986/" };
+    messages[0]({ type: "focus-diagnostic", event: "blur", focused: false, hidden: false, trusted: true, url: "private", text: "private" }, sender, () => {});
+    focus[0](-1);
+    activation[0]({ tabId: 8, windowId: 3 });
+    await context.Flush();
+    assert.deepEqual(Array.from(state.diagnosticEvents, (_event) => _event.event), ["popup-open", "page-blur", "browser-window-focus", "active-tab"]);
+    assert.equal(JSON.stringify(state).includes("private"), false);
+    const before = state.diagnosticEvents.length;
+    messages[0]({ type: "focus-diagnostic", event: "blur" }, { ...sender, url: "https://example.com/" }, () => {});
+    await context.Flush(); assert.equal(state.diagnosticEvents.length, before);
+    for (let index = 0; index < 110; index++) focus[0](3);
+    await context.Flush(); assert.equal(state.diagnosticEvents.length, 100);
+    await request(false); assert.equal(state.diagnosticEvents.length, 0);
+    focus[0](-1); await context.Flush(); assert.equal(state.diagnosticEvents.length, 0);
+});
 function _Host(_origin = ORIGIN) {
     const child = spawn(process.execPath, ["dev/pilots/bolo-native/host.mjs", _origin], {
         cwd: ROOT, windowsHide: true, env: { ...process.env, AIGCF_NATIVE_ORIGIN: ORIGIN }, stdio: ["pipe", "pipe", "pipe"]

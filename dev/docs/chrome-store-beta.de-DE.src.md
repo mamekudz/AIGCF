@@ -1,7 +1,7 @@
 # Chrome-Web-Store-Beta – vorbereitete Einreichung
 
 Status: lokal vorbereitet, **nicht hochgeladen und nicht eingereicht**.
-Erweiterung 0.1.0; AIGCF/Windows-Dienst 0.16.0. Beide Versionsquellen bleiben getrennt.
+GitHub-Beta: Erweiterung 0.2.3 mit optionaler Fokusdiagnose und AIGCF/Windows-Dienst 0.17.1. Beide Versionsquellen bleiben getrennt. Noch keine Chrome-Web-Store-Einreichung.
 
 ## Store-Eintrag
 
@@ -15,9 +15,9 @@ Lass einen lokalen Agenten Bolo 1986 spielen. Gib die Spielseite über das Erwei
 
 Diese Windows-x64-Beta benötigt zusätzlich das separat installierte AIGCF-Dienstpaket. Es enthält seine Laufzeit; Node.js und ein Projektcheckout sind nicht erforderlich. Das Popup prüft die Verbindung und zeigt die Erweiterungs-ID für die Installation an.
 
-Der mitgelieferte Agent ist ein Referenz-Regelbot. Er lernt während des Spiels nicht. Die vorhandene Browser-KI einschließlich des bereits trainierten Browser-Modells bleibt ohne Erweiterung nutzbar.
+Wählbar sind Referenz-Regelbot und offline trainiertes Modell. Beide lernen während des Spiels nicht. Die vorhandene Browser-KI bleibt ohne Erweiterung nutzbar.
 
-Spielbeobachtungen werden ausschließlich auf diesem Computer verarbeitet. Keine Cloud-Inferenz, Telemetrie, Benutzerkonten oder Aufzeichnung durch diese Erweiterung oder den lokalen Dienst.
+Spielbeobachtungen werden ausschließlich auf diesem Computer verarbeitet. Keine Cloud-Inferenz, Telemetrie, Benutzerkonten oder Spielaufzeichnung durch diese Erweiterung oder den lokalen Dienst. Eine optionale, auf die Browsersitzung begrenzte Fokusdiagnose protokolliert bis zu 100 technische Ereignisse lokal; keine Übertragung.
 
 Englischer Beschreibungsvorschlag:
 
@@ -25,7 +25,7 @@ Connect Bolo 1986 to an AI agent running on your own computer. Explicitly enable
 
 This Windows x64 beta requires the separate AIGCF native service package. Its runtime is included; no Node.js installation or project checkout is required. The popup checks connectivity and displays your extension ID.
 
-The included agent is a reference rule bot, with no learning during play. The existing browser bot and offline-trained browser model remain usable without the extension. Game observations stay on your computer. The extension and service have no cloud inference, analytics, accounts or recording.
+Choose a reference rule bot or an offline-trained model; neither learns during play. Existing browser agents remain usable without the extension. Game observations stay on your computer. There is no cloud inference, analytics, accounts or game recording. Optional session-only focus diagnostics retain up to 100 technical events locally without transmission.
 
 ## Zweck und Berechtigungen
 
@@ -57,7 +57,7 @@ npm run beta:prepare erzeugt die getrennten Erweiterungs- und Dienst-ZIPs, Prüf
 
 ## Vor der späteren Einreichung noch erforderlich
 
-- Bolo-Adapter und Dienst-Download über die bestehenden Veröffentlichungswege tatsächlich veröffentlichen und die Download-URLs prüfen.
+- Bereits erfüllt: öffentlicher Bolo-Adapter. Beta-Downloads mit Diagnose- und Datenschutzstand: https://github.com/mamekudz/AIGCF/releases/tag/v0.17.1-chrome-0.2.3.
 - Eintrag im gewünschten Chrome-Entwicklerkonto anlegen; die dabei zugewiesene Store-ID mit der nativen Installation prüfen. Keine ID erfinden.
 - Öffentlich erreichbare Datenschutz- und Hilfeseiten bereitstellen, deren URLs im Store hinterlegen; Texte und Berechtigungsangaben auf den dann ausgelieferten Stand prüfen.
 - Sichtbarkeit/Testerkreis für die Beta im Dashboard festlegen.

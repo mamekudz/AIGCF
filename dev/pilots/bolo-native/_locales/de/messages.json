@@ -1,4 +1,8 @@
 {
+    "diagnosticTitle": { "message": "Fokusdiagnose" },
+    "diagnosticHint": { "message": "Optional, nur für diese Browsersitzung: maximal 100 Zeit-, Fokus-, Tab- und Verbindungsereignisse. Keine URLs, Seitentexte oder Spielaktionen. Ausschalten löscht das Protokoll. Das Öffnen dieses Popups kann selbst eine Fokuspause auslösen." },
+    "diagnosticEnable": { "message": "Lokale Diagnose aktivieren" },
+    "diagnosticRefresh": { "message": "Diagnose anzeigen" },
     "name": {
         "message": "AIGCF Lokale KI Beta"
     },
