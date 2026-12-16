@@ -67,7 +67,11 @@
         "python/LICENSE",
         "python/RIGHTS.md",
         "python/THIRD_PARTY_NOTICES.md",
-        "licenses/ws.LICENSE"
+        "licenses/ws.LICENSE",
+        "AI_POLICY.json",
+        "TDM_POLICY.md",
+        "python/AI_POLICY.json",
+        "python/TDM_POLICY.md"
     ],
     "license": "SEE LICENSE IN LICENSE"
 }

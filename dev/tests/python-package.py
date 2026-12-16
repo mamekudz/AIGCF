@@ -6,7 +6,7 @@ import tarfile
 import zipfile
 
 source, dist = map(Path, sys.argv[1:])
-legal = ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md"]
+legal = ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md", "AI_POLICY.json", "TDM_POLICY.md"]
 wheels = list(dist.glob("*.whl"))
 sdists = list(dist.glob("*.tar.gz"))
 assert len(wheels) == len(sdists) == 1, "Expected one wheel and one source archive"

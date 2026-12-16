@@ -1,0 +1,21 @@
+{
+    "format": "AIGCF-AI-Policy-1.0",
+    "standard_status": "Project-specific JSON declaration; not an origin-level TDMRep deployment or an ODRL policy.",
+    "date": "2026-12-16",
+    "project": "AIGCF",
+    "repository": "https://github.com/mamekudz/AIGCF",
+    "license": "LICENSE",
+    "explanation": "TDM_POLICY.md",
+    "tdm_reservation": true,
+    "legal_basis": ["Directive (EU) 2019/790 Article 4(3)", "UrhG section 44b(3)"],
+    "scope": "Protected AIGCF project material only to the extent the project rights holder can reserve the relevant rights.",
+    "reserved_uses": ["text-and-data-mining", "ai-training", "model-fine-tuning", "model-distillation", "model-evaluation-datasets", "training-dataset-construction-and-redistribution"],
+    "separate_permission_required": true,
+    "exceptions": ["expressly-permitted-private-local-agent-experiments", "ordinary-authorized-software-execution", "mandatory-statutory-permissions", "prior-valid-licenses", "separate-written-permissions", "binding-platform-agreements"],
+    "third_party_material": "Excluded from this reservation; its own licenses and rights holders govern.",
+    "excluded_paths": ["dev/vendor/", "licenses/", "node_modules/", "package-lock.json", "THIRD_PARTY_NOTICES.md", "python/THIRD_PARTY_NOTICES.md"],
+    "claims_ownership_of_user_results": false,
+    "overrides_github_terms": false,
+    "retroactively_revokes_permissions": false,
+    "contact": "https://github.com/mamekudz"
+}

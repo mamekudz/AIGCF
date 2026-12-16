@@ -1,3 +1,5 @@
+> **AI / TDM:** Rights to mine protected AIGCF material for AI training are reserved, subject to LICENSE and its exceptions. Erlaubte private Agentenexperimente bleiben erlaubt. [Policy](TDM_POLICY.md) · [Machine-readable declaration](AI_POLICY.json).
+
 > **License / Nutzungsrechte:** Free access is not permission to reuse code or assets. Kostenloser Zugang erlaubt keine freie Übernahme von Code oder Spielinhalten. See / siehe [LICENSE](LICENSE), [RIGHTS.md](RIGHTS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 # AIGCF

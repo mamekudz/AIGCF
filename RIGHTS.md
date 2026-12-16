@@ -51,6 +51,15 @@ Siehe [§ 4 MarkenG](https://www.gesetze-im-internet.de/markeng/__4.html),
 
 ## Grenzen und Anfragen
 
+Für geschütztes AIGCF-Material wird Text und Data Mining einschließlich fremden
+KI-Trainings ausdrücklich vorbehalten, soweit diese Rechte vorbehalten werden
+können. Die Erklärung steht in LICENSE Abschnitt 3, maschinenlesbar in
+[AI_POLICY.json](AI_POLICY.json) und erläutert in [TDM_POLICY.md](TDM_POLICY.md).
+Erlaubte private lokale Agentenexperimente mit rechtmäßig nutzbaren Daten bleiben
+erlaubt. Fremdlizenzen, zwingende gesetzliche Befugnisse, frühere Erlaubnisse und
+bindende Plattformrechte bleiben unberührt. Die Dateien allein aktivieren keinen
+originweiten TDMRep-Schutz auf GitHub.
+
 Abstrakte Ideen, Spielregeln und Funktionalität erhalten durch diese Erklärung
 kein zusätzliches Urheberrecht. Geschützt werden kann ihre konkrete schöpferische
 Ausgestaltung. Gesetzliche Nutzungsbefugnisse sowie Plattformrechte bei GitHub

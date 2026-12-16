@@ -9,7 +9,7 @@ description = "Standard-library client for the AI Game Challenge Framework"
 requires-python = ">=3.10"
 dependencies = []
 license = "LicenseRef-AIGCF-Limited-Use"
-license-files = ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md"]
+license-files = ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md", "AI_POLICY.json", "TDM_POLICY.md"]
 
 [tool.setuptools]
 packages = ["aigcf"]

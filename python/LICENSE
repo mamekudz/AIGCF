@@ -1,5 +1,5 @@
 AIGCF — Limited Use License and Reservation of Rights
-Version 1.1 — 2026-12-16
+Version 1.2 — 2026-12-16
 
 1. Copyright and character of this license
 
@@ -41,6 +41,22 @@ This applies to commercial and noncommercial projects alike. Attribution alone
 does not grant permission. Separate written permission from the relevant rights
 holder is required unless an applicable law or an existing license permits use.
 No trademark license or right to imply endorsement is granted.
+
+Text and data mining reservation: To the extent the project rights holder can
+reserve these rights, rights to reproduce or extract protected AIGCF material
+for text and data mining are expressly reserved under Article 4(3) of Directive
+(EU) 2019/790 and section 44b(3) of the German Copyright Act. This includes use
+of the material as training, fine-tuning, distillation or evaluation data for
+AI/ML models and inclusion in datasets for those purposes. Separate permission
+is required unless an applicable law, an existing license or a binding agreement
+already authorizes the use. AI_POLICY.json records this reservation in a
+machine-readable project format; TDM_POLICY.md explains its scope and delivery.
+
+This does not restrict the private local agent experiments expressly permitted
+in section 2, using AIGCF as a tool and data the user is entitled to use. It does
+not restrict ordinary authorized software execution, claim ownership of users'
+independent results, relicense third-party material, override mandatory statutory
+permissions or revoke prior valid permissions or binding platform rights.
 
 4. Scope and existing rights
 

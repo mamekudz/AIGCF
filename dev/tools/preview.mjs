@@ -21,7 +21,7 @@ export async function ServeDocs() {
             return;
         }
         const content = readFileSync(path.join(ROOT, "README.md"), "utf8").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-        _response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'" });
+        _response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "TDM-Reservation": "1", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'" });
         _response.end(`<!doctype html><html lang="en"><meta charset="utf-8"><title>AIGCF</title><style>body{max-width:90ch;margin:3rem auto;font:16px/1.6 system-ui}pre{white-space:pre-wrap}</style><pre>${content}</pre></html>`);
     });
     await new Promise((_resolve, _reject) => {

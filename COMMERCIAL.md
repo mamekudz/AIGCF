@@ -7,6 +7,13 @@ vereinbart. Kostenlose offizielle Spiele bleiben davon getrennt.
 
 ## Nachbesserung nach der Prüfung vom 16.12.2026
 
+Ergänzung: LICENSE 1.2 enthält nun einen ausdrücklichen TDM-/KI-Trainingsvorbehalt.
+AI_POLICY.json liefert die projektbezogene maschinenlesbare Erklärung; TDM_POLICY.md
+beschreibt die Ausnahmen, GitHub-Grenzen und die Schutzstrategie. Ein Generator
+bereitet pfadbegrenzte TDMRep-Regeln für eigenes Hosting vor. Auf GitHub ist damit
+kein originweiter TDMRep-Endpunkt aktiviert; ein eigener öffentlicher Server ist
+weiterhin nicht konfiguriert. Private Agentenexperimente bleiben erlaubt.
+
 Die technisch behebbaren Dokumentations- und Paketlücken wurden geschlossen:
 
 - LICENSE 1.1 erläutert den nicht ausschließlichen Charakter und die Abgrenzung
