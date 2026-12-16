@@ -6,9 +6,21 @@ precedence for the material they cover. Preserve the full applicable license
 texts and required attributions in redistributed components.
 
 - `dev/vendor/i18xe-sync/`: imported i18xe-sync 1.6.0 parser utilities;
-  existing MIT notices and `dev/vendor/provenance.json` remain authoritative.
+  the complete MIT terms are in `dev/vendor/i18xe-sync/LICENSE`. File-specific
+  historical notices remain unchanged; `dev/vendor/i18xe-sync/ATTRIBUTION.md`
+  records the source of the supplemented license text and its scope.
+  `dev/vendor/provenance.json` records original source hashes and supplement hashes.
 - npm dependencies, including `ws`, and build tools retain their own licenses.
   AIGCF's proprietary terms do not replace those licenses.
+- `ws@8.18.3`: MIT; its unmodified license is also supplied in
+  `licenses/ws.LICENSE`. The npm dependency retains its own upstream notices.
+  The vendored i18xe-sync parser is a development tool and is not included in
+  AIGCF's npm runtime package. Build dependencies are not relicensed by AIGCF.
+- The standalone Python client carries its own scoped THIRD_PARTY_NOTICES.md,
+  LICENSE and RIGHTS.md. It declares no third-party runtime dependencies.
+- Optional training environments, including NumPy and any bundled binary
+  libraries, require their own distribution-specific notices if redistributed.
+  They are not included in AIGCF's runtime packages by this notice.
 - The migrated OxydClassics framework code has its provenance recorded in
   `dev/migration-source.json`; migration alone does not establish a new chain
   of title or change earlier permissions.

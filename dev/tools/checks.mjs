@@ -77,7 +77,7 @@ export function CheckProject() {
     CheckDocs();
     PublicFiles();
     const provenance = ReadJson("dev/vendor/provenance.json");
-    for (const [file, hash] of Object.entries(provenance.files)) {
+    for (const [file, hash] of Object.entries({ ...provenance.files, ...provenance.supplements })) {
         const actual = createHash("sha256").update(readFileSync(path.join(ROOT, file))).digest("hex");
         if (actual !== hash) throw new Error('Vendored parser differs from its recorded source: <file/><context="build message"/>'.i18xTrans({ file }));
     }

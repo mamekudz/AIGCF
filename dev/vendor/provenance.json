@@ -13,5 +13,9 @@
         "dev/vendor/i18xe-sync/i18x.js": "52cc174af12a68450d1379a823176f7e6835fed7ed70a320c5f9173dbfbb16aa",
         "dev/vendor/i18xe-sync/i18xUnitsData.js": "b83238bfbc3d17e15e01af0ddd419f1d1f4aa79c3e737f545f11067ff4c45b65",
         "dev/vendor/i18xe-sync/package.json": "098ae68d2bb6dc0e9c3a02f2e97812f4f3cd3ca7fc5f8d7d261f471117741ef3"
+    },
+    "supplements": {
+        "dev/vendor/i18xe-sync/LICENSE": "57702f1e1506df195a0b194e87902cc93f83187a6d2af7b5fa89d750de9abc2c",
+        "dev/vendor/i18xe-sync/ATTRIBUTION.md": "65554ca22cd52797e37dfce4cfed0073dd37e9d95b92e993194ba3bec8033768"
     }
 }

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ dynamic = ["version"]
 description = "Standard-library client for the AI Game Challenge Framework"
 requires-python = ">=3.10"
 dependencies = []
-license = {file = "LICENSE"}
+license = "LicenseRef-AIGCF-Limited-Use"
+license-files = ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md"]
 
 [tool.setuptools]
 packages = ["aigcf"]

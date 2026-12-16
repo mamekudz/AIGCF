@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { ReadJson, Run } from "../tools/core.mjs";
 import { contract, matchContract } from "../../src/extended-contract.mjs";
 import { DESCRIPTOR } from "./fixtures/rotation.mjs";
@@ -17,8 +18,17 @@ test("package exports resolve and the installable archive excludes local data, t
     const [archive] = JSON.parse(Run(command, args));
     assert.ok(archive.files.some((_file) => _file.path === "src/core.mjs"));
     assert.ok(archive.files.some((_file) => _file.path === "python/aigcf/challenge.py"));
-    assert.ok(archive.files.every((_file) => /^(src\/|python\/|package.json$|README.md$)/.test(_file.path)));
+    for (const name of ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md", "python/LICENSE", "python/RIGHTS.md", "python/THIRD_PARTY_NOTICES.md", "licenses/ws.LICENSE"]) {
+        assert.ok(archive.files.some((_file) => _file.path === name));
+    }
+    assert.ok(archive.files.every((_file) => /^(src\/|python\/|licenses\/ws\.LICENSE$|package\.json$|README\.md$|LICENSE$|RIGHTS\.md$|THIRD_PARTY_NOTICES\.md$)/.test(_file.path)));
     assert.ok(archive.files.every((_file) => !/(__pycache__|\.pyc$|internal|\.local)/.test(_file.path)));
+});
+
+test("Python legal copies match their canonical sources and ws attribution matches the installed dependency", () => {
+    const read = (_file) => readFileSync(new URL("../../" + _file, import.meta.url), "utf8").replaceAll("\r", "");
+    for (const file of ["LICENSE", "RIGHTS.md"]) assert.equal(read("python/" + file), read(file));
+    assert.equal(read("licenses/ws.LICENSE"), read("node_modules/ws/LICENSE"));
 });
 
 test("optional extended contracts preserve base permissions and accept host identities", async () => {

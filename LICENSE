@@ -1,5 +1,5 @@
 AIGCF — Limited Use License and Reservation of Rights
-Version 1.0 — 2026-12-16
+Version 1.1 — 2026-12-16
 
 1. Copyright and character of this license
 
@@ -21,6 +21,15 @@ Running AIGCF as bundled in an official authorized game is permitted under that
 game's personal-use permission. Game assets, datasets, recordings and trained
 models are not licensed by this framework license merely because AIGCF can
 process them. Separate commercial and institutional permissions can be agreed.
+
+This permission is non-exclusive. Private, noncommercial use means use by a
+natural person for their own personal purposes, not work performed for or on
+behalf of a business, client or institution. Business evaluation, internal
+organizational use, commissioned development and organizational research require
+separate permission even if AIGCF itself is not sold and no fee is charged for
+access. Mandatory statutory permissions described in section 4 remain unaffected.
+These clarifications do not withdraw permissions validly granted under an earlier
+version of this license.
 
 3. Rights reserved
 

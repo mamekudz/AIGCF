@@ -2,7 +2,7 @@
     "name": "aigcf",
     "version": "0.8.1",
     "private": true,
-    "description": "AI Game Challenge Framework — engine-independent AI agent development, testing and benchmarking infrastructure.",
+    "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
     "engines": {
         "node": ">=22"
@@ -64,7 +64,10 @@
         "LICENSE",
         "RIGHTS.md",
         "THIRD_PARTY_NOTICES.md",
-        "python/LICENSE"
+        "python/LICENSE",
+        "python/RIGHTS.md",
+        "python/THIRD_PARTY_NOTICES.md",
+        "licenses/ws.LICENSE"
     ],
     "license": "SEE LICENSE IN LICENSE"
 }

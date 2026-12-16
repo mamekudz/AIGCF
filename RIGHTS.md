@@ -10,6 +10,11 @@ Produkte benötigen eine Erlaubnis, soweit nicht Gesetz oder bestehende Lizenz
 die Nutzung erlauben. Eine Namensnennung ersetzt diese Erlaubnis nicht.
 
 Die Lizenz erlaubt private, nichtkommerzielle lokale Erprobung, Anpassung und Adapterentwicklung; kommerzielle oder institutionelle Nutzung bitte gesondert vereinbaren.
+Privat meint die eigenen persönlichen Zwecke einer natürlichen Person. Arbeit
+für Unternehmen, Kunden oder Einrichtungen, betriebliche Erprobung und Forschung
+sind von dieser kostenlosen Erlaubnis nicht umfasst, auch ohne direkten Verkauf.
+Zwingende gesetzliche Nutzungsbefugnisse und früher wirksam erteilte Erlaubnisse
+bleiben bestehen. Die Erlaubnis ist nicht ausschließlich.
 Sie überträgt weder das Urheberrecht noch allgemeine Verwertungsrechte.
 Fremdmaterial und bereits wirksam erteilte Rechte bleiben unberührt.
 
