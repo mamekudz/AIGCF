@@ -15,7 +15,7 @@ test("gulp import is read-only and exposes complete grouped metadata", async () 
     assert.equal(tasks.µProjectTitle, "AIGCF");
     assert.deepEqual(tasks.µGroups, { collapsed: "all" });
     const names = Object.keys(tasks).filter((_name) => typeof tasks[_name] === "function");
-    assert.equal(names.length, 23);
+    assert.equal(names.length, 27);
     for (const name of names) {
         assert.equal(tasks[name].displayName, name);
         for (const field of ["µGroup", "µDisplayName", "µDescription"]) assert.ok(tasks[name][field].includes("<context="));

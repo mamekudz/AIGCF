@@ -1,0 +1,12 @@
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #10191e; color: #e8f0f3; }
+body { margin: 0; } main { max-width: 900px; margin: 2rem auto; padding: 0 1.2rem 2rem; }
+header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; } h1 { font-size: 1.6rem; margin: 0; }
+p { margin: .5rem 0; color: #aebfc8; } .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 1rem 0; }
+.controls label { display: grid; gap: .2rem; } input[type=number] { width: 9rem; }
+button, input { font: inherit; border: 1px solid #536775; border-radius: .4rem; padding: .5rem .8rem; background: #1d2b35; color: inherit; }
+button { cursor: pointer; } button:disabled { opacity: .4; cursor: default; } #start { background: #116f65; } #stop { border-color: #df8c7c; }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid #6be2cd; outline-offset: 3px; }
+.permission { display: flex; align-items: center; gap: .6rem; } .permission input { width: 1.2rem; height: 1.2rem; }
+.disclosure { font-size: .9rem; } #status { color: #6be2cd; min-height: 1.6rem; font-weight: 600; }
+canvas { width: 100%; max-width: 800px; height: auto; display: block; border: 1px solid #536775; background: #000; image-rendering: pixelated; touch-action: none; }
+output { display: block; margin-top: 1rem; font: .85rem/1.6 ui-monospace, monospace; color: #aebfc8; } #error { color: #ffaaa0; }

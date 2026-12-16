@@ -1,6 +1,57 @@
 [
     {
         "main": 0,
+        "minor": 8,
+        "revision": 0,
+        "info": [
+            "Integrate Bolo and Oxyd Classics through local AIGCF package dependencies while retaining game-specific extensions.<context=\"release note\"/>",
+            "Expose narrow host extension points for compatible replay analysis, clocks and local read-only views.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 0,
+        "minor": 7,
+        "revision": 0,
+        "info": [
+            "Add a local Bolo browser pilot using frozen tracking rules, limited observations and worker lifecycle controls.<context=\"release note\"/>",
+            "Add separate preparation and commit/push tasks for approved internal concepts in a verified private repository.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 6,
+        "revision": 0,
+        "info": [
+            "Add adapter-driven realtime scheduling, simulation and elapsed-time measurements, and engine-neutral planning.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 5,
+        "revision": 0,
+        "info": [
+            "Add the shared standard-library Python client with generated commands and cross-transport integration checks.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 4,
+        "revision": 0,
+        "info": [
+            "Add shared local REST, WebSocket and MCP stdio transports with compatible proxy connections and lifecycle checks.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 3,
+        "revision": 0,
+        "info": [
+            "Extract step-based challenge sessions, permissions, contracts, replay verification and practice reports from OxydClassics.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
         "minor": 2,
         "revision": 0,
         "info": [

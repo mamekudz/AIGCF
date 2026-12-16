@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { ROOT, LOCALES, ReadJson, Version, Files, Run, Write, Git, PublicFiles, CheckTool } from "./core.mjs";
 import { CheckDocs, BuildDocs } from "./docs.mjs";
+import { BuildPython, CheckPython } from "./python.mjs";
 
 export function CheckVersions() {
     const releases = ReadJson("RELEASES.json");
@@ -62,7 +63,8 @@ export function ExtractI18x() {
 export function CheckDependencies() {
     console.log(CheckTool("git"));
     if (Number(process.versions.node.split(".")[0]) < 22) throw new Error('Node.js 22 or later is required.<context="build message"/>'.i18xTrans());
-    for (const [name, version] of Object.entries(ReadJson("package.json").devDependencies)) {
+    const manifest = ReadJson("package.json");
+    for (const [name, version] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) {
         if (ReadJson("node_modules/" + name + "/package.json").version !== version) throw new Error('Dependency version mismatch: <name/><context="build message"/>'.i18xTrans({ name }));
     }
     if (process.platform === "win32") Run("where.exe", ["robocopy.exe"]);
@@ -71,6 +73,7 @@ export function CheckDependencies() {
 
 export function CheckProject() {
     CheckVersions();
+    CheckPython();
     CheckDocs();
     PublicFiles();
     const provenance = ReadJson("dev/vendor/provenance.json");
@@ -78,12 +81,13 @@ export function CheckProject() {
         const actual = createHash("sha256").update(readFileSync(path.join(ROOT, file))).digest("hex");
         if (actual !== hash) throw new Error('Vendored parser differs from its recorded source: <file/><context="build message"/>'.i18xTrans({ file }));
     }
-    for (const file of ["gulpfile.mjs", ...Files("dev/tools"), ...Files("dev/tests")].filter((_file) => _file.endsWith(".mjs"))) Run(process.execPath, ["--check", file]);
+    for (const file of ["gulpfile.mjs", ...Files("dev/tools"), ...Files("dev/tests"), ...Files("src"), ...Files("dev/pilots")].filter((_file) => _file.endsWith(".mjs"))) Run(process.execPath, ["--check", file]);
     CheckI18x();
     console.log('Project checks passed.<context="build message"/>'.i18xTrans());
 }
 
 export function BuildProject() {
+    BuildPython();
     BuildDocs();
     CheckProject();
     Write("dist/build.json", JSON.stringify({ project: "AIGCF", version: Version() }, null, 4) + "\n");

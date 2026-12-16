@@ -15,3 +15,9 @@ coverage/
 backups/
 .DS_Store
 Thumbs.db
+__pycache__/
+*.py[cod]
+*.egg-info/
+python/build/
+python/dist/
+dev/docs/internal/

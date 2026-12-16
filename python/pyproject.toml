@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigcf"
+dynamic = ["version"]
+description = "Standard-library client for the AI Game Challenge Framework"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["aigcf"]
+py-modules = ["challenge", "commands"]
+
+[tool.setuptools.dynamic]
+version = {attr = "aigcf._version.__version__"}

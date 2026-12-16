@@ -2,7 +2,7 @@
 
 <img src="assets/logo.svg" alt="AIGCF logo" width="112" height="112">
 
-**In development.** AIGCF is not yet a complete, usable framework. The current version provides project tools, documentation and publication preparation. The domain functionality from OxydClassics will be migrated and generalized incrementally; it is not yet available here as a runtime.
+**In development.** AIGCF is not yet a complete framework. Since 0.3.0 it includes an executable core migrated from OxydClassics alongside project tools and documentation: step-based sessions, permissions, an operation registry, replay verification, isolated predictions and local practice reports. Version 0.4.0 added local REST, WebSocket and MCP stdio interfaces with a shared proxy bridge. The [shared Python client](dev/docs/python.de-DE.src.md) has been available since 0.5.0. Version 0.6.0 added a [real-time clock and timing measurements](dev/docs/timing.de-DE.src.md) through explicit adapter capabilities. Bolo 1986 is the first complete reference pilot; other engines and native systems are long-term targets. Further extensions are being migrated incrementally.
 
 ## Project description
 
@@ -19,20 +19,24 @@ The planned migration scope follows the existing reference project:
 - **Comparisons and challenges:** practice reports, separate scoring categories, participants, matchmaking and multiplayer workflows.
 - **Training and transfer:** reusable solution-verification and strategy-comparison workflows; game-specific strategies remain with the adapter.
 
-This list describes the planned migration, not functionality already implemented in AIGCF. Each component's maturity will be checked against its code and tests during migration. In particular, local practice reports are not equivalent to independently verified official competition results. Game assets, private configuration, personal recordings and confidential tasks will not be included in the general framework core.
+This list describes the overall planned migration scope. The [migration documentation](dev/docs/migration.de-DE.src.md) describes the available initial core, its limitations and an executable example. Since 0.8.0, Bolo and OxydClassics use the local AIGCF package dependency; compatibility facades preserve existing import paths. In particular, local practice reports are not equivalent to independently verified official competition results. Game assets, private configuration, personal recordings and confidential tasks are not included in the general framework core.
 
 ## Local development
 
-Install Node.js 22 or later and Git, then run in the project root:
+Install Node.js 22 or later and Git; the complete tests also require Python 3.10 or later (set `AIGCF_PYTHON` if needed). Then run in the project root:
 
 ```sh
 npm ci
 npm run build
 npm test
+npm run test:challenge
+npm run test:transport
+npm run test:python
+npm run test:clock
 npm run tasks
 ```
 
-`npm start` serves the generated README as a local document preview; its URL appears in the log. `npm stop` stops only that preview. There is no framework runtime server yet.
+`npm start` serves the generated README as a local document preview; its URL appears in the log. `npm stop` stops only that preview. An adapter explicitly starts a local framework service using `Listen`; the [transport documentation](dev/docs/transports.de-DE.src.md) covers REST, WebSocket and MCP. The document preview does not start a game adapter.
 
 | Task | Command |
 | --- | --- |
@@ -71,3 +75,13 @@ Keep server configuration private in `.local/server.json`: `host` is an SSH host
 ## i18x tooling
 
 Like microGulp, AIGCF uses the unmodified parser copy from i18xe-sync 1.6.0 without installing the full npm package and its old HTTP dependencies. Its provenance and hashes are recorded in [dev/vendor/provenance.json](dev/vendor/provenance.json). Runtime translation uses `gulp-mu-gulp-api`. The parser and task runtime run in separate processes. No server synchronization takes place.
+
+## Local Bolo browser pilot
+
+Since 0.7.0 a small rule-based Bolo bot runs in a browser worker with start, pause, abort and manual takeover. It uses the existing tracking rules, a limited research profile and unchanged game physics. No model training has been performed. Setup, observation schema and local checks: [Bolo pilot](dev/docs/bolo-pilot.de-DE.src.md).
+
+Internal concepts remain separate from the public export. The `private:prepare` and `private:publish` tasks transfer explicitly approved documents into a verified private repository; see [private concept maintenance](dev/docs/private-concepts.de-DE.src.md).
+
+## Package integration
+
+Since 0.8.0, Bolo and OxydClassics use the local AIGCF package dependency. Shared course evaluation, leaderboards, heatmaps and multiplayer workflows have been migrated into the framework. Adapters and private host configuration remain in the games. Bolo's published GitHub Pages edition offers a local browser rule-based bot with manual takeover. [Installation, package boundaries and acceptance checks](dev/docs/integration.de-DE.src.md).

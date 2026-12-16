@@ -46,7 +46,7 @@ export function PublicFiles() {
     if (!Array.isArray(files) || new Set(files).size !== files.length) throw new Error('Invalid public file list.<context="build message"/>'.i18xTrans());
     for (const file of files) {
         if (typeof file !== "string" || !/^[\w./-]+$/.test(file) || file.split("/").some((_part) => _part === "..") || path.isAbsolute(file)
-            || /(?:^|\/)(?:node_modules|\.local|\.git|\.microgulp|dist|temp|backups|coverage|private|server\.json)(?:\/|$)|\.env|\.local\.|\.(?:pem|key|pfx|log)$/i.test(file)) {
+            || /(?:^|\/)(?:node_modules|\.local|\.git|\.microgulp|dist|temp|backups|coverage|private|internal|server\.json)(?:\/|$)|\.env|\.local\.|\.(?:pem|key|pfx|log)$/i.test(file)) {
             throw new Error('Private or invalid public path: <file/><context="build message"/>'.i18xTrans({ file }));
         }
         let current = ROOT;

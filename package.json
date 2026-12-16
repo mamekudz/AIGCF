@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.2.0",
+    "version": "0.8.0",
     "private": true,
     "description": "AI Game Challenge Framework — engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
@@ -18,10 +18,48 @@
         "docs": "gulp docs:build",
         "tasks": "gulp --tasks",
         "start": "gulp serve",
-        "stop": "gulp stop"
+        "stop": "gulp stop",
+        "test:challenge": "node --test dev/tests/challenge.test.mjs",
+        "test:reference": "node --test dev/tests/reference.test.mjs",
+        "test:transport": "node --test dev/tests/transport.test.mjs",
+        "test:python": "node --test dev/tests/python.test.mjs",
+        "test:clock": "node --test dev/tests/clock.test.mjs",
+        "pilot:bolo": "gulp serve:bolo-pilot",
+        "test:bolo-pilot": "node --test dev/tests/bolo-pilot.test.mjs"
     },
     "devDependencies": {
         "gulp": "5.0.1",
         "gulp-mu-gulp-api": "0.9.0"
-    }
+    },
+    "exports": {
+        ".": "./src/index.mjs",
+        "./core": "./src/core.mjs",
+        "./gate": "./src/gate.mjs",
+        "./contract": "./src/contract.mjs",
+        "./protocol": "./src/protocol.mjs",
+        "./practice-report": "./src/practice-report.mjs",
+        "./transport": "./src/transport.mjs",
+        "./proxy": "./src/proxy.mjs",
+        "./stdio": "./src/stdio.mjs",
+        "./clock": "./src/solo-clock.mjs",
+        "./validation": "./src/validation.mjs",
+        "./browser-agent": "./src/browser-agent.mjs",
+        "./heatmap": "./src/heatmap.mjs",
+        "./courses": "./src/courses.mjs",
+        "./leaderboard": "./src/leaderboard.mjs",
+        "./rankings": "./src/rankings.mjs",
+        "./multiplayer": "./src/multiplayer.mjs",
+        "./extended-contract": "./src/extended-contract.mjs",
+        "./course-challenge": "./src/course-challenge.mjs"
+    },
+    "dependencies": {
+        "ws": "8.18.3"
+    },
+    "files": [
+        "src/*.mjs",
+        "python/aigcf/*.py",
+        "python/challenge.py",
+        "python/commands.py",
+        "python/pyproject.toml"
+    ]
 }

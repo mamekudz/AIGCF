@@ -1,0 +1,41 @@
+{
+    "source": "OxydClassics/ai-challenge",
+    "protocolVersion": "0.2.0",
+    "files": {
+        "protocol.mjs": "b44779b0b9e4631f3b291b3b105c22b73396b35b2b83f6cbafdf448772b7784e",
+        "gate.mjs": "a9ea2ae197cdd396128293aafeb25b6e2a2b70bab0301dbeeb68dd03fa452256",
+        "core.mjs": "1e5435b34ac684c8ce10fa654b18bda88d1b4aec4c4df8594837859e749848f1",
+        "contract.mjs": "72dee36c7c8bb30e6b2eee165818e1a7957e1c30b375309db837313a94485d3c",
+        "practice-report.mjs": "30c58c2ca86aacdab47daf6509e92ad2d07f36c89265013b7c382e05e048e6bc",
+        "transport.mjs": "4a78931dfc07d773de8740ec474aa586279b8b431e4948b2e32e2d14c34ee9fb",
+        "stdio.mjs": "2d456f3774193fb9068d263a9206df422a7cb30d73a717d99fb9f02a6897c36c",
+        "proxy.mjs": "abef8b71cffef20f422c624d739df3f665ece0e59ceb01c7d6cc5c7731f66c4a",
+        "python/challenge.py": "fa0f8cfe8115b36c341fbf7527658879f4e6d0280cafcec79c151c1ca69c481c",
+        "python/commands.py": "931247064af1fc7864298f0f3f2518b2c9118610a0d16188036f4e6b1b9d85a4",
+        "solo-clock.mjs": "da42137c7bac4fef1eeddb5536784533b85932172727930ecc3e5932acc0c48a",
+        "heatmap.mjs": "32094e9566f8deb534b4e4963d6d363c8291ce3503b44d010670a51b81a31fa5",
+        "multiplayer.mjs": "e14387ad88984ceed4c23fd5873968e71610d4306016a695cc027f5ffb807bee",
+        "courses.mjs": "85d60cbfc6abf5cdb70bce66c31fd66bc0d84c37422b568d061295f8441037b1",
+        "rankings.mjs": "5b56d2fe2c7647095948f513c1a25b6d14fc5c97fe5adf05f0a2e151075d0541",
+        "leaderboard.mjs": "1a906bc98a28b3f4d8a077e8869201af9d809b298658c8ab04e822ced29c3e59"
+    },
+    "integratedFiles": {
+        "protocol.mjs": "1af17ae7c14f194765fae5eda8a18913a4dc993775fb36ff4717bd4b99a86ee5",
+        "gate.mjs": "16f9e77b8f07528cbd2abf09317e817851358b43e3106ad3e04503d568ca4a2d",
+        "core.mjs": "d559c680facaabe5dfe9ca1ab2a9e3e9283ac8f5dac29f1a079cd564b6b8d752",
+        "contract.mjs": "28fb267985f24c02401ddb9480029ff3b1c2700f8c9096f89c6ca153c1791c4e",
+        "practice-report.mjs": "dd303c5fe1a01ac0b3ba521a0ab9ef24bcd9b750d35cd7455f8088eb430290b5",
+        "transport.mjs": "43f1bbbc80718867d7e8d3756a63d54f2188902b0ad9378d307233b5e1f6751a",
+        "stdio.mjs": "17bf4a6476c89a7a717cf8814402da49d42b672022fd3f87355204b5c7bdebf9",
+        "proxy.mjs": "cd20113df006c17c2eb982d632dd74aa85914273163c6764c61c3c19fb05898f",
+        "python/challenge.py": "ba53492c5bc8608c78f290aaf41598217637bde6dac872c1c44142af000ac7ab",
+        "python/commands.py": "931247064af1fc7864298f0f3f2518b2c9118610a0d16188036f4e6b1b9d85a4",
+        "solo-clock.mjs": "d1b8c47a07ac5645a9006b172f00d3b8b37d567d58c685d9ea8f7891d8b35d0f",
+        "heatmap.mjs": "4c17195174a639176a658de5f33e1440f0db3429ebdf358120f710a8a9b1ca00",
+        "multiplayer.mjs": "1ac0a5fb2cc42de464af1f72d7b9df9f7b21a6ccd7e83557c67504616715b14a",
+        "courses.mjs": "4fa738b3d1d1209ff99d7beba80358bf30281e7d7fd49aeeb324b516bf065a34",
+        "rankings.mjs": "f240b829186ba4e745eaf16db4384aefda9015ec2b413caac966a378c45e8dea",
+        "leaderboard.mjs": "e817d369bf51f2f240fb56ca236508e7fef0eda4f8dfa012f7d8b206b68c1f2b"
+    },
+    "integrationNote": "Original extraction hashes remain in files; integratedFiles records the explicitly authorized package migration."
+}

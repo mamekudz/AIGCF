@@ -1,0 +1,144 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { Challenge, Gate, Contract, GROUPS, PRACTICE, PracticeReport, Hash, PROTOCOL_VERSION } from "aigcf";
+import { Rotation, SPEC, DESCRIPTOR } from "./fixtures/rotation.mjs";
+
+function _Create(_test, _enabled = PRACTICE) {
+    const adapter = new Rotation();
+    const contract = Contract(DESCRIPTOR);
+    const gate = new Gate(contract.registry, { enabled: _enabled });
+    const core = new Challenge({ adapter, gate });
+    _test.after(() => core.close());
+    return { core, gate, adapter, ...contract };
+}
+
+test("independent adapter: attempts, observation digests, replay and verified practice report", async (_test) => {
+    const { core, adapter } = _Create(_test);
+    const { id } = await core.dispatch("create", SPEC);
+    assert.deepEqual((await core.dispatch("observe", { id })).grid, [[[0]]]);
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ dx: 1, ticks: 1 }] }));
+    await core.dispatch("step", { id, inputs: [{ rotate: -1, ticks: 1 }] });
+    await core.dispatch("reset", { id });
+    await core.dispatch("step", { id, inputs: [{ rotate: 1, ticks: 1 }] });
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ rotate: 1, ticks: 1 }] }), /finished/);
+    const replay = await core.dispatch("export", { id });
+    assert.equal(replay.version, PROTOCOL_VERSION);
+    assert.equal(replay.result.attempts, 2);
+    assert.equal(replay.result.metrics.accuracy, 0.5);
+    assert.equal(replay.result.simulatedMs, 200);
+    assert.equal(replay.result.bestTicks, 1);
+    assert.equal(replay.result.observations, 1);
+    assert.equal((await core.dispatch("verify", { replay })).valid, true);
+    const report = await PracticeReport(core, replay);
+    assert.equal(report.official, false);
+    assert.equal(report.replayDigest, Hash(replay));
+    assert.equal(report.conditions.game, "rotation");
+    const tampered = structuredClone(replay);
+    tampered.result.ticks++;
+    assert.equal((await core.dispatch("verify", { replay: tampered })).valid, false);
+    await assert.rejects(PracticeReport(core, tampered), /replay_mismatch/);
+    tampered.division.game = "foreign";
+    await assert.rejects(core.dispatch("verify", { replay: tampered }), /incompatible_replay/);
+    await core.dispatch("close", { id });
+    assert.equal(adapter.opened, adapter.closed);
+});
+
+test("queued requests and exported headers cannot be changed by callers", async (_test) => {
+    const { core } = _Create(_test);
+    const spec = structuredClone(SPEC);
+    const pending = core.dispatch("create", spec);
+    spec.seed = 123;
+    const { id } = await pending;
+    const replay = await core.dispatch("export", { id });
+    assert.equal(replay.spec.seed, SPEC.seed);
+    replay.spec.seed = 555;
+    replay.division.game = "foreign";
+    assert.equal((await core.dispatch("export", { id })).spec.seed, SPEC.seed);
+    const request = { id, inputs: [{ rotate: 1, ticks: 1 }] };
+    const step = core.dispatch("step", request);
+    request.inputs[0].rotate = -1;
+    assert.equal((await step).status, "won");
+});
+
+test("revocation cancels queued work, closes drivers and leaves other permissions usable", async (_test) => {
+    const { core, gate, adapter } = _Create(_test);
+    const { id } = await core.dispatch("create", SPEC);
+    const queued = core.dispatch("step", { id, inputs: [{ rotate: 1, ticks: 1 }] });
+    gate.change("simulation", false);
+    await assert.rejects(queued, /revoked/);
+    await core.stopping;
+    assert.equal(adapter.opened, adapter.closed);
+    assert.equal(core.sessions.size, 0);
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ rotate: 1, ticks: 1 }] }), /group_disabled/);
+    assert.equal((await core.dispatch("catalog")).profiles.length, 1);
+    await core.close();
+    assert.equal(gate.listeners.size, 0);
+    await assert.rejects(core.dispatch("catalog"), /challenge_closed/);
+});
+
+test("prediction is isolated and requires explicit research permissions", async (_test) => {
+    const { core } = _Create(_test, GROUPS);
+    const { id } = await core.dispatch("create", { ...SPEC, mode: "research" });
+    assert.equal((await core.dispatch("predict", { id, inputs: [{ rotate: 1, ticks: 1 }] })).status, "won");
+    assert.equal((await core.dispatch("result", { id })).ticks, 0);
+    assert.equal((await core.dispatch("observe", { id })).status, "running");
+    const ordinary = await core.dispatch("create", SPEC);
+    await assert.rejects(
+        core.dispatch("predict", { id: ordinary.id, inputs: [{ rotate: 1, ticks: 1 }] }),
+        /profile_denied/,
+    );
+});
+
+test("closed schemas, disabled extensions, first-attempt policy and session budget", async (_test) => {
+    const { core, api, tools, registry } = _Create(_test);
+    assert.equal(Object.keys(registry).length, 12);
+    assert.ok(api.paths["/sessions/{id}"].delete);
+    assert.equal(tools.length, 12);
+    assert.ok(Contract({ ...DESCRIPTOR, timing: true }).registry.timing);
+    assert.throws(() => Contract({ ...DESCRIPTOR, heatmap: true }), /unsupported_extension/);
+    await assert.rejects(core.dispatch("create", { ...SPEC, clock: "realtime" }));
+    await assert.rejects(core.dispatch("create", { ...SPEC, extra: true }));
+    await assert.rejects(core.dispatch("create", { ...SPEC, game: "foreign" }), /unsupported_game/);
+    await assert.rejects(core.dispatch("__proto__"), /unknown_command/);
+    const { id } = await core.dispatch("create", { ...SPEC, policy: "first" });
+    await assert.rejects(core.dispatch("reset", { id }), /first_attempt_only/);
+    for (let index = 0; index < 3; index++) await core.dispatch("create", SPEC);
+    await assert.rejects(core.dispatch("create", SPEC), /session_limit/);
+});
+
+test("revocation during adapter creation closes the late driver and prevents session publication", async (_test) => {
+    const entered = Promise.withResolvers();
+    const resume = Promise.withResolvers();
+    class DelayedRotation extends Rotation {
+        async open() {
+            const driver = await super.open();
+            entered.resolve();
+            await resume.promise;
+            return driver;
+        }
+    }
+    const adapter = new DelayedRotation();
+    const gate = new Gate(Contract(DESCRIPTOR).registry, { enabled: PRACTICE });
+    const core = new Challenge({ adapter, gate });
+    _test.after(() => core.close());
+    const pending = core.dispatch("create", SPEC);
+    const rejected = assert.rejects(pending, /revoked/);
+    await entered.promise;
+    gate.stop();
+    resume.resolve();
+    await rejected;
+    assert.equal(core.sessions.size, 0);
+    assert.equal(adapter.opened, adapter.closed);
+});
+
+test("fixed profiles and permission defaults fail closed", async (_test) => {
+    const { registry } = Contract(DESCRIPTOR);
+    const gate = new Gate(registry, { enabled: PRACTICE, fixedProfile: "reasoning" });
+    const core = new Challenge({ adapter: new Rotation(), gate });
+    _test.after(() => core.close());
+    assert.throws(() => gate.change("research", true), /sealed_profile/);
+    await assert.rejects(core.dispatch("create", { ...SPEC, mode: "research" }), /profile_denied/);
+    assert.ok((await core.dispatch("create", SPEC)).id);
+    const disabled = new Gate(registry);
+    assert.throws(() => disabled.authorize("catalog", {}, undefined, disabled.epoch), /group_disabled/);
+});

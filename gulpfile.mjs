@@ -1,3 +1,5 @@
+import { ServeBoloPilot, StopBoloPilot } from "./dev/tools/bolo-pilot.mjs";
+import { PreparePrivateGit, PublishPrivateGit } from "./dev/tools/private-git.mjs";
 import { LogAccordion } from "gulp-mu-gulp-api";
 import { ROOT, ReadJson, Version, Git, Run, Exclusive, RemoveGenerated } from "./dev/tools/core.mjs";
 import { BuildDocs, DocsDiff } from "./dev/tools/docs.mjs";
@@ -30,7 +32,9 @@ async function GitStatus() {
 }
 async function Build() { await Exclusive(BuildProject); }
 async function Check() { CheckProject(); }
-async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs"], { stdio: "inherit" }); }); }
+async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
+async function PilotServe() { await ServeBoloPilot(); }
+async function PilotStop() { await StopBoloPilot(); }
 async function Serve() { await ServeDocs(); }
 async function Stop() { await StopDocs(); }
 async function Dependencies() { CheckDependencies(); }
@@ -44,6 +48,8 @@ async function Export() { await Exclusive(ExportPublic); }
 async function ExportCheck() { VerifyExport(); }
 async function GitPrepare() { await Exclusive(PrepareGit); }
 async function GitPublish() { await Exclusive(PublishGit); }
+async function PrivatePrepare() { await Exclusive(PreparePrivateGit); }
+async function PrivatePublish() { await Exclusive(PublishPrivateGit); }
 async function ServerPrepare() { await Exclusive(PrepareServer); }
 async function ServerInspect() { ServerStatus(); }
 async function ServerPublish() { await Exclusive(PublishServer); }
@@ -62,6 +68,8 @@ for (const [task, name, group, label, description, writes] of [
     [Build, "build", DEVELOPMENT, 'Build project<context="µDisplayName"/>'.i18xRegister(), 'Generate documentation and check the project.<context="µDescription"/>'.i18xRegister(), true],
     [Check, "check", DEVELOPMENT, 'Check project<context="µDisplayName"/>'.i18xRegister(), 'Check syntax, versions, documentation and catalogs.<context="µDescription"/>'.i18xRegister()],
     [Test, "test", DEVELOPMENT, 'Run tests<context="µDisplayName"/>'.i18xRegister(), 'Build and test publication boundaries and local services.<context="µDescription"/>'.i18xRegister(), true],
+    [PilotServe, "serve:bolo-pilot", DEVELOPMENT, 'Start Bolo browser pilot<context="µDisplayName"/>'.i18xRegister(), 'Run the local Bolo reference bot with explicit research permission.<context="µDescription"/>'.i18xRegister()],
+    [PilotStop, "stop:bolo-pilot", DEVELOPMENT, 'Stop Bolo browser pilot<context="µDisplayName"/>'.i18xRegister(), 'Stop only this local pilot server using its control token.<context="µDescription"/>'.i18xRegister()],
     [Serve, "serve", DEVELOPMENT, 'Start documentation preview<context="µDisplayName"/>'.i18xRegister(), 'Serve the README on a local loopback port until stopped.<context="µDescription"/>'.i18xRegister()],
     [Stop, "stop", DEVELOPMENT, 'Stop documentation preview<context="µDisplayName"/>'.i18xRegister(), 'Stop only this project preview using its control token.<context="µDescription"/>'.i18xRegister()],
     [Dependencies, "check:dependencies", MAINTENANCE, 'Check dependencies<context="µDisplayName"/>'.i18xRegister(), 'Verify installed packages and required tools.<context="µDescription"/>'.i18xRegister()],
@@ -75,6 +83,8 @@ for (const [task, name, group, label, description, writes] of [
     [ExportCheck, "export:check", PUBLICATION, 'Verify public package<context="µDisplayName"/>'.i18xRegister(), 'Reject unexpected files and mismatched hashes.<context="µDescription"/>'.i18xRegister()],
     [GitPrepare, "git:prepare", PUBLICATION, 'Prepare Git publication<context="µDisplayName"/>'.i18xRegister(), 'Check the exact repository and public package without staging or pushing.<context="µDescription"/>'.i18xRegister(), true],
     [GitPublish, "git:publish", PUBLICATION, 'Commit and push to GitHub<context="µDisplayName"/>'.i18xRegister(), 'Validate, stage approved files, commit and push to mamekudz/AIGCF main.<context="µDescription"/>'.i18xRegister(), true],
+    [PrivatePrepare, "private:prepare", PUBLICATION, 'Prepare internal concepts<context="µDisplayName"/>'.i18xRegister(), 'Copy approved internal documents into the separate private repository for review.<context="µDescription"/>'.i18xRegister(), true],
+    [PrivatePublish, "private:publish", PUBLICATION, 'Commit and push internal concepts<context="µDisplayName"/>'.i18xRegister(), 'Verify privacy and commit the reviewed snapshot to the private repository.<context="µDescription"/>'.i18xRegister(), true],
     [ServerPrepare, "server:prepare", PUBLICATION, 'Prepare server publication<context="µDisplayName"/>'.i18xRegister(), 'Validate private configuration and create a local release archive.<context="µDescription"/>'.i18xRegister(), true],
     [ServerInspect, "server:status", PUBLICATION, 'Check server status<context="µDisplayName"/>'.i18xRegister(), 'Read current, previous and pending release identifiers over SSH.<context="µDescription"/>'.i18xRegister()],
     [ServerPublish, "server:publish", PUBLICATION, 'Publish to server<context="µDisplayName"/>'.i18xRegister(), 'Upload, activate and verify a release; restore the previous release on failure.<context="µDescription"/>'.i18xRegister(), true],
@@ -93,3 +103,7 @@ export { Info as info, Releases as releases, GitStatus as "git:status", Build as
     DocumentationDiff as "docs:diff", DocumentationBuild as "docs:build", Export as "export", ExportCheck as "export:check",
     GitPrepare as "git:prepare", GitPublish as "git:publish", ServerPrepare as "server:prepare", ServerInspect as "server:status",
     ServerPublish as "server:publish", ServerRollback as "server:rollback" };
+
+export { PrivatePrepare as "private:prepare", PrivatePublish as "private:publish" };
+
+export { PilotServe as "serve:bolo-pilot", PilotStop as "stop:bolo-pilot" };
