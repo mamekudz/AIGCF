@@ -2,7 +2,9 @@ import { check } from "./validation.mjs";
 
 // Small tick-bound worker controller. It does not own the engine or its clock.
 export class BrowserAgent {
-    constructor({ worker: _worker, validate: _validate, now: _now = () => performance.now() }) {
+    constructor({ worker: _worker, validate: _validate, now: _now = () => performance.now(), lateAction: _lateAction = "discard" }) {
+        check(["discard", "remaining"].includes(_lateAction), "invalid_late_action_policy");
+        this.lateAction = _lateAction;
         this.factory = _worker;
         this.validate = _validate;
         this.now = _now;
@@ -54,7 +56,12 @@ export class BrowserAgent {
         if (this.state !== "running") return null;
         if (this.action && this.action.atTick < _tick) {
             this.metrics.missedDeadlines++;
-            this.action = null;
+            const skipped = _tick - this.action.atTick;
+            // Never extend an action beyond its original observation window.
+            if (this.lateAction === "remaining" && skipped < this.action.ticks) {
+                this.action.ticks -= skipped;
+                this.action.atTick = _tick;
+            } else this.action = null;
         }
         if (!this.action || this.action.atTick !== _tick) return null;
         const action = { ...this.action, ticks: 1 };

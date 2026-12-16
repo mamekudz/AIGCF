@@ -32,3 +32,9 @@ Die Spielseite bietet „Let local AI play“, „Pause AI“ und „Take over m
 In AIGCF: `npm test`; zusätzlich `AIGCF_REFERENCE_ROOT` und `AIGCF_BOLO_ROOT` auf die beiden Challenge-Verzeichnisse setzen und `npm run test:reference` ausführen. Die ursprünglichen Extraktionsprüfsummen bleiben in `dev/migration-source.json.files` erhalten; `integratedFiles` dokumentiert die bewusst umgestellten Spielmodule.
 
 In Bolo: `npm test` im Challenge-Verzeichnis sowie die vorhandenen Classic-/Renew-Spieltests. In Oxyd: `npm test` sowohl im Challenge-Verzeichnis als auch im Projektstamm. Optionale Gymnasium-Prüfungen benötigen dessen gesonderte Installation. Bestehende dokumentierte Replay-Ausnahmen sind von neu auftretenden Abweichungen zu unterscheiden.
+
+## Veröffentlichungsgrenze nach der lokalen Umstellung
+
+Die lokale Integration ist noch kein portables Serverpaket. Stand der Prüfung vom 16.12.2026: Oxyds `server/deploy/deploy.mjs` packt die umgestellten Fassaden, aber noch kein AIGCF-Paket. Die Abhängigkeit `file:../../AIGCF` setzt den benachbarten Entwicklungsordner voraus. Vor einem Server-Release muss der Export einen geprüften, festgelegten AIGCF-Paketstand einschließlich erforderlicher Laufzeitabhängigkeiten enthalten und in einem isolierten Verzeichnis ohne Nachbarprojekte geprüft werden.
+
+Oxyds `git:push` veröffentlicht dagegen das gebaute Browser-Spiel und freigegebene Dokumentation nach GitHub Pages; die Challenge-Laufzeit und Serverdienste gehören nicht zu diesem Export. Eine Pages-Veröffentlichung ersetzt daher keine Prüfung des Serverpakets. Operatorfenster und spielspezifische Lern- und Planungsfunktionen verbleiben weiterhin beim Host.

@@ -24,6 +24,14 @@ The planned migration scope follows the existing reference project:
 
 This list describes the overall planned migration scope. The [migration documentation](dev/docs/migration.de-DE.src.md) describes the available initial core, its limitations and an executable example. Since 0.8.0, Bolo and OxydClassics use the local AIGCF package dependency; compatibility facades preserve existing import paths. In particular, local practice reports are not equivalent to independently verified official competition results. Game assets, private configuration, personal recordings and confidential tasks are not included in the general framework core.
 
+## Try Bolo in your browser
+
+[Play Bolo Classic 1986](https://mamekudz.github.io/Bolo-Orignal-1986/) · [Bolo repository](https://github.com/mamekudz/Bolo-Orignal-1986)
+
+The Bolo example demonstrates AIGCF's local browser integration. Use the AI controls to start or pause the rule-based bot, or take over manually. The bot runs locally in the browser without an AI service. It uses fixed rules and is not yet a trained or self-learning model. AI-assisted games do not submit human highscores.
+
+Starting with Bolo 2.2.0, **B** also switches between the bot and manual control, including while the mouse is locked. The published Pages version may lag behind local development.
+
 ## Local development
 
 Install Node.js 22 or later and Git; the complete tests also require Python 3.10 or later (set `AIGCF_PYTHON` if needed). Then run in the project root:
@@ -114,6 +122,14 @@ Der vorgesehene Übernahmeumfang orientiert sich am vorhandenen Referenzprojekt:
 - **Training und Transfer:** wiederverwendbare Abläufe für Lösungsprüfung und Strategievergleiche; spielspezifische Strategien verbleiben beim Adapter.
 
 Diese Liste beschreibt den gesamten geplanten Übernahmeumfang. Den tatsächlich verfügbaren ersten Kern, seine Grenzen und ein ausführbares Beispiel beschreibt die [Migrationsdokumentation](dev/docs/migration.de-DE.src.md). Bolo und OxydClassics verwenden seit 0.8.0 die lokale AIGCF-Paketabhängigkeit; kompatible Fassaden erhalten bestehende Importpfade. Insbesondere sind lokale Übungsberichte nicht mit einer unabhängig verifizierten offiziellen Wettbewerbswertung gleichzusetzen. Spielassets, private Konfigurationen, persönliche Aufzeichnungen und vertrauliche Aufgaben werden nicht in den allgemeinen Framework-Kern übernommen.
+
+## Bolo im Browser ausprobieren
+
+[Bolo Classic 1986 direkt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/) · [Bolo-Repository](https://github.com/mamekudz/Bolo-Orignal-1986)
+
+Das Bolo-Beispiel zeigt die lokale Browser-Anbindung von AIGCF. Über die KI-Schaltflächen lässt sich der Regelbot starten, pausieren oder die Steuerung manuell übernehmen. Der Bot läuft lokal im Browser; ein KI-Dienst ist dafür nicht erforderlich. Er verwendet feste Regeln und ist noch kein trainiertes oder selbstlernendes Modell. KI-unterstützte Partien reichen keine menschlichen Highscores ein.
+
+Ab Bolo 2.2.0 schaltet zusätzlich **B** zwischen Bot und manueller Steuerung um, auch bei gebundener Maus. Der veröffentlichte Pages-Stand kann dem lokalen Entwicklungsstand nachlaufen.
 
 ## Lokal arbeiten
 

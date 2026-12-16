@@ -45,3 +45,9 @@ npm run test:bolo-pilot
 ```
 
 Vorher einen laufenden Pilotserver stoppen. Der Test verwendet die vorhandene Playwright-Installation des Referenzprojekts und unter Windows Microsoft Edge. Er prüft echte Browser-Worker, Start/Pause/Abbruch, manuelle Eingaben, Freigabeentzug, Fokusverlust, Reset und Quellintegrität. Für Level/Seed 1/7, 2/31 und 12/12345 vergleicht er jeweils 24 Entscheidungen sowie Beobachtungen und Endzustand mit dem unveränderten Node-Adapter. `npm test` prüft zusätzlich den Worker-Lebenszyklus unabhängig von Spielassets. `npm run test:reference` prüft weiterhin die bisherigen Schnittstellen gegen die Spiele.
+
+## Verzögerte Antworten im öffentlichen Bolo-Spiel
+
+Der gemeinsame `BrowserAgent` verwendet standardmäßig weiterhin `lateAction: "discard"`, auch im Referenzpiloten. Der öffentliche Bolo-Adapter aktiviert `lateAction: "remaining"`: Trifft eine Vier-Tick-Aktion zwei Ticks verspätet ein, werden nur die zwei verbleibenden Ticks angewendet. Vollständig abgelaufene Aktionen, Antworten früherer Worker-Generationen und Eingaben nach Pause oder Abbruch bleiben verworfen. Die ursprüngliche Gültigkeit wird niemals verlängert; die Engine wartet weiterhin nicht auf den Worker.
+
+Die Taste **B** schaltet im öffentlichen Bolo-Spiel zwischen Bot und manueller Steuerung um, auch bei aktiver Mausbindung. Textfelder, Tastenkombinationen und automatische Tastenwiederholungen lösen keinen Wechsel aus. Die Schaltflächen bleiben verfügbar.

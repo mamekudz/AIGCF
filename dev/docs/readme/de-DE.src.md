@@ -21,6 +21,14 @@ Der vorgesehene Übernahmeumfang orientiert sich am vorhandenen Referenzprojekt:
 
 Diese Liste beschreibt den gesamten geplanten Übernahmeumfang. Den tatsächlich verfügbaren ersten Kern, seine Grenzen und ein ausführbares Beispiel beschreibt die [Migrationsdokumentation](dev/docs/migration.de-DE.src.md). Bolo und OxydClassics verwenden seit 0.8.0 die lokale AIGCF-Paketabhängigkeit; kompatible Fassaden erhalten bestehende Importpfade. Insbesondere sind lokale Übungsberichte nicht mit einer unabhängig verifizierten offiziellen Wettbewerbswertung gleichzusetzen. Spielassets, private Konfigurationen, persönliche Aufzeichnungen und vertrauliche Aufgaben werden nicht in den allgemeinen Framework-Kern übernommen.
 
+## Bolo im Browser ausprobieren
+
+[Bolo Classic 1986 direkt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/) · [Bolo-Repository](https://github.com/mamekudz/Bolo-Orignal-1986)
+
+Das Bolo-Beispiel zeigt die lokale Browser-Anbindung von AIGCF. Über die KI-Schaltflächen lässt sich der Regelbot starten, pausieren oder die Steuerung manuell übernehmen. Der Bot läuft lokal im Browser; ein KI-Dienst ist dafür nicht erforderlich. Er verwendet feste Regeln und ist noch kein trainiertes oder selbstlernendes Modell. KI-unterstützte Partien reichen keine menschlichen Highscores ein.
+
+Ab Bolo 2.2.0 schaltet zusätzlich **B** zwischen Bot und manueller Steuerung um, auch bei gebundener Maus. Der veröffentlichte Pages-Stand kann dem lokalen Entwicklungsstand nachlaufen.
+
 ## Lokal arbeiten
 
 Node.js ab 22 und Git installieren; für die vollständigen Tests außerdem Python ab 3.10 (bei Bedarf `AIGCF_PYTHON` setzen). Dann im Projektstamm:

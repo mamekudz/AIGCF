@@ -2,6 +2,15 @@
     {
         "main": 0,
         "minor": 8,
+        "revision": 1,
+        "info": [
+            "Allow browser adapters to consume the unexpired portion of delayed worker actions without extending their validity.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 0,
+        "minor": 8,
         "revision": 0,
         "info": [
             "Integrate Bolo and Oxyd Classics through local AIGCF package dependencies while retaining game-specific extensions.<context=\"release note\"/>",
