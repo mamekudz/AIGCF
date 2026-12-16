@@ -1,0 +1,20 @@
+[
+    {
+        "main": 0,
+        "minor": 2,
+        "revision": 0,
+        "info": [
+            "Define the migration of reusable AI Challenge functionality from OxydClassics and add the German handbook foundation.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 0,
+        "minor": 1,
+        "revision": 0,
+        "info": [
+            "Establish the project conventions, reproducible documentation, local checks and guarded publication tasks.<context=\"release note\"/>",
+            "Add a geometric SVG logo in two colors and matching black and white editions.<context=\"release note\"/>"
+        ]
+    }
+]

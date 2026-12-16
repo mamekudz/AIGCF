@@ -1,0 +1,17 @@
+{
+    "upstream": "i18xe-sync@1.6.0/lib",
+    "reference": "microGulp/src/vendor/i18xe-sync",
+    "license": "MIT; upstream copyright notices retained in source files",
+    "imported": "2026-12-16",
+    "files": {
+        "dev/vendor/i18xe-sync/ArrayUtils.js": "f3901405121792546087d14900b5802fb19934e42b27ecf638e319b711a6eaf2",
+        "dev/vendor/i18xe-sync/JSONUtils.js": "67848b31c089c830403dba88ddb98e68801079a77a4cefe8e4707681cc0bc2d3",
+        "dev/vendor/i18xe-sync/ObjectUtils.js": "0f8cc372360f9c12605829b3c35b6c46512dbcb0f83ab4983827519b63a53ac4",
+        "dev/vendor/i18xe-sync/README.md": "7a55ea34045a857537a141cc868ea609ee7429aa9aba085eb6a2c1d103cad4a0",
+        "dev/vendor/i18xe-sync/StringUtils.js": "ad4764b2dadc4f4992b347255c6525f2e987326fdd0131e12a49d3d1f93b30af",
+        "dev/vendor/i18xe-sync/WebUtils.js": "e33341596f6ebe2537315c828deeb39fa6f24794fbf1f63c45268499eaf3ac4d",
+        "dev/vendor/i18xe-sync/i18x.js": "52cc174af12a68450d1379a823176f7e6835fed7ed70a320c5f9173dbfbb16aa",
+        "dev/vendor/i18xe-sync/i18xUnitsData.js": "b83238bfbc3d17e15e01af0ddd419f1d1f4aa79c3e737f545f11067ff4c45b65",
+        "dev/vendor/i18xe-sync/package.json": "098ae68d2bb6dc0e9c3a02f2e97812f4f3cd3ca7fc5f8d7d261f471117741ef3"
+    }
+}

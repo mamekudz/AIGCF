@@ -1,0 +1,17 @@
+node_modules/
+.microgulp/
+.local/
+dist/
+temp/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.local.json
+*.pem
+*.key
+*.pfx
+backups/
+.DS_Store
+Thumbs.db

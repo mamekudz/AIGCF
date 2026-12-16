@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+    <title id="title">AIGCF</title>
+    <desc id="desc">White AIGCF mark for dark backgrounds.</desc>
+    <g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M38 16H16V112H112V90"/>
+        <path d="M40 89L64 36L88 89M48 72H80"/>
+    </g>
+    <path fill="#FFFFFF" d="M86 10H118V42H86Z"/>
+</svg>

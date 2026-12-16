@@ -1,0 +1,27 @@
+{
+    "name": "aigcf",
+    "version": "0.2.0",
+    "private": true,
+    "description": "AI Game Challenge Framework — engine-independent AI agent development, testing and benchmarking infrastructure.",
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/mamekudz/AIGCF.git"
+    },
+    "scripts": {
+        "build": "gulp build",
+        "test": "gulp test",
+        "check": "gulp check",
+        "docs": "gulp docs:build",
+        "tasks": "gulp --tasks",
+        "start": "gulp serve",
+        "stop": "gulp stop"
+    },
+    "devDependencies": {
+        "gulp": "5.0.1",
+        "gulp-mu-gulp-api": "0.9.0"
+    }
+}
