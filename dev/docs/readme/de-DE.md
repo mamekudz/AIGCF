@@ -1,3 +1,5 @@
+> **License / Nutzungsrechte:** Free access is not permission to reuse code or assets. Kostenloser Zugang erlaubt keine freie Übernahme von Code oder Spielinhalten. See / siehe [LICENSE](LICENSE), [RIGHTS.md](RIGHTS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 # AIGCF
 
 <img src="assets/logo.svg" alt="AIGCF-Logo" width="112" height="112">

@@ -8,6 +8,7 @@ dynamic = ["version"]
 description = "Standard-library client for the AI Game Challenge Framework"
 requires-python = ">=3.10"
 dependencies = []
+license = {file = "LICENSE"}
 
 [tool.setuptools]
 packages = ["aigcf"]

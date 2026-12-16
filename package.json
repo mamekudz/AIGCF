@@ -60,6 +60,11 @@
         "python/aigcf/*.py",
         "python/challenge.py",
         "python/commands.py",
-        "python/pyproject.toml"
-    ]
+        "python/pyproject.toml",
+        "LICENSE",
+        "RIGHTS.md",
+        "THIRD_PARTY_NOTICES.md",
+        "python/LICENSE"
+    ],
+    "license": "SEE LICENSE IN LICENSE"
 }
