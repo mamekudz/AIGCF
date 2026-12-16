@@ -16,7 +16,7 @@ export function CheckVersions() {
         const differing = tuple.findIndex((_number, _index) => _number !== previous[_index]);
         if (differing < 0 || tuple[differing] > previous[differing]) throw new Error('Release versions must be unique and newest first.<context="build message"/>'.i18xTrans());
         previous = tuple;
-        if (release.date && (!/^\d{4}-\d{2}-\d{2}$/.test(release.date) || new Date(release.date).toISOString().slice(0, 10) !== release.date)) throw new Error('Invalid release date.<context="build message"/>'.i18xTrans());
+        if (release.date && (!/^\d{4}-\d{2}-\d{2} [0-2]\d:[0-5]\d$/.test(release.date) || !Number.isFinite(Date.parse(release.date.replace(" ", "T") + ":00Z")) || new Date(release.date.replace(" ", "T") + ":00Z").toISOString().slice(0, 16).replace("T", " ") !== release.date)) throw new Error('Invalid release date.<context="build message"/>'.i18xTrans());
         for (const commit of [release.commit, ...(release.commits || [])].filter(Boolean)) Git("rev-parse", "--verify", commit + "^{commit}");
     }
     const lock = ReadJson("package-lock.json");

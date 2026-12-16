@@ -8,7 +8,7 @@
             "Use the white project logo for better contrast in the dark dashboard.<context=\"release note\"/>",
             "Document the verified µGulp Ready development workflow and add the official README badge.<context=\"release note\"/>"
         ],
-        "date": "2026-12-16"
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -16,7 +16,8 @@
         "revision": 0,
         "info": [
             "Add isolated Bolo counterfactual action checks, motion observations and learned maneuver selection with held-out browser evaluation.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -24,7 +25,8 @@
         "revision": 0,
         "info": [
             "Export the experimental Bolo model policy and observation adapter for reproducible browser integration from the installed package.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -32,7 +34,8 @@
         "revision": 0,
         "info": [
             "Add targeted Bolo failure-window sampling and weighted corrective retraining with fresh held-out comparisons.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -40,7 +43,8 @@
         "revision": 0,
         "info": [
             "Add obstacle clearance and causal stall observations, corrective Bolo demonstrations and retraining evaluated on fresh held-out seeds.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -48,7 +52,8 @@
         "revision": 0,
         "info": [
             "Add verified Bolo replay training examples, an initial behavioral-cloning model pipeline, held-out rulebot comparisons and a portable browser worker.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -56,7 +61,8 @@
         "revision": 0,
         "info": [
             "Add local Bolo replay analysis using the original playback engine, repeatability checks, loss windows and explicit training-data limitations.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 13:47"
     },
     {
         "main": 0,
@@ -65,7 +71,7 @@
         "info": [
             "Allow browser adapters to consume the unexpired portion of delayed worker actions without extending their validity.<context=\"release note\"/>"
         ],
-        "date": "2026-12-16"
+        "date": "2026-12-16 11:50"
     },
     {
         "main": 0,
@@ -75,7 +81,7 @@
             "Integrate Bolo and Oxyd Classics through local AIGCF package dependencies while retaining game-specific extensions.<context=\"release note\"/>",
             "Expose narrow host extension points for compatible replay analysis, clocks and local read-only views.<context=\"release note\"/>"
         ],
-        "date": "2026-12-16"
+        "date": "2026-12-16 11:32"
     },
     {
         "main": 0,
@@ -84,7 +90,8 @@
         "info": [
             "Add a local Bolo browser pilot using frozen tracking rules, limited observations and worker lifecycle controls.<context=\"release note\"/>",
             "Add separate preparation and commit/push tasks for approved internal concepts in a verified private repository.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 11:32"
     },
     {
         "main": 0,
@@ -92,7 +99,8 @@
         "revision": 0,
         "info": [
             "Add adapter-driven realtime scheduling, simulation and elapsed-time measurements, and engine-neutral planning.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 11:32"
     },
     {
         "main": 0,
@@ -100,7 +108,8 @@
         "revision": 0,
         "info": [
             "Add the shared standard-library Python client with generated commands and cross-transport integration checks.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 11:32"
     },
     {
         "main": 0,
@@ -108,7 +117,8 @@
         "revision": 0,
         "info": [
             "Add shared local REST, WebSocket and MCP stdio transports with compatible proxy connections and lifecycle checks.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 11:32"
     },
     {
         "main": 0,
@@ -116,7 +126,8 @@
         "revision": 0,
         "info": [
             "Extract step-based challenge sessions, permissions, contracts, replay verification and practice reports from OxydClassics.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 11:32"
     },
     {
         "main": 0,
@@ -125,7 +136,7 @@
         "info": [
             "Define the migration of reusable AI Challenge functionality from OxydClassics and add the German handbook foundation.<context=\"release note\"/>"
         ],
-        "date": "2026-12-16"
+        "date": "2026-12-16 10:14"
     },
     {
         "main": 0,
@@ -134,6 +145,7 @@
         "info": [
             "Establish the project conventions, reproducible documentation, local checks and guarded publication tasks.<context=\"release note\"/>",
             "Add a geometric SVG logo in two colors and matching black and white editions.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-16 10:14"
     }
 ]

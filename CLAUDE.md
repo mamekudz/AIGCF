@@ -45,7 +45,8 @@ Programmtexte mit englischer Quellsprache sind von der deutsch gepflegten Dokume
 
 - Einzige zentrale Pflegequelle: `RELEASES.json` im Projektstamm, exakt diese Schreibweise. Oberste Ebene Array, neueste Version an Index 0. `main`, `minor`, `revision` sind nichtnegative Ganzzahlen; `info` ist ein nichtleeres Array vollständiger en-US-Phrasen mit `<context="release note"/>`.
 - Neue Funktionen erhöhen `minor`, reine Korrekturen `revision`; wesentliche inkompatible Änderungen begründen eine neue Hauptversion. Bei wesentlichen Änderungen Version und Release-Notizen im selben Arbeitsschritt aktualisieren.
-- `date` (`YYYY-MM-DD`) erst bei tatsächlicher Veröffentlichung setzen. `commit` oder `commits` nur mit echten, im Repository auflösbaren Git-Bezügen ergänzen.
+- `date` (`YYYY-MM-DD HH:mm`, Ortszeit Europe/Berlin) erst bei tatsächlicher Veröffentlichung setzen. `commit` oder `commits` nur mit echten, im Repository auflösbaren Git-Bezügen ergänzen.
+- Die historischen Zeitangaben bis 0.14.1 wurden aus dem jeweils ersten Git-Commit mit dem betreffenden Release-Eintrag rekonstruiert. Gemeinsam eingecheckte Zwischenstände teilen sich dessen Zeitpunkt; dies belegt keine getrennten Veröffentlichungen.
 - `package.json` und Lockdatei müssen der aktuellen Version entsprechen; `check` prüft dies. `releases` zeigt die Historie mit µGulp `LogAccordion`.
 
 ## Werkzeuge und Arbeitsweise
