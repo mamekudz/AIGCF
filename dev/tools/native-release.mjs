@@ -28,7 +28,11 @@ export function PublishNativeBeta() {
     if (prepared.artifacts.length !== 2) throw new Error("Both beta archives are required.");
     const releases = JSON.parse(Run("gh", ["api", "repos/" + REPOSITORY + "/releases", "--paginate", "--slurp"])).flat();
     let release = releases.find((_release) => _release.tag_name === tag);
-    if (release && (!release.draft || release.target_commitish !== commit)) throw new Error("An existing published release or different release target must not be overwritten.");
+    if (release && !release.draft) throw new Error("An existing published release must not be overwritten.");
+    if (release && release.target_commitish !== commit) {
+        Git("merge-base", "--is-ancestor", release.target_commitish, commit);
+        Run("gh", ["release", "edit", tag, "--repo", REPOSITORY, "--target", commit]);
+    }
     const notes = [
         "AIGCF " + version + " · Chrome extension " + extensionVersion + " (beta)",
         "",
@@ -51,7 +55,7 @@ export function PublishNativeBeta() {
     }
     const artifacts = [...prepared.artifacts.map((_entry) => _entry.name), "SHA256SUMS.txt"];
     Run("gh", ["release", "upload", tag, "--repo", REPOSITORY, "--clobber", ...artifacts.map((_name) => path.join(root, _name))]);
-    release = JSON.parse(Run("gh", ["api", "repos/" + REPOSITORY + "/releases/tags/" + tag]));
+    release = JSON.parse(Run("gh", ["api", "repos/" + REPOSITORY + "/releases", "--paginate", "--slurp"])).flat().find((_release) => _release.tag_name === tag);
     for (const name of artifacts) {
         const remote = release.assets.find((_asset) => _asset.name === name);
         if (remote?.digest !== "sha256:" + HASH(readFileSync(path.join(root, name)))) throw new Error("Uploaded asset hash mismatch: " + name);
