@@ -90,10 +90,24 @@ Wie microGulp nutzt AIGCF die unveränderte Parserkopie von i18xe-sync 1.6.0 ohn
 
 ## Lokaler Bolo-Browser-Pilot
 
-Seit 0.7.0 läuft ein kleiner regelbasierter Bolo-Bot im Browser-Worker mit Start, Pause, Abbruch und manueller Übernahme. Er verwendet die bestehenden Tracking-Regeln, ein begrenztes Forschungsprofil und die unveränderte Spielphysik. Noch kein Modelltraining. Einstieg, Beobachtungsschema und lokale Prüfungen: [Bolo-Pilot](dev/docs/bolo-pilot.de-DE.src.md).
+Der Bolo-Pilot verwendet einen lokalen Browser-Worker mit Start, Pause, Abbruch, Taste **B** und manueller Übernahme. Spielphysik und Spieltakt bleiben unverändert. Neben dem Regelbot gibt es einen [Trainingspiloten](dev/docs/bolo-learning.de-DE.src.md) mit verifizierten Replays, Hindernis- und Bewegungsbeobachtungen, Stillstandserkennung und isolierten Gegenproben für Korrekturaktionen. Training, Validierung und abschließender Vergleich verwenden getrennte Partien. Einstieg und Beobachtungsschema: [Bolo-Pilot](dev/docs/bolo-pilot.de-DE.src.md).
 
 Interne Konzepte bleiben vom öffentlichen Export getrennt. Die Tasks `private:prepare` und `private:publish` übertragen ausdrücklich freigegebene Dokumente in ein geprüftes privates Repository; siehe [private Konzeptpflege](dev/docs/private-concepts.de-DE.src.md).
 
 ## Paketintegration
 
 Ab 0.8.0 verwenden Bolo und OxydClassics die lokale AIGCF-Paketabhängigkeit. Gemeinsame Kursauswertung, Ranglisten, Heatmaps und Mehrspielerabläufe sind zentral übernommen. Adapter und private Hostkonfiguration bleiben in den Spielen. Bolos veröffentlichte GitHub-Pages-Fassung bietet einen lokalen Browser-Regelbot mit manueller Übernahme. [Installation, Paketgrenzen und Abnahme](dev/docs/integration.de-DE.src.md).
+
+In [Bolo 2.4.1 auf GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/) sind Regelbot und das experimentelle Modell `counterfactual-classifier-001` auswählbar. Beide rechnen lokal auf der CPU. Das Modell wurde offline trainiert und lernt während der Partie nicht weiter. Auf acht neuen Test-Seeds erreicht es im Mittel 1.262,5 Punkte gegenüber 437,5 beim Vorgänger und 1.437,5 beim Regelbot. Die Ballrettung bleibt unzuverlässig; Details und Grenzen stehen im Trainingsbericht.
+
+Die NAS-Sicherung verwendet `MU_NAS_BACKUP` oder `target` aus `.local/backup.json`. `npx gulp backup:check` zeigt den inkrementellen Sicherungslauf ohne Schreibzugriff; `npx gulp backup:nas` führt ihn aus. Zusätzliche Zieldateien bleiben erhalten. Abhängigkeiten, `.local`, Laufzeitdaten und temporäre Ausgaben werden ausgeschlossen. Die lokale NAS-Adresse gehört nicht in das öffentliche Repository.
+
+## µGulp Ready: Entwicklungsaufgaben
+
+<p align="center"><a href="https://microgulp.dev/en/ready/"><img src="https://microgulp.dev/assets/media/microgulp-ready.png" alt="µGulp Ready" width="110"></a></p>
+
+Die Kennzeichnung bezieht sich auf die Entwicklungsaufgaben dieses Repositorys, nicht auf die Spiel- oder Paketlaufzeit. `releases` zeigt die zentrale Release-Historie mit `LogAccordion` als aufklappbare Ausgabe. Gruppen, Anzeigenamen und Beschreibungen unterstützen i18x; schreibende Tasks besitzen eine gemeinsame Sperre.
+
+Voraussetzungen: Node.js ab 22, Git und `npm ci`; für die NAS-Sicherung zusätzlich Windows/Robocopy sowie `MU_NAS_BACKUP` oder `.local/backup.json` mit `target`. Ohne Dashboard: `npx gulp releases`, `npx gulp backup:check`, `npx gulp backup:nas`. Die CLI gibt die Release-Historie als Text aus. Die Sicherung ist inkrementell und löscht keine zusätzlichen Zieldateien; `backup:check` schreibt nicht.
+
+Geprüft am 16.12.2026 mit AIGCF 0.14.1, gulp-mu-gulp-api 0.9.0, µGulp Internal 4.2.0 und Node.js 22.19.0 unter Windows im Cursor/Grok-Build-Host und auf der CLI: Release-Ausgabe, NAS-Vorschau und NAS-Sicherung. Ein fehlendes NAS-Ziel wird mit einem Konfigurationshinweis abgewiesen; Projektprüfungen decken diesen Fehlerfall ab. Keine Aussage über andere Betriebssysteme oder Hosts. Selbsterklärung nach den [µGulp-Ready-Anforderungen](https://microgulp.dev/de/ready/).

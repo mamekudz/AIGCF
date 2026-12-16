@@ -1,14 +1,16 @@
 {
-    "gulpfile": "gulpfile.mjs",
     "project": {
         "title": "AIGCF",
         "description": "AI Game Challenge Framework · In development",
-        "logo": "./assets/logo.svg"
+        "logo": "./assets/logo-white.svg"
     },
     "metadataWatchFiles": [
         "RELEASES.json",
         "package.json",
-        "assets/logo.svg"
+        "assets/logo.svg",
+        "assets/logo-white.svg"
     ],
-    "externalControl": true
+    "externalControl": true,
+    "gulpfilePattern": "^gulpfile\\.mjs$",
+    "watchGulpfiles": true
 }

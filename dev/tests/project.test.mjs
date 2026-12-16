@@ -15,7 +15,7 @@ test("gulp import is read-only and exposes complete grouped metadata", async () 
     assert.equal(tasks.µProjectTitle, "AIGCF");
     assert.deepEqual(tasks.µGroups, { collapsed: "all" });
     const names = Object.keys(tasks).filter((_name) => typeof tasks[_name] === "function");
-    assert.equal(names.length, 27);
+    assert.equal(names.length, 28);
     for (const name of names) {
         assert.equal(tasks[name].displayName, name);
         for (const field of ["µGroup", "µDisplayName", "µDescription"]) assert.ok(tasks[name][field].includes("<context="));
@@ -54,7 +54,7 @@ test("public export is reproducible and rejects injected private files and tampe
 
 test("missing NAS and server settings fail with actionable messages", () => {
     const environment = { ...process.env, MU_NAS_BACKUP: "", MICROGULP_LANG: "en-US" };
-    assert.throws(() => Run(process.execPath, ["--input-type=module", "-e", 'import { BackupNas } from "./dev/tools/maintenance.mjs"; BackupNas();'], { env: environment, stdio: "pipe" }), /MU_NAS_BACKUP/);
+    assert.throws(() => Run(process.execPath, ["--input-type=module", "-e", 'import { BackupNas } from "./dev/tools/maintenance.mjs"; BackupNas({ target: "" });'], { env: environment, stdio: "pipe" }), /MU_NAS_BACKUP/);
     if (!existsSync(path.join(ROOT, ".local/server.json"))) {
         assert.throws(() => Run(process.execPath, ["--input-type=module", "-e", 'import { ServerConfig } from "./dev/tools/server.mjs"; ServerConfig();'], { env: environment, stdio: "pipe" }), /host, root and healthUrl/);
     }

@@ -1,6 +1,65 @@
 [
     {
         "main": 0,
+        "minor": 14,
+        "revision": 1,
+        "info": [
+            "Restrict dashboard discovery to the root gulpfile and support a local NAS target with a read-only backup preview.<context=\"release note\"/>",
+            "Use the white project logo for better contrast in the dark dashboard.<context=\"release note\"/>",
+            "Document the verified µGulp Ready development workflow and add the official README badge.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 0,
+        "minor": 14,
+        "revision": 0,
+        "info": [
+            "Add isolated Bolo counterfactual action checks, motion observations and learned maneuver selection with held-out browser evaluation.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 13,
+        "revision": 0,
+        "info": [
+            "Export the experimental Bolo model policy and observation adapter for reproducible browser integration from the installed package.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 12,
+        "revision": 0,
+        "info": [
+            "Add targeted Bolo failure-window sampling and weighted corrective retraining with fresh held-out comparisons.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 11,
+        "revision": 0,
+        "info": [
+            "Add obstacle clearance and causal stall observations, corrective Bolo demonstrations and retraining evaluated on fresh held-out seeds.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 10,
+        "revision": 0,
+        "info": [
+            "Add verified Bolo replay training examples, an initial behavioral-cloning model pipeline, held-out rulebot comparisons and a portable browser worker.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 9,
+        "revision": 0,
+        "info": [
+            "Add local Bolo replay analysis using the original playback engine, repeatability checks, loss windows and explicit training-data limitations.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
         "minor": 8,
         "revision": 1,
         "info": [

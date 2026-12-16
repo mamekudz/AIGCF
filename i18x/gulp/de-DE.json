@@ -121,5 +121,19 @@
     "Validate, stage approved files, commit and push to mamekudz/AIGCF main.<context=\"µDescription\"/>": "Prüfen, freigegebene Dateien vormerken, committen und nach mamekudz/AIGCF main pushen.",
     "Vendored parser differs from its recorded source: <file/><context=\"build message\"/>": "Die Parserkopie weicht von ihrer dokumentierten Quelle ab: <file/>",
     "Verify installed packages and required tools.<context=\"µDescription\"/>": "Installierte Pakete und benötigte Werkzeuge prüfen.",
-    "Verify public package<context=\"µDisplayName\"/>": "Öffentliches Paket prüfen"
+    "Verify public package<context=\"µDisplayName\"/>": "Öffentliches Paket prüfen",
+    "Check NAS backup<context=\"µDisplayName\"/>": "NAS-Sicherung prüfen",
+    "Preview the incremental NAS backup without copying or deleting files.<context=\"µDescription\"/>": "Inkrementelle NAS-Sicherung anzeigen, ohne Dateien zu kopieren oder zu löschen.",
+    "NAS backup target: <target/><context=\"build message\"/>": "NAS-Sicherungsziel: <target/>",
+    "Prepare internal concepts<context=\"µDisplayName\"/>": "Interne Konzepte vorbereiten",
+    "Copy approved internal documents into the separate private repository for review.<context=\"µDescription\"/>": "Freigegebene interne Dokumente zur Prüfung in das getrennte private Repository kopieren.",
+    "Commit and push internal concepts<context=\"µDisplayName\"/>": "Interne Konzepte committen und pushen",
+    "Verify privacy and commit the reviewed snapshot to the private repository.<context=\"µDescription\"/>": "Vertraulichkeit prüfen und den geprüften Stand im privaten Repository committen.",
+    "Start Bolo browser pilot<context=\"µDisplayName\"/>": "Bolo-Browser-Pilot starten",
+    "Run the local Bolo reference bot with explicit research permission.<context=\"µDescription\"/>": "Lokalen Bolo-Referenzbot mit ausdrücklicher Forschungsfreigabe ausführen.",
+    "Stop Bolo browser pilot<context=\"µDisplayName\"/>": "Bolo-Browser-Pilot stoppen",
+    "Stop only this local pilot server using its control token.<context=\"µDescription\"/>": "Nur diesen lokalen Pilotserver mit seinem Kontrolltoken stoppen.",
+    "Document the verified µGulp Ready development workflow and add the official README badge.<context=\"release note\"/>": "Den geprüften µGulp-Ready-Entwicklungsablauf dokumentieren und das offizielle README-Badge ergänzen.",
+    "Use the white project logo for better contrast in the dark dashboard.<context=\"release note\"/>": "Das weiße Projektlogo für besseren Kontrast im dunklen Dashboard verwenden.",
+    "Restrict dashboard discovery to the root gulpfile and support a local NAS target with a read-only backup preview.<context=\"release note\"/>": "Die Dashboard-Erkennung auf das Gulpfile im Stamm beschränken und ein lokales NAS-Ziel mit schreibfreier Sicherungsvorschau unterstützen."
 }

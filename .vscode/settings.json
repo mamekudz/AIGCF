@@ -1,3 +1,4 @@
 {
-    "microgulp.gulpfilePattern": "^gulpfile\\.mjs$"
+    "microgulp.gulpfilePattern": "^gulpfile\\.mjs$",
+    "microgulp.hardwareControl": true
 }

@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.8.1",
+    "version": "0.14.1",
     "private": true,
     "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
@@ -25,7 +25,11 @@
         "test:python": "node --test dev/tests/python.test.mjs",
         "test:clock": "node --test dev/tests/clock.test.mjs",
         "pilot:bolo": "gulp serve:bolo-pilot",
-        "test:bolo-pilot": "node --test dev/tests/bolo-pilot.test.mjs"
+        "test:bolo-pilot": "node --test dev/tests/bolo-pilot.test.mjs",
+        "replay:bolo": "node dev/tools/bolo-replay-analysis.mjs",
+        "test:replay-bolo": "node --test dev/tests/bolo-replay-analysis.test.mjs",
+        "learn:bolo": "node dev/tools/bolo-learning.mjs",
+        "test:learning-bolo": "node --test dev/tests/bolo-learning.test.mjs"
     },
     "devDependencies": {
         "gulp": "5.0.1",
@@ -50,7 +54,9 @@
         "./rankings": "./src/rankings.mjs",
         "./multiplayer": "./src/multiplayer.mjs",
         "./extended-contract": "./src/extended-contract.mjs",
-        "./course-challenge": "./src/course-challenge.mjs"
+        "./course-challenge": "./src/course-challenge.mjs",
+        "./experimental/bolo-policy": "./dev/pilots/bolo-learning/policy.mjs",
+        "./experimental/bolo-observation": "./dev/pilots/bolo-learning/observation.mjs"
     },
     "dependencies": {
         "ws": "8.18.3"
@@ -65,6 +71,8 @@
         "RIGHTS.md",
         "THIRD_PARTY_NOTICES.md",
         "python/LICENSE",
+        "dev/pilots/bolo-learning/policy.mjs",
+        "dev/pilots/bolo-learning/observation.mjs",
         "python/RIGHTS.md",
         "python/THIRD_PARTY_NOTICES.md",
         "licenses/ws.LICENSE",
@@ -73,5 +81,8 @@
         "python/AI_POLICY.json",
         "python/TDM_POLICY.md"
     ],
-    "license": "SEE LICENSE IN LICENSE"
+    "license": "SEE LICENSE IN LICENSE",
+    "microgulp": {
+        "ready": true
+    }
 }

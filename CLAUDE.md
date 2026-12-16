@@ -53,15 +53,15 @@ Programmtexte mit englischer Quellsprache sind von der deutsch gepflegten Dokume
 - `npm ci`, `npm run build`, `npm test` und `npm run tasks` sind die lokale Abnahme. Node.js ab 22 und Git erforderlich. Die Lockdatei verwenden; keine persönlichen Dateipfade als npm-Abhängigkeiten.
 - Laufzeitquellen liegen in `src/` und `python/`; Werkzeuge, Tests und Dokumentation in `dev/tools/`, `dev/tests/`, `dev/docs/` und `i18x/`. `README.md`, `dist/` und lokale Berichte sind erzeugt. `.local/` enthält ausschließlich lokale Arbeitsdaten, Laufzeitdaten, Sperren und private Konfiguration.
 - Das Gulpfile darf beim Import keine Tasks, Server, Schreiboperationen oder Veröffentlichungen starten. Alle Tasks erhalten stabile technische Namen und eine passende Gruppe. `µGroups = { collapsed: "all" }`, Projekttitel `AIGCF`.
-- Nur das Gulpfile im Stamm als Arbeitsprojekt laden: `microgulp.config.json` setzt `gulpfile`, `.vscode/settings.json` begrenzt eine gegebenenfalls global aktivierte Suche auf `^gulpfile\.mjs$`. Exportkopien in `dist/public` und Testkopien in `temp` dürfen keine weiteren Taskbäume erzeugen.
-- Logo-Pflegequellen: `assets/logo.svg`, `logo-black.svg` und `logo-white.svg`. Geometrie in allen drei Fassungen gleich halten; transparente Hintergründe, keine Farbverläufe, maximal zwei Vollfarben. Das Signet kombiniert ein A, einen offenen Rahmen und ein quadratisches Agentensymbol. Die µGulp-Projektidentität und die README verwenden die Farbfassung.
+- Nur das Gulpfile im Stamm als Arbeitsprojekt laden: `microgulp.config.json` setzt `gulpfilePattern` auf `^gulpfile\.mjs$`, `.vscode/settings.json` begrenzt eine gegebenenfalls global aktivierte Suche auf `^gulpfile\.mjs$`. Exportkopien in `dist/public` und Testkopien in `temp` dürfen keine weiteren Taskbäume erzeugen.
+- Logo-Pflegequellen: `assets/logo.svg`, `logo-black.svg` und `logo-white.svg`. Geometrie in allen drei Fassungen gleich halten; transparente Hintergründe, keine Farbverläufe, maximal zwei Vollfarben. Das Signet kombiniert ein A, einen offenen Rahmen und ein quadratisches Agentensymbol. Die µGulp-Projektidentität verwendet für dunkle Hintergründe `assets/logo-white.svg`; die README verwendet die Farbfassung.
 - Schreibende Tasks verwenden zusätzlich zur µGulp-Metadatensteuerung eine prozessübergreifende lokale Sperre. Nie Sperren eines laufenden Prozesses löschen; nach Absturz verwaiste Sperre prüfen und manuell entfernen.
 - Der Vorschau-Server zeigt nur erzeugte Dokumentation auf Loopback. `stop` beendet ausschließlich diese Instanz über ein zufälliges Kontrolltoken; keine pauschalen Node-Prozessabbrüche.
 - Änderungen vollständig umsetzen und angemessen prüfen. Keine Platzhalter als fertig melden. Bestehende Benutzeränderungen erhalten. Keine Commits, Pushes oder Live-Deployments allein aufgrund eines Builds.
 
 ## Sicherung und Veröffentlichung
 
-- `backup:nas` benötigt `MU_NAS_BACKUP` als absoluten, eigenen Zielordner. Robocopy `/E /XJ`, niemals `/MIR` oder `/PURGE`. Quelle und Ziel dürfen nicht ineinander liegen. `node_modules`, `.microgulp`, `.local`, `dist`, `temp` und `coverage` ausnehmen; zusätzliche Zieldateien erhalten.
+- `backup:nas` benötigt einen absoluten, eigenen Zielordner: `MU_NAS_BACKUP` überschreibt `target` aus der nicht öffentlichen `.local/backup.json`. `backup:check` prüft mit Robocopy `/L` ohne Kopieren oder Löschen. Robocopy `/E /XJ`, niemals `/MIR` oder `/PURGE`. Quelle und Ziel dürfen nicht ineinander liegen. `node_modules`, `.microgulp`, `.local`, `dist`, `temp` und `coverage` ausnehmen; zusätzliche Zieldateien erhalten.
 - `dev/public-files.json` ist die explizite öffentliche Dateifreigabe. Neue Dateien vor Aufnahme prüfen. Keine privaten Serverkonfigurationen, Zugangsdaten, Freigabelinks, Backups oder Laufzeitdaten aufnehmen. Keine solchen Daten aus Referenzprojekten kopieren.
 - `export` baut und prüft das Veröffentlichungspaket unter `dist/public/` samt SHA-256-Manifest. `git:prepare` prüft ohne Indexänderung; `git:publish` ist der ausdrückliche Commit-/Push-Task ausschließlich für `mamekudz/AIGCF`, Branch `main`. Root, Fetch-/Push-Remote, Index und freigegebene Dateien werden vor Commit und Push geprüft. Unbekannte vorgemerkte oder bereits getrackte Dateien führen zum Abbruch. Kein Force-Push.
 - Serververöffentlichung: `server:prepare` erstellt ein geprüftes Archiv; `server:status` liest den aktuellen Symlink; `server:publish` überträgt ein neues unveränderliches Release und schaltet `current` atomar um; `server:rollback` stellt den vorherigen Stand wieder her. Linux-Ziel mit SSH/SCP, `bash`, `tar`, `flock`, `sha256sum` und GNU `mv` erforderlich. Alte Releases bleiben für Rollback erhalten.
@@ -101,3 +101,25 @@ Programmtexte mit englischer Quellsprache sind von der deutsch gepflegten Dokume
 - Bolo und OxydClassics beziehen die gemeinsame Laufzeit aus dem lokalen npm-Paket `aigcf`. Details und Abgrenzung der Hostdienste: `dev/docs/integration.de-DE.src.md`. Keine Submodule oder handgepflegten Kopien des Frameworkkerns.
 - `package.json.files` ist die Laufzeit-Paketgrenze; `dev/public-files.json` betrifft dagegen das öffentliche Entwicklungsrepository. Beide prüfen. Browserartefakte in Bolo reproduzierbar aus der installierten Paketversion bauen.
 - Erweiterte Verträge, Kursauswertung, Ranglisten, Heatmaps und Mehrspieler-Kern sind nun übernommen. Oxyd-Zieladressen, Zugangsdatenbeschaffung, Pausensemantik und Spieladapter bleiben im Host. Die früheren Angaben über noch nicht übernommene Funktionen oben beschreiben den Stand vor 0.8.0.
+
+## Replay-Training ab Entwicklungsstand 0.10.0
+
+- Der getrennte Trainingspilot steht in `dev/docs/bolo-learning.de-DE.src.md`. Seine Bolo-Merkmale und CPU-Inferenz bleiben in `dev/pilots/bolo-learning/`, nicht im engineunabhängigen Kern.
+- Nur verifizierte Replay-/Beobachtungs-/Aktionspaare zum Training verwenden. Ganze Partien nach vorab festgelegten Seeds in Training, Validierung und Test trennen. Testspiele nicht zur Modellauswahl verwenden; nach Auswertung für weitere Entwicklung neue Test-Seeds reservieren.
+- Modelle und Datensätze bleiben unter `.local/bolo-learning/`. Aktionsfehler, Punkte, Ballverluste und Stillstand getrennt beurteilen. Ein trainiertes Modell ist nicht automatisch ein besserer oder online lernender Spielbot. Der erste Modellstand ersetzt keine bestehende Spielintegration.
+
+- Ab 0.11.0 ergänzt `bolo-obstacles-stall/2` aktuelle Hindernisabstände, kausale Stillstandsmerkmale und zeitliche Eingaben. Korrekturziele aus Lehrerabfragen ausdrücklich von tatsächlich ausgeführten Replay-Aktionen unterscheiden. Vorherige Modelle bleiben mit ihrem ursprünglichen Schema ausführbar. Korrektursteuerung nie heimlich dem getesteten Netz zuschalten.
+
+
+## Lizenz- und Kennzeichenpflege (16.12.2026)
+
+LICENSE, RIGHTS.md und THIRD_PARTY_NOTICES.md im Projektstamm sind die
+Pflegequellen. Bei Git-/Pages-Export mitnehmen; keine pauschale Open-Source-
+Lizenz hinzufügen. Historische Copyright- und Warenzeichenhinweise unverändert
+erhalten. Nichtverlängerung einer Registrierung ist kein Verzicht auf etwaige
+fortbestehende Titel- oder Kennzeichenrechte. Fremdlizenzen und bereits wirksam
+eingeräumte Rechte erhalten. Vor kommerzieller Relizenzierung Rechtekette prüfen.
+
+- Gezieltes Nachtraining ab 0.12.0: Verlustfenster dürfen ausschließlich die Offline-Auswahl und Gewichtung beeinflussen, nicht Modellmerkmale. Reine Lehrerabfragen in `query-only`-Aufnahmen nicht als ausgeführte Rettungen bezeichnen. Bei paralleler Spielentwicklung einen eingefrorenen lokalen `AIGCF_BOLO_DOCS`-Stand für Aufnahme und Vergleich verwenden.
+
+- Gegenproben ab 0.14.0: Alternative Aktionen nur in isolierten Kopien der Originalphysik mit identischem Zufallszustand vergleichen. Den begrenzten Horizont ausweisen. Modell- und Checkpointauswahl ausschließlich anhand getrennter Validierung vor dem Test einfrieren. Schema 3 benötigt aktuelle Schlägerbewegung, Reibung und Gravitation. Die gelernte Manöverauswahl enthält einen eingefrorenen Vorgänger und feste Kandidaten; keine Gegenproben oder Lernschritte in der Browserlaufzeit.

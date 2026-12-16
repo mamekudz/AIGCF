@@ -32,7 +32,7 @@ async function GitStatus() {
 }
 async function Build() { await Exclusive(BuildProject); }
 async function Check() { CheckProject(); }
-async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
+async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
 async function PilotServe() { await ServeBoloPilot(); }
 async function PilotStop() { await StopBoloPilot(); }
 async function Serve() { await ServeDocs(); }
@@ -40,6 +40,7 @@ async function Stop() { await StopDocs(); }
 async function Dependencies() { CheckDependencies(); }
 async function Clean() { await Exclusive(() => { RemoveGenerated("dist"); RemoveGenerated("temp"); RemoveGenerated(".local/i18x-report.json"); }); }
 async function Backup() { await Exclusive(BackupNas); }
+async function BackupCheck() { BackupNas({ dryRun: true }); }
 async function I18xCheck() { CheckI18x(); }
 async function I18xExtract() { await Exclusive(ExtractI18x); }
 async function DocumentationDiff() { DocsDiff(); }
@@ -75,6 +76,7 @@ for (const [task, name, group, label, description, writes] of [
     [Dependencies, "check:dependencies", MAINTENANCE, 'Check dependencies<context="µDisplayName"/>'.i18xRegister(), 'Verify installed packages and required tools.<context="µDescription"/>'.i18xRegister()],
     [Clean, "clean", MAINTENANCE, 'Clean generated files<context="µDisplayName"/>'.i18xRegister(), 'Remove only approved generated and temporary outputs.<context="µDescription"/>'.i18xRegister(), true],
     [Backup, "backup:nas", MAINTENANCE, 'Back up to NAS<context="µDisplayName"/>'.i18xRegister(), 'Copy incrementally without deleting extra destination files.<context="µDescription"/>'.i18xRegister(), true],
+    [BackupCheck, "backup:check", MAINTENANCE, 'Check NAS backup<context="µDisplayName"/>'.i18xRegister(), 'Preview the incremental NAS backup without copying or deleting files.<context="µDescription"/>'.i18xRegister()],
     [I18xCheck, "i18x:check", DOCUMENTATION, 'Check i18x catalogs<context="µDisplayName"/>'.i18xRegister(), 'Report missing translations and validate placeholders.<context="µDescription"/>'.i18xRegister()],
     [I18xExtract, "i18x:extract", DOCUMENTATION, 'Extract translation report<context="µDisplayName"/>'.i18xRegister(), 'Use the existing i18x parser to write a local report without changing translations.<context="µDescription"/>'.i18xRegister(), true],
     [DocumentationDiff, "docs:diff", DOCUMENTATION, 'Show documentation changes<context="µDisplayName"/>'.i18xRegister(), 'Compare German sources with the last translated baselines.<context="µDescription"/>'.i18xRegister()],
@@ -107,3 +109,4 @@ export { Info as info, Releases as releases, GitStatus as "git:status", Build as
 export { PrivatePrepare as "private:prepare", PrivatePublish as "private:publish" };
 
 export { PilotServe as "serve:bolo-pilot", PilotStop as "stop:bolo-pilot" };
+export { BackupCheck as "backup:check" };
