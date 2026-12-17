@@ -100,6 +100,7 @@ Programmtexte mit englischer Quellsprache sind von der deutsch gepflegten Dokume
 
 ## Engineunabhängigkeit und Planung
 
+- Verbindliche Zielarchitektur: [plattformübergreifende KI-Anbindungen und offizielle Unity-/Unreal-Integrationen](docs/ai/INTEGRATION_CONCEPT.md). Aufgaben und Abnahmen: [Roadmap](docs/ai/ROADMAP.md), einschließlich [Öffentlichkeitsarbeit und Community](docs/ai/COMMUNITY_PLAN.md). Planung nicht als verfügbare Funktion darstellen; private Anwendungsfälle bleiben intern.
 - Bolo 1986 ist der erste vollständige Referenzpilot für Browser-Agent, Aufzeichnung, Training und lokale Modellbereitstellung. Oxyd dient weiterhin als Migrationsquelle; seine umfassende Agentenintegration und kooperative Agenten sind spätere Ausbaustufen.
 - Das interne Konzept unter `dev/docs/internal/agenten-konzept.de-DE.src.md` enthält die beauftragten Ziele, Varianten, Arbeitspakete und Unity-Gegenprüfung. Es ist vom öffentlichen Git/Export ausgenommen. Freigegebene interne Dokumente können über `private:prepare` und `private:publish` in das getrennte private Repository übertragen werden; Konfiguration und Grenzen stehen in `dev/docs/private-concepts.de-DE.src.md`. Pflegequelle nicht mit einer bereits implementierten Produktspezifikation verwechseln.
 - Protokoll und Fähigkeiten von Engine, Agentenlaufzeit und Transport trennen. Keine DOM-, Chrome-, WASM-, Pixelgrößen- oder Bolo-Eingabepflicht in allgemeine Erweiterungen einbauen. Die bestehenden 0.2.0-Grenzen ausdrücklich nennen; seedlose oder nichtdeterministische Profile nicht vortäuschen.

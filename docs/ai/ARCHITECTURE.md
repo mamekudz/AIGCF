@@ -1,17 +1,22 @@
 # Architektur und Implementierungsstand
 
-Basis: Paket/Dienst 0.18.0, Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+Basis: Paket/Dienst 0.21.0 (unveröffentlicht), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+
+Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATION_CONCEPT.md) mit Codeabgleich, Protokollentwurf, Plattformmatrix und offiziellen Unity-/Unreal-Zielen; Umsetzung und Community-Abhängigkeiten in der [Roadmap](ROADMAP.md). Die nachstehende Tabelle beschreibt weiterhin den Ist-Stand.
 
 ## Komponenten
 
 | Bereich | Status | Verantwortlichkeit und maßgebliche Quelle |
 | --- | --- | --- |
+| Eingabeprofile | Lokal implementiert | `input-limits.mjs`: getrennte Achsen-, Tasten-, Rad-/Touchgrenzen, Presets und Offline-Kandidaten; optionale Replay-Profilbindung. [Konzept und Spielgrenzen](../../dev/docs/input-profiles.de-DE.src.md). Oxyd-Profil im Spieladapter, keine pauschalen Bolo-/Enginewerte |
 | Sitzungen und Dispatcher | Implementiert | `src/core.mjs`: serialisierte Spieloperationen, Adapterzustand und Lebenszyklus; [Migration](../../dev/docs/migration.de-DE.src.md) |
 | Befehlsregister, Gate, Schemas | Implementiert | `src/contract.mjs`, `extended-contract.mjs`, `gate.mjs`: erlaubte Operationen, Profile, Eingabeprüfung und Berechtigungsentzug |
 | OpenAPI | Implementiert | Aus den Verträgen erzeugte OpenAPI 3.1.1; kein unabhängig handgepflegter zweiter Vertrag |
 | REST/WebSocket | Implementiert, lokal | `src/transport.mjs`, `proxy.mjs`; Loopback, REST unter `/v1`, WebSocket `/v1/ws`; [Transportvertrag](../../dev/docs/transports.de-DE.src.md) |
 | MCP | Implementiert | `src/stdio.mjs`, Werkzeuge aus Register; stdout nur Protokoll; gleiche Sitzungen wie REST/WS |
 | Python-SDK | Implementiert | Synchroner REST-Client, Standardbibliothek; generierte Befehle/Version; [Python](../../dev/docs/python.de-DE.src.md) |
+| Bolo-/Python-Referenzlauf | Lokal implementiert und geprüft | `npm run example:bolo`: eigener Loopback-Dienst, zweimal Tracking-Bot, Ergebnis, Originalreplays und Verifikation; [englischer Schnellstart](../../dev/docs/bolo-quickstart.en-US.md). Vollständiger lokaler Bolo-Adapter erforderlich; kein allgemeiner Prozessagent |
+| Externe Testerpakete | Lokal vorbereitet und installiert | `tester:prepare`: getrennte AIGCF-/Bolo-ZIPs, feste Zeit-/Dateimetadaten, Hashinventar, neues Installationsziel und bestehender Referenzlauf; [Installationsweg](../../dev/docs/tester-install.en-US.md). Ausgabe außerhalb beider Quellprojekte, keine Veröffentlichung oder unabhängige Nutzerabnahme |
 | Gymnasium | Hostbezogen / teilweise | Spielräume und Wrapper verbleiben in den Spielprojekten; kein allgemeines AIGCF-Gymnasium-SDK |
 | Echtzeit und Zeitmessung | Implementiert | `src/solo-clock.mjs`; adapterdefinierte Eingabeteilung und neutrale Aktionen, genau eine Zeitautorität; [Timing](../../dev/docs/timing.de-DE.src.md) |
 | Replays und Vorhersage | Implementiert für unterstützte Profile | Export, Nachspielen, Prüfsummen, isolierte Forschungsvorhersagen; universelle Replay-/Trainingsdaten-API noch offen |
@@ -21,7 +26,7 @@ Basis: Paket/Dienst 0.18.0, Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0
 | Replay-Analyse und Training | Bolo-Pilot implementiert | [Analyse](../../dev/docs/replay-analysis.de-DE.src.md), [Training](../../dev/docs/bolo-learning.de-DE.src.md); keine universelle Trainingsplattform |
 | Lokaler Dienst und Erweiterung | Beta implementiert | `src/native-agent.mjs`, `dev/pilots/bolo-native/`; [Native-Beta](../../dev/docs/bolo-native.de-DE.src.md) |
 | WebAssembly, WebGL/WebGPU | Option / nicht im aktuellen Modell | Kleine Netze laufen in JavaScript auf CPU; GPU nur nach konkreter Messung |
-| Unity und andere native Engines | Geplant, gedanklich gegengeprüft | Keine fertige Unity-Integration; nichtdeterministische/seedlose Profile und Remote-Autorisierung offen |
+| Unity und Unreal | Offizielle Integrationen geplant | Keine Engine-Pakete implementiert; gemeinsamer externer Referenzbot und Beispielaufgabe spezifiziert; nichtdeterministische/seedlose Profile und Remote-Autorisierung offen |
 
 ## Datenflüsse und Zuständigkeit
 

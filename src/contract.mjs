@@ -180,6 +180,11 @@ export function contract(_descriptor) {
         elapsedMs: INTEGER,
         final: STRING,
     });
+    // Optional adapter-owned analog envelope; historical replay divisions remain valid.
+    replay.properties.division.properties.inputProfile = _Object({
+        id: STRING, kind: STRING, factor: { type: "number", minimum: 0, maximum: 4 },
+        parameters: { type: "object" },
+    });
     const base = "/sessions/{id}";
     const operations = {
         report: [
@@ -217,6 +222,7 @@ export function contract(_descriptor) {
                     ...state,
                     png: STRING,
                     grid: _Array(_Array(_Array(INTEGER))),
+                    control: { type: "object" },
                     research: {
                         type: "object",
                     },
@@ -280,6 +286,7 @@ export function contract(_descriptor) {
                         contentEncoding: "base64",
                     },
                     grid: _Array(_Array(_Array(INTEGER))),
+                    control: { type: "object" },
                     research: {
                         type: "object",
                     },

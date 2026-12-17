@@ -22,7 +22,7 @@
     "integratedFiles": {
         "protocol.mjs": "1af17ae7c14f194765fae5eda8a18913a4dc993775fb36ff4717bd4b99a86ee5",
         "gate.mjs": "16f9e77b8f07528cbd2abf09317e817851358b43e3106ad3e04503d568ca4a2d",
-        "core.mjs": "d559c680facaabe5dfe9ca1ab2a9e3e9283ac8f5dac29f1a079cd564b6b8d752",
+        "core.mjs": "3e54d712c97e07620a18733071ac2d99b016efcd7202c4f20a448326d763a50f",
         "contract.mjs": "28fb267985f24c02401ddb9480029ff3b1c2700f8c9096f89c6ca153c1791c4e",
         "practice-report.mjs": "dd303c5fe1a01ac0b3ba521a0ab9ef24bcd9b750d35cd7455f8088eb430290b5",
         "transport.mjs": "43f1bbbc80718867d7e8d3756a63d54f2188902b0ad9378d307233b5e1f6751a",
@@ -32,10 +32,18 @@
         "python/commands.py": "931247064af1fc7864298f0f3f2518b2c9118610a0d16188036f4e6b1b9d85a4",
         "solo-clock.mjs": "d1b8c47a07ac5645a9006b172f00d3b8b37d567d58c685d9ea8f7891d8b35d0f",
         "heatmap.mjs": "4c17195174a639176a658de5f33e1440f0db3429ebdf358120f710a8a9b1ca00",
-        "multiplayer.mjs": "1ac0a5fb2cc42de464af1f72d7b9df9f7b21a6ccd7e83557c67504616715b14a",
+        "multiplayer.mjs": "ba9927f04f6edf8663905a884d5ef7ed6b13c919429e52b19527c9dff2b93d86",
         "courses.mjs": "4fa738b3d1d1209ff99d7beba80358bf30281e7d7fd49aeeb324b516bf065a34",
         "rankings.mjs": "f240b829186ba4e745eaf16db4384aefda9015ec2b413caac966a378c45e8dea",
         "leaderboard.mjs": "e817d369bf51f2f240fb56ca236508e7fef0eda4f8dfa012f7d8b206b68c1f2b"
     },
-    "integrationNote": "Original extraction hashes remain in files; integratedFiles records the explicitly authorized package migration."
+    "integrationNote": "Original extraction hashes remain in files; integratedFiles records the explicitly authorized package migration.",
+    "inputProfileCompatibilityReview": {
+        "date": "2026-12-17",
+        "files": [
+            "core.mjs",
+            "multiplayer.mjs"
+        ],
+        "reason": "Reviewed Oxyd-owned replay dispatch for pinned profile 1 compatibility; shared framework behavior remains unchanged."
+    }
 }

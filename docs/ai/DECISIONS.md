@@ -34,6 +34,34 @@ Ausgangslage: Zusammenarbeit an internen Konzepten trotz öffentlichem Repositor
 
 Ausgangslage: lange Chats und Werkzeugwechsel verlieren Kontext; Statusabsätze widersprechen späteren Erweiterungen. Entscheidung laut Entwicklerauftrag: AGENTS.md als Regelquelle, docs/ai als navigierbares Gedächtnis, dünne CLAUDE-/GEMINI-Verweise. Alternativen vollständige Regelkopien je Anbieter und alleinige Chat-Memory verworfen: Drift und Anbieterabhängigkeit. Bestehende Fachquellen bleiben maßgeblich. Operative Wissensdateien werden direkt deutsch gepflegt, ohne doppelte Übersetzungsquellen. Folge: Pflege ist Definition of Done; reine Dokumentationskonsolidierung erhöht keine unveränderte Laufzeit-/Erweiterungsversion.
 
-## Neue Entscheidungen
+## D09 – Plattformen und offizielle Engine-Integrationen (17.12.2026, Zielarchitektur beschlossen)
+
+Quelle: Entwicklungsauftrag dieses Datums, Bestandsprüfung `7d2c2ac`, [Integrationskonzept](INTEGRATION_CONCEPT.md). D03 bleibt für die Reihenfolge Bolo vor Verallgemeinerung gültig; seine Beschränkung von Unity auf eine reine Gegenprobe ist durch den neuen Auftrag überholt. Unity und Unreal erhalten geplante offizielle Bindungen mit identischem Fachvertrag und unabhängigem Beispiel. Windows x64, macOS ARM64 und Linux x64 sind gleichberechtigte Build-/Testziele. Gemeinsame ESM-/Node-Basis verwendet vorhandenen Dispatcher, Gate und Transporte; ein Sprachwechsel ist ohne belegten Bedarf nicht vorgesehen und wurde nicht durch Benchmarks bewertet. Externe Prozesse gehen einer C-ABI voraus. Native Messaging bleibt Browserbrücke, keine Pflicht für native Spiele. Folge: Fähigkeiten, Versionen, Remote-Autorisierung und Reproduzierbarkeitsgrade vor Umsetzung konkretisieren; bestehende 0.2.0-Verträge und Bolo-Funktionen erhalten. Noch keine neuen Laufzeitfunktionen umgesetzt.
+
+## D10 – Community-Aufbau parallel zur Entwicklung (17.12.2026, Planung beschlossen)
+
+Quelle: ergänzender Community-Auftrag, [Community-Plan](COMMUNITY_PLAN.md). Frühe Bolo-/Python-/Replay-Ergebnisse dienen bereits als Einstieg; fertige Unity-/Unreal-Pakete sind keine Voraussetzung für erste Tester oder Vorstellung. Kommunikationsanlässe werden an technische Abnahmen gebunden, nicht an erfundene Termine oder Wachstum. Bestehende Dokumentation, Lizenzquellen und möglichst wenig zusätzliche Infrastruktur verwenden. Personen-/Projektfreigaben und interne Anwendungsfälle bleiben privat. Folge: konkrete Aufgaben C1–C5, datensparsame Kennzahlen, prüfbare Freigabepakete; keine Kontaktaufnahme oder Veröffentlichung durch den Dokumentationsauftrag.
+
+## D11 – Bolo-Referenzlauf über vorhandenen REST-Vertrag (17.12.2026, lokal umgesetzt)
+
+Quelle: Umsetzungsauftrag und `dev/tests/bolo-reference.test.mjs`, Entwicklungsstand 0.19.0. Der Starter verwendet unverändert Bolo-Adapter, AIGCF-Listen/Gate und Python-Challenge; ein kleiner Python-Port des bestehenden Tracking-Bots wird gegen dessen JavaScript-Aktionen geprüft. Zwei frische Sitzungen werden separat verifiziert und ohne ausschließlich ihre Wandzeitfelder verglichen; Originalreplays bleiben unverändert. Damit kann T1 ohne vorgezogenen allgemeinen Prozessagenten oder neuen Spielvertrag erprobt werden. Grenzen: privilegiertes bekanntes Übungsprofil, lokale Engine-/Runtimekennung, kein Trainingsdatensatz und kein Browserreplayformat. Der erforderliche Adapter ist in der öffentlichen Bolo-Spielausgabe noch nicht enthalten; externer Einstieg bleibt deshalb gesonderte Abnahme. Keine Spielquellen in AIGCF übernehmen.
+
+## D12 – Getrennte, inhaltsgebundene Testerpakete (17.12.2026, lokal umgesetzt)
+
+Quelle: Auftrag zum externen Installationsweg, `dev/tools/tester-kit.mjs`, `dev/tools/tester-bundle.py` und Installationstest. AIGCF wird ausschließlich aus seiner öffentlichen Freigabeliste verpackt, der vollständige Referenzadapter separat aus `dev/tester-bolo-files.json`. Originale Bolo-Quellen und Rechtehinweise bleiben unverändert; nur die ausgelieferte Bolo-Lockdatei erhält den konkreten AIGCF-Verweis. Ausgabe außerhalb beider Quellprojekte. Ein gemeinsames Manifest bindet Archive und Installer per SHA-256; feste ZIP-Metadaten ermöglichen identische Wiederholungsbauten. Der Installer verwendet neue Ziele, gesperrte Pfadgrenzen und vorhandene npm-Lockdateien ohne Installationsskripte. Automatische Downloads von Spielquellen und erfundene Release-URLs sind nicht vorgesehen. Folge: prüfbarer lokaler Bezugssatz, aber keine Veröffentlichung oder Übertragungsfreigabe. Die Hashliste ersetzt keine vertrauenswürdige Übergabe oder Signatur.
+
+## D13 – Spielbezogene Eingabeprofile vor der Physik (17.12.2026, lokal implementiert)
+
+Quelle: Nutzerbeobachtung sprunghafter Oxyd-KI-Mausimpulse und anschließende Präzisierungen: analog/quasianalog, einstellbar je Spiel, natürlich wirkend, Presets bis stark eingeschränkt, getrennte Tasten-/Rad-/Touchgrenzen und mögliche Replay-Ableitung. AIGCF liefert Rechenbausteine und Replay-Metadaten, das Spiel legt Einheiten und Parameter fest. Keine künstliche Ballbewegung, keine Zufallsfehler. Digitale Eingaben werden nach der späteren Präzisierung zeitlich begrenzt, aber nicht analog geglättet. Replay-Kandidaten werden offline mit Herkunft und offenen Parametern erzeugt; kein automatisches Umstellen eines Standards. Oxyd bindet das installierte Modul reproduzierbar ein und erhält ein eigenes Profil. Details und Abnahmen: [Fachquelle](../../dev/docs/input-profiles.de-DE.src.md).
+
+## Pflege weiterer Entscheidungen
 
 ID, Datum, Status, Ausgangslage, Entscheidung, Begründung, tatsächlich geprüfte Alternativen, verworfene Ansätze, Folgen und Belege ergänzen. Umfangreiche ADRs bei Bedarf separat ablegen; noch kein zusätzlicher ADR-Ordner erforderlich.
+
+## D14 – Vektorgrenze und sichtbare Kalibrierung (17.12.2026)
+
+Bestehende euklidische Grenze für zweidimensionalen Betrag und Änderung beibehalten: kein diagonales Mehrbudget und keine durch komponentenweises Abschneiden verfälschte Richtung. Quelle: AnalogAxis sowie neue Rotations-/Touchtests. Gemeinsame Achseneinheiten vorausgesetzt; Hardwaregeometrie und unabhängige Kanäle bleiben spielbezogen. Sichtvergleich separat in Oxyd, neun verifizierte Replays. Nutzerurteil favorisiert bisheriges strongly_limited als natürlichen Oxyd-Kandidaten; noch keine Profiländerung oder globale Übertragung.
+
+## D15 – Oxyd-Profil 2 und Veröffentlichung (17.12.2026)
+
+Ausdrücklicher Nutzerauftrag: bisheriges strongly_limited wird natürlicher Oxyd-Standard, übrige Presets relativ dazu staffeln; vorhandene Replays erhalten; veröffentlichen und NAS sichern. Umsetzung ausschließlich spielbezogen, gemeinsame AIGCF-Multiplikatoren unverändert. Historische Spielprofile und gepinnter Prüflauf bleiben getrennt. Bestehende Lösungsnachweise ausdrücklich Profil 1 zugeordnet; reduzierte Kraft ist keine Garantie gleicher Botleistung.

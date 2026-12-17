@@ -1,33 +1,32 @@
 # Aktuelle Übergabe
 
-Stand: 17.12.2026. Branch und Arbeitsbaum beim Einstieg neu prüfen.
+Stand 17.12.2026, Veröffentlichungs- und NAS-Auftrag ausdrücklich autorisiert. AIGCF **0.21.0**, Oxyd **1.24.0**. AIGCF-Arbeitsstand von codex/platform-integration-concept auf main übernommen (gleicher Ausgangscommit 7d2c2ac, keine verworfenen Änderungen). Veröffentlichung ausschließlich über bestehende Tasks; Ergebnisnachweise lokal unter .local/input-v2-*.log. Private Verbraucherquellen und Spielquellen bleiben außerhalb des öffentlichen AIGCF-Exports.
 
-## Aktueller Stand
+## Umsetzung
 
-- Veröffentlichungsauftrag 0.18.0 vom 17.12.2026 über git:publish auf main, anschließend backup:nas. Ausgangscommit 38e59ac (AIGCF 0.17.2); Aufgabenbranch und main lagen vor Übernahme auf demselben Commit. Arbeitsbaum zu Beginn sauber. Die früheren fünf Fehlerkorrekturen und die vollständige NAS-Erweiterung sind bereits veröffentlicht.
-- AIGCF 0.18.0 ist für den beauftragten Veröffentlichungsschritt datiert. Chrome weiterhin 0.2.4, Replay-/Vertragsversion 0.2.0. Git-Veröffentlichung und NAS-Kopie sind ausdrücklich beauftragt; Taskausgabe und Remote-Abgleich belegen ihren Abschluss. Kein Store-Upload. Store zuletzt über sichtbare aktualisierte Oberfläche weiterhin in Prüfung; keine bestätigte Storeinstallation.
+[Eingabeprofile](../../dev/docs/input-profiles.de-DE.src.md): Oxyd-Profil 2 setzt den bisherigen strongly_limited exakt als natural: 498,4 Einheiten/s, 2492 Einheiten/s², 168 ms; Tastenzeiten ebenfalls übernommen. Andere Presets relativ dazu neu skaliert. Gemeinsame AIGCF-Faktoren unverändert. Vektorgrenzen und Touch-Primitiven weiter aktiv; aggregierte Finger-/Gestenregeln bleiben Adapteraufgabe.
 
-## Umgesetzte Verbraucherhinweise
+Oxyd hält Profil 1 samt gepinnter Prüflaufzeit und validierten Enginekennungen vor. Neun unveränderte ursprüngliche Vergleichsreplays nachgerechnet, drei dauerhafte Fixtures und Zweispielerbindung geprüft, Manipulationen abgelehnt. Neue Sitzungen verwenden Profil 2; native angewandte Replays werden nicht doppelt gefiltert. Herkunftshashes der zwei bewusst erweiterten Oxyd-Fassaden (core/multiplayer) in dev/migration-source.json nach Code- und Verhaltenstest aktualisiert; historische Extraktionshashes erhalten.
 
-1. Proxy: je 30 Sekunden für Verbindungsaufbau und Antwort, konfigurierbar mit drittem Argument { timeoutMs }. Timeout trennt nur die betroffene Verbindung, beendet dort alle offenen Aufrufe und entfernt Timer. Neue ausdrückliche Aufrufe verbinden neu; keine automatische Wiederholung gesendeter Aktionen oder Übernahme alter Antworten.
-2. Budgets: capabilities(false).limits kann ticks, events, observations, attempts und sessions setzen. Positive sichere Ganzzahlen, bei Challenge-Erstellung kopiert/eingefroren. Alte Standardwerte bleiben bestehen. Schrittbetrieb, terminierte Aktionen, Reset, Echtzeit und Replayverifikation nutzen diese Grenzen; capabilities und Übungsberichte zeigen effektive Werte. Clients/Replays können keine eigenen Grenzen erzwingen. Transportgrößen bleiben separat begrenzt.
-3. adapter.open(profile, options, spec) erhält zusätzlich eine isolierte vollständige Spec, bestehende Argumente unverändert.
-4. localhost weiterhin abgewiesen, 127.0.0.1 und local_clients_only ausdrücklich dokumentiert.
-5. MCP serverInfo.version verwendet die Paketversion, optional serverVersion des Hosts. MCP-Protokollversion und Replayversion bleiben getrennt.
-6. Gate.change meldet unknown_group getrennt von sealed_profile.
-7. examples/rotation.mjs und rotation-demo.mjs liefern ein ausführbares unabhängiges Beispiel auch im Paket. Testfixture reexportiert denselben Adapter; keine parallele Implementierung.
+Alter Sichtvergleich bleibt eingefroren; neuer Vergleich in Oxyd .local/input-comparison-v2/. Niedrigere Kraft/mehr Verzögerung verändert die Spielbarkeit bestehender Strategien: vier frühere Bot-Siege und die Abschlussfixture bleiben Regressionen unter Profil 1. Keine Erfolgsbehauptung für dieselben Bots mit Profil 2. Nächster fachlicher Schritt: Strategien anhand des neuen Standards auswerten, ohne heimliche Kraft- oder Physikänderung.
 
-## Prüfungen am 17.12.2026
+## Prüfungen und Veröffentlichungsvoraussetzungen
 
-- Vor Korrektur gezielte fehlgeschlagene Regressionen für unbeschränkte Proxy-Wartezeiten, fehlende Budgetbindung und fehlende Spec-Übergabe; danach bestanden.
-- npm ci (Audit null Befunde), Build, Taskliste, git diff --check und npm run example:rotation erfolgreich; Beispiel verified:true.
-- Vollständige AIGCF-Suite mit AIGCF_REFERENCE_ROOT und AIGCF_BOLO_ROOT: 92 Tests erfolgreich, keine Auslassungen. Acht gemeinsame Referenztests ebenfalls erfolgreich.
-- Neue Regressionen: acht stumme Proxy-Aufrufe, Wiederverbindung ohne Wiederholung, späte alte Antworten, Verbindungsaufbau-Timeout, ungültige Fristen; eingefrorene/ungültige Budgets; 20160 Ticks, 2100 Beobachtungen und Replay mit 2184 Einträgen; Budgetgrenzen über Reset und Echtzeit; fehlende Eventreserve vor Warteschritten; isolierte Spec; MCP-Implementierungsversion und Gruppenfehler. Paket-/Exportgrenze einschließlich der zwei ausdrücklich erlaubten Beispiele geprüft.
-- Bolo: 13 Tests aus test.mjs, report.test.mjs und browser-ai.test.mjs bestanden, einschließlich Regeln/Modell, Start/Pause/manuelle Übernahme, Tastatur/Latenz, REST/MCP, Python und Replay. Optionale Gymnasium-Umgebungsprüfung nicht verfügbar.
-- Oxyd: 13 Tests aus practice-report.test.mjs, timing.test.mjs, solo-clock.test.mjs und mcp.test.mjs bestanden, einschließlich echter Spiel-/Replayabläufe. Lokale Spielpakete nutzen die AIGCF-Junctions; Spielquellen und portable Veröffentlichungsartefakte nicht bearbeitet. Kein vollständiger Test sämtlicher Landschaften und keine eigene End-to-End-Abnahme des privaten Verbraucheradapters.
+- npm ci: Audit ohne Befunde; npm test: 106 bestanden, keine Auslassungen (.local/input-v2-full-tests.log), Build/Export enthalten. Tasks erfolgreich. Referenzprüfung nach gezielter Aktualisierung der überprüften Fassadenhashes erneut ausgeführt (.local/input-v2-reference-final.log).
+- Oxyd: voller Spieltest, 54 API-Tests, acht Archiv-/Timingtests und zwölf abschließende Profil-/Dualtests bestanden. Alte und neue Vergleichsreplays jeweils neunmal verifiziert, Viewer geprüft. Details dort in docs/ai/INPUT_PROFILES.md und HANDOVER.md.
+- Oxyd-Hostlock an installiertes AIGCF 0.21.0 angepasst; direkte ws-Abhängigkeit auf 8.23.3, Audit null Befunde. Isolierter Deployment-Pakettest erfolgreich. Öffentliche Vertragsänderungen (optionales inputProfile/control) geprüft, öffentliche PDF-/Markdown-Ausgaben erneuert.
+- AIGCF-Serververöffentlichung ist lokal nicht konfiguriert; GitHub ist der bestehende Veröffentlichungsweg. Oxyd besitzt GitHub-Pages- und Hetzner-Tasks. Keine Store-Veröffentlichung dieser Aufgabe.
+- Übersetzungen: 116 deutsche und je 252 weitere Katalogeinträge offen; en-US vollständig. Neue deutsche Eingabeprofil-Fachquelle noch nicht übersetzt. Kein vollständiger Übersetzungsstand behauptet.
 
-Lokale Protokolle: .local/consumer-*. Produktdokumentations-Pflegequellen und Projektgedächtnis aktualisiert. Übersetzungsvergleichsstände nicht verändert; i18x-Rückstand jetzt 100 deutsche und je 237 Einträge der weiteren Zielsprachen.
+Veröffentlichungs-/NAS-Ergebnisse werden nach den tatsächlichen Tasks ergänzt. Vorherige lokale Prüfungen ersetzen weder Remote-HTTPS-Kontrolle noch Backup-Nachweis. Private Issues nur gelesen; keine Kommentare oder Statusänderungen.
 
-## Grenzen und nächste Schritte
+## Erhaltene Tester- und Planungsarbeit
 
-Ein Client-Timeout beweist keine serverseitige Nichtausführung und macht eine Aktion nicht rückgängig. Längere Berechnungen benötigen eine ausdrücklich höhere Frist; große Replays bleiben an unabhängige Transportlimits gebunden. Nutzer/Verbraucher können nach Veröffentlichung mit ihren eigenen Adaptern gegenprüfen. Nach erfolgreicher Veröffentlichung kann die Verbraucher-Gegenprüfung erfolgen. Private Verbraucherberichte/Konzepte bleiben unter dev/docs/internal, Trainingsdaten und Konfigurationen unter .local; weder öffentlich getrackt noch freigegeben. Keine Änderungen an Einladungen oder externen Issues.
+Community-/Integrationsplanung, englischer Bolo-Schnellstart, getrennte Installer und externe Checkliste samt Rückmeldevorlage bleiben erhalten. Eingefrorener Testersatz **0.20.0 / 730f77a6901e4ee0** unverändert; Pfade und Hashnachweise in `.local/tester-final-set.txt`, `.local/tester-final-check.json`, `.local/tester-first-installation-companion.txt`. Nicht mit 0.21.0-Einzeldateien mischen. Bei neuem Paketsatz zuerst Anleitung und Checkliste aktualisieren. Kein externer Tester kontaktiert, keine unabhängige Erstabnahme. Chrome 0.2.4 unverändert; keine neue Store-, Native-, Server- oder NAS-Abnahme.
+
+## Erhaltene NAS-Arbeit des vorherigen Auftrags
+
+
+Der bestehende `backup:nas` sichert `.local` bereits mit. Ergänzt wurde die ausdrückliche Vorprüfung des privaten Checkouts: innerhalb des Kopierumfangs, eigene Git-Historie ohne externe Abhängigkeiten/Junctions, `git fsck --full` erfolgreich. `backup:check` verwendet dieselbe Prüfung. Keine privaten Veröffentlichungen oder Änderungen an Remotes. Details: [Privatablauf](../../dev/docs/private-concepts.de-DE.src.md). Vorhandene Änderungen des Bolo-Auftrags erhalten.
+
+Geprüft: drei neue isolierte NAS-Tests einschließlich echter Robocopy-Sicherung und Wiederherstellung von zwei Revisionen, Git-Konfiguration und nicht eingecheckter Datei; bestehender Test für fehlende NAS-Konfiguration; `git diff --check`; realer `backup:check` erfolgreich ohne Kopieren. Anschließend realer `backup:nas` erfolgreich: 16.560 Dateien geprüft, 1.768 kopiert, keine Fehler. Alle 45 Dateien der privaten Arbeitskopie auf dem NAS per SHA-256 mit der Quelle verglichen; dort `git fsck --full` und Abgleich von `private-git.json`/`backup.json` erfolgreich. NAS-Eigentümerabweichung ausschließlich für diesen Git-Prüfaufruf mit pfadgenauer `safe.directory`-Option behandelt; keine globale Git-Konfiguration geändert. Protokolle lokal unter `.local/backup-verification/nas-*.log`.

@@ -180,6 +180,9 @@ export function contract(_descriptor) {
         elapsedMs: integer,
         final: str,
     });
+    replay.properties.division.properties.inputProfile = obj({
+        id: str, kind: str, factor: { type: "number", minimum: 0, maximum: 4 }, parameters: { type: "object" },
+    });
     const base = "/sessions/{id}";
     const number = {
             type: "number",
@@ -412,6 +415,7 @@ export function contract(_descriptor) {
                     ...state,
                     png: str,
                     grid: array(array(array(integer))),
+                    control: { type: "object" },
                     research: {
                         type: "object",
                     },
@@ -473,6 +477,7 @@ export function contract(_descriptor) {
                         contentEncoding: "base64",
                     },
                     grid: array(array(array(integer))),
+                    control: { type: "object" },
                     research: {
                         type: "object",
                     },

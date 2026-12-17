@@ -20,7 +20,7 @@ Ziel ist eine gemeinsame Grundlage für Entwicklung, Steuerung, Prüfung und Bew
 
 ## Strategische Anforderungen
 
-Engine, Agentenlaufzeit und Transport trennen. Agent und Spiel sollen langfristig im gleichen Prozess, getrennt lokal oder auf unterschiedlichen Rechnern arbeiten können. Der fachliche Kern setzt weder Browser/DOM noch Chrome, JavaScript oder WASM voraus; die heutige Referenzimplementierung verwendet teilweise Node. Unterschiedliche Zeitmodelle, Simulationsraten und Fähigkeitsprofile ausdrücklich behandeln. Kein vollständiger Unity-Adapter im aktuellen Auftrag.
+Engine, Agentenlaufzeit und Transport trennen. Agent und Spiel sollen im gleichen Prozess, getrennt lokal oder auf unterschiedlichen Rechnern arbeiten können. Der fachliche Kern setzt weder Browser/DOM noch Chrome, JavaScript oder WASM voraus; die heutige Referenzimplementierung verwendet teilweise Node. Unterschiedliche Zeitmodelle, Simulationsraten und Fähigkeitsprofile ausdrücklich behandeln. Seit 17.12.2026 sind Windows, macOS und Linux gleichberechtigte Ziele sowie offizielle Unity-/Unreal-Integrationen verbindlich geplant; der aktuelle Auftrag umfasst Konzept und Roadmap, keine Implementierung. Siehe [Integrationskonzept](INTEGRATION_CONCEPT.md). Öffentlichkeitsarbeit beginnt bereits mit nutzbaren Bolo-Beispielen gemäß [Community-Plan](COMMUNITY_PLAN.md).
 
 Bolo ist Pilot, keine allgemeine Spezifikation aller Spiele. Lokale Browser-KI bleibt ohne Erweiterung nutzbar. Die Erweiterung beschreibt allgemein Spiele mit AIGCF-Anbindung, unterstützt gegenwärtig jedoch nur die freigegebenen Bolo-Seiten. Regelbot und gelerntes Modell bleiben unterscheidbar. Aktuelle Inferenz läuft auf der CPU; Lernen erfolgt offline, nicht während einer Partie.
 

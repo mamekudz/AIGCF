@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.18.0",
+    "version": "0.21.0",
     "private": true,
     "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
@@ -34,7 +34,11 @@
         "native:prepare": "node dev/tools/bolo-native-setup.mjs",
         "test:native-browser": "node dev/tools/verify-bolo-native.mjs",
         "beta:prepare": "gulp beta:prepare",
-        "example:rotation": "node examples/rotation-demo.mjs"
+        "example:rotation": "node examples/rotation-demo.mjs",
+        "example:bolo": "node dev/tools/bolo-reference.mjs",
+        "test:bolo-reference": "node --test dev/tests/bolo-reference.test.mjs",
+        "tester:prepare": "gulp tester:prepare",
+        "test:tester": "node --test dev/tests/tester-kit.test.mjs"
     },
     "devDependencies": {
         "gulp": "5.0.1",
@@ -62,7 +66,8 @@
         "./course-challenge": "./src/course-challenge.mjs",
         "./experimental/bolo-policy": "./dev/pilots/bolo-learning/policy.mjs",
         "./experimental/bolo-observation": "./dev/pilots/bolo-learning/observation.mjs",
-        "./native-agent": "./src/native-agent.mjs"
+        "./native-agent": "./src/native-agent.mjs",
+        "./input-limits": "./src/input-limits.mjs"
     },
     "dependencies": {
         "ws": "8.23.3"

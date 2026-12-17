@@ -10,6 +10,8 @@ Zuerst [AGENTS.md](../../AGENTS.md), dann [HANDOVER.md](HANDOVER.md). Danach nac
 | --- | --- |
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Zweck, Herkunft, Beziehungen, Wissensgrenzen; neues Projektverständnis |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Implementierungsstatus, Komponenten und Datenflüsse; Codeänderungen |
+| [INTEGRATION_CONCEPT.md](INTEGRATION_CONCEPT.md) | Verbindliche Zielarchitektur, Plattformen, offizielles Unity-/Unreal-Ziel und gemeinsamer Vertrag; Planung von Integrationen |
+| [COMMUNITY_PLAN.md](COMMUNITY_PLAN.md) | Geplante Öffentlichkeitsarbeit, externe Tests, Community und technische Veröffentlichungsanlässe |
 | [DECISIONS.md](DECISIONS.md) | Warum, Alternativen und Folgen; Architekturänderungen |
 | [CONVENTIONS.md](CONVENTIONS.md) | Navigation zu verbindlichen Regeln und Werkzeugabläufen |
 | [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Fehler, Einschränkungen, Evidenz; Diagnose und Abnahme |
@@ -18,6 +20,12 @@ Zuerst [AGENTS.md](../../AGENTS.md), dann [HANDOVER.md](HANDOVER.md). Danach nac
 | [HANDOVER.md](HANDOVER.md) | Kompakter aktueller Arbeitsstand; jede Aufgabe |
 
 Nicht alle Fachquellen bei jeder Aufgabe laden. Architektur verlinkt auf die vorhandenen Pflegequellen; dort bleiben API-Verträge, Beispiele und Experimentergebnisse. Historische Berichte sind keine aktuellen Produktspezifikationen.
+
+Ausführbarer Bolo-/Python-Einstieg: [English quickstart](../../dev/docs/bolo-quickstart.en-US.md), [deutsche Pflegequelle](../../dev/docs/bolo-quickstart.de-DE.src.md). Externe Tester können die lokal vorbereiteten [getrennten Installationspakete](../../dev/docs/tester-install.en-US.md) verwenden; keine Veröffentlichung erfolgt. Die öffentliche Spielausgabe allein enthält den Adapter weiterhin nicht.
+
+Externe Erstinstallation: [englische Checkliste mit Abnahmekriterien](../../dev/docs/tester-checklist.en-US.md) und [Rückmeldevorlage](../../dev/docs/tester-feedback.en-US.md), Revision 1 für den festgelegten 0.20.0-Satz. Nur vorbereitet; keine externe Abnahme.
+
+Spielbezogene natürliche Eingaben: [Profile, Presets und Replay-Kandidaten](../../dev/docs/input-profiles.de-DE.src.md). „Natürlich“ bezeichnet Bewegungswirkung; menschliche Leistungsgrenzen sind damit nicht empirisch nachgewiesen.
 
 ## Pflege und Nachweis
 

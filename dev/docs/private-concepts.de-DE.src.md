@@ -18,3 +18,13 @@ Die lokale Konfiguration `.local/private-git.json` enthält `checkout` (Pfad ein
 Die Tasks verwenden dieselbe lokale Schreibsperre wie andere Veröffentlichungen. Fremde vorgemerkte Dateien, abweichende Indexinhalte, falsche Remotes und veränderte Dateien außerhalb der Freigabeliste führen zum Abbruch. Die öffentliche Veröffentlichung führt keinen privaten Task aus. Vorbereitung allein teilt noch keine Dokumente.
 
 Mitarbeiter werden gesondert in den Zugriffseinstellungen des privaten GitHub-Repositorys eingeladen. Sie müssen die Einladung annehmen. Es gibt keine private Unterordnerfreigabe innerhalb des öffentlichen AIGCF-Repositorys.
+
+## NAS-Sicherung beider Repositories
+
+`npx gulp backup:nas` sichert auch `.local/private-repository` einschließlich `.git` (Historie, Branches, Remotes und lokale Git-Konfiguration), nicht eingecheckte Dateien, `.local/private-git.json` und die internen Pflegequellen. `.local` ist eingeschlossen; nur `.local/backup-verification` bleibt als Wiederherstellungs-Testbereich ausgeschlossen. Das NAS-Ziel muss privat bleiben. Git-Zugangsdaten aus dem Windows-Anmeldedatenspeicher gehören nicht zur Projektkopie.
+
+Vor dem Kopieren prüft der Task die konfigurierte private Arbeitskopie mit `git fsck --full`. Sie muss innerhalb der eingeschlossenen Projektordner liegen, eine eigene `.git`-Verzeichnisstruktur besitzen und ohne Junctions, symbolische Links, Git-Worktree-Verweise oder externe Objektablagen auskommen. Fehlende oder ungeeignete konfigurierte Checkouts brechen die Sicherung ab. Öffentliche Clones ohne private Konfiguration und ohne private Arbeitskopie bleiben unterstützt. Absolute interne Checkoutpfade müssen nach einem Umzug in `.local/private-git.json` angepasst werden; relative Pfade sind portabler.
+
+`npx gulp backup:check` führt dieselbe Vorprüfung und Robocopy mit `/L` aus, ohne zu kopieren. Die eigentliche Sicherung verwendet weiterhin `/E /XJ`, niemals `/MIR` oder `/PURGE`. Sie ist eine aktualisierte Dateikopie, kein versioniertes Archiv und keine atomare Momentaufnahme: während der Sicherung nicht parallel im privaten Repository schreiben. Ältere Dateien auf dem Ziel bleiben erhalten. Für historische Kontextstände dient zusätzlich der zentrale Kontext-Snapshot.
+
+Eine Wiederherstellung zuerst isoliert unter `.local/backup-verification` prüfen: Konfiguration, Arbeitsdateien und `git fsck --full` sowie `git log` der privaten Kopie kontrollieren. GitHub-Zugriff anschließend separat einrichten; die NAS-Sicherung veröffentlicht nichts.

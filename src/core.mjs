@@ -447,6 +447,7 @@ export class Challenge {
                 _replay.version === version &&
                 _replay.division?.game === this.adapter.id &&
                 _replay.division.engine === this.adapter.engine &&
+                isDeepStrictEqual(_replay.division.inputProfile, this.adapter.inputProfile) &&
                 Array.isArray(_replay.log) &&
                 _replay.log.length <= this.limits.events,
             "incompatible_replay",

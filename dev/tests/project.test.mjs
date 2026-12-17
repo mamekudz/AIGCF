@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync, rmSync, rmdirSync, mkdtempSync, cpSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, rmSync, rmdirSync, mkdtempSync, cpSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { ROOT, Run, ReadJson, PublicFiles, Files } from "../tools/core.mjs";
+import { ROOT, Run, ReadJson, PublicFiles } from "../tools/core.mjs";
 import { ExportPublic, VerifyExport } from "../tools/publication.mjs";
 import { CheckVersions, I18xReport } from "../tools/checks.mjs";
 import { ReadmeText } from "../tools/docs.mjs";
@@ -22,19 +22,27 @@ test("optional Bolo pilot reports a skip when either reference path is absent", 
 });
 
 test("gulp import is read-only and exposes complete grouped metadata", async () => {
-    const before = Files(".local");
+    // Local installations may contain npm links; record them without following them.
+    function _Snapshot(_directory) {
+        if (!existsSync(_directory)) return [];
+        return readdirSync(_directory, { withFileTypes: true }).flatMap((_entry) => {
+            const name = path.join(_directory, _entry.name);
+            return _entry.isDirectory() && !_entry.isSymbolicLink() ? [name, ..._Snapshot(name)] : [name];
+        }).sort();
+    }
+    const before = _Snapshot(path.join(ROOT, ".local"));
     const tasks = await import("../../gulpfile.mjs");
     assert.equal(tasks.µProjectTitle, "AIGCF");
     assert.deepEqual(tasks.µGroups, { collapsed: "all" });
     const names = Object.keys(tasks).filter((_name) => typeof tasks[_name] === "function");
-    assert.equal(names.length, 30);
+    assert.equal(names.length, 31);
     for (const name of names) {
         assert.equal(tasks[name].displayName, name);
         for (const field of ["µGroup", "µDisplayName", "µDescription"]) assert.ok(tasks[name][field].includes("<context="));
     }
     assert.equal(tasks["git:publish"].µExecutionConcurrency, false);
     assert.equal(tasks["server:publish"].µExecutionConcurrency, false);
-    assert.deepEqual(Files(".local"), before);
+    assert.deepEqual(_Snapshot(path.join(ROOT, ".local")), before);
 });
 
 test("README generation, version consistency and real i18x extraction", () => {

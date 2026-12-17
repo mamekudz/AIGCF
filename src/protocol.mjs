@@ -30,5 +30,6 @@ export function division(_adapter, _p, _spec, _renderer) {
         policy: _spec.policy ?? "practice",
         control: _spec.control ?? "reactive",
         study: _spec.agent?.study ?? "unspecified",
+        ...(_adapter.inputProfile ? { inputProfile: structuredClone(_adapter.inputProfile) } : {}),
     };
 }

@@ -34,3 +34,21 @@ Antwortfristen müssen auch den Verbindungsaufbau abdecken. Bei Zeitablauf die b
 Gemeldete Fähigkeiten müssen mit durchgesetzten Budgets übereinstimmen. Grenzen einmal validieren und kopieren; sowohl Schrittbetrieb, Reset, terminierte Aktionen als auch Echtzeit und Replayprüfung darauf abstellen. Ein importiertes Replay darf keine höheren Grenzen selbst autorisieren. Nachweis durch neue Tests oberhalb der alten 20000-Tick-/2048-Ereignis-/512-Beobachtungsgrenzen sowie kleinere Echtzeit-/Resetbudgets.
 
 Beispiele und Testadapter aus einer Quelle pflegen; neue ausgelieferte Beispieldateien ausdrücklich in öffentliche Freigabeliste und Paketgrenzentest aufnehmen. Ein funktionierendes Repositorybeispiel allein ersetzt keine Prüfung des Paketinhalts.
+
+## Python-/Bolo-Referenzlauf, 17.12.2026 – Entwicklungsstand 0.19.0
+
+Ein schneller synchroner REST-Bot kann trotz serieller Aufrufe das Beobachtungslimit erreichen. Der erste Probelauf scheiterte mit `rate_limit`; `src/transport.mjs` begrenzt Beobachtungen auf 24/s und gemeinsame Aufrufe auf 100/s. 75 ms Pause vor jeder Botentscheidung hält den Beispielclient darunter, ohne den kontrollierten Simulationstakt zu verändern. Schutzlimits nicht für ein Beispiel erhöhen und fehlgeschlagene Aktionen nicht automatisch wiederholen.
+
+Beim Python-Port des bestehenden Tracking-Bots JavaScript-Rundung mit `floor(x + 0.5)` nachbilden; Python-`round` hat andere Halbwertregeln. Aktionsparität auf dem tatsächlichen JSON-Transport prüfen, der JavaScripts negatives Nullzeichen zu Null normalisiert. Nachweis: 240 Vergleichsfälle und Halbwertfälle in `dev/tests/bolo-reference.test.mjs`.
+
+Zwei verifizierte Läufe dürfen unterschiedliche Wandzeiten haben. Ausschließlich `elapsedMs` und `log[].atMs` beim Vergleich ausnehmen, Originalreplays vollständig aufbewahren. Gleiche Endwerte allein wären kein Nachweis gleicher Aktionen oder Beobachtungen. Ein neu installiertes lokales Setup mit bereitgestellten Spielquellen ist außerdem keine externe Erstinstallation aus öffentlichen Downloads: Der vollständige Bolo-Adapter fehlt derzeit in der öffentlichen Spielausgabe.
+
+## Externe Testerpakete, 17.12.2026 – Entwicklungsstand 0.20.0
+
+Ein sauberer Checkout reicht nicht als Installationsnachweis, wenn der Spieladapter nur lokal vorhanden ist. Quellen explizit getrennt verpacken, Abhängigkeiten über Lockdateien binden und den tatsächlichen Satz mit leerem npm-Cache außerhalb beider Quellprojekte installieren. Lokale npm-Verknüpfungen erst nach Erreichen des endgültigen Zielpfads erzeugen; andernfalls können sie auf das temporäre Entpackverzeichnis zeigen. Nachweis: `dev/tests/tester-kit.test.mjs` und `.local/tester-full-tests.log`.
+
+Lokale Arbeitsdaten dürfen npm-Links enthalten. Die Prüfung eines nebenwirkungsfreien Gulp-Imports darf diese Einträge erfassen, aber nicht verfolgen oder als verbotene öffentliche Dateien behandeln. Die öffentliche Freigabeliste behält ihre eigene strikte Linkprüfung. Beobachtung und Korrektur: `dev/tests/project.test.mjs`, Gesamtlauf 99/99 erfolgreich.
+
+## Eingabezustand und Replays, 17.12.2026
+
+Begrenzung muss pro Simulationstick vor der Physik wirken und ihren Zustand über API-Stapel erhalten. Angeforderte und tatsächlich angewandte Eingaben unterscheiden; native angewandte Replays nicht doppelt filtern. Profil und Parameter gehören zur Replayidentität. Optionaler Eingabezustand in Beobachtungen benötigt auch einen optionalen Vertragsparameter: sonst akzeptiert der Treiber die Beobachtung, aber das Transport-Gate lehnt sie ab. Nachweis: Oxyd solo-clock.test.mjs und die gemeinsamen Challenge-/Eingabetests. Systemaktionen wie Pause/Fortsetzen dürfen nicht durch Gameplay-Tastenintervalle blockiert werden.

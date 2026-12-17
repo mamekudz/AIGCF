@@ -1,4 +1,5 @@
 import { PrepareNativeBeta } from "./dev/tools/native-beta.mjs";
+import { PrepareTesterKit } from "./dev/tools/tester-kit.mjs";
 import { PublishNativeBeta } from "./dev/tools/native-release.mjs";
 import { ServeBoloPilot, StopBoloPilot } from "./dev/tools/bolo-pilot.mjs";
 import { PreparePrivateGit, PublishPrivateGit } from "./dev/tools/private-git.mjs";
@@ -34,7 +35,7 @@ async function GitStatus() {
 }
 async function Build() { await Exclusive(BuildProject); }
 async function Check() { CheckProject(); }
-async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-native.test.mjs", "dev/tests/extension-version.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
+async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/input-limits.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/bolo-reference.test.mjs", "dev/tests/tester-kit.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-native.test.mjs", "dev/tests/extension-version.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
 async function PilotServe() { await ServeBoloPilot(); }
 async function PilotStop() { await StopBoloPilot(); }
 async function Serve() { await ServeDocs(); }
@@ -48,6 +49,7 @@ async function I18xExtract() { await Exclusive(ExtractI18x); }
 async function DocumentationDiff() { DocsDiff(); }
 async function DocumentationBuild() { await Exclusive(BuildDocs); }
 async function NativeBeta() { await Exclusive(PrepareNativeBeta); }
+async function TesterPrepare() { await Exclusive(PrepareTesterKit); }
 async function NativePublish() { await Exclusive(PublishNativeBeta); }
 async function Export() { await Exclusive(ExportPublic); }
 async function ExportCheck() { VerifyExport(); }
@@ -86,6 +88,7 @@ for (const [task, name, group, label, description, writes] of [
     [DocumentationDiff, "docs:diff", DOCUMENTATION, 'Show documentation changes<context="µDisplayName"/>'.i18xRegister(), 'Compare German sources with the last translated baselines.<context="µDescription"/>'.i18xRegister()],
     [DocumentationBuild, "docs:build", DOCUMENTATION, 'Build documentation<context="µDisplayName"/>'.i18xRegister(), 'Assemble the README and convert existing Word language editions.<context="µDescription"/>'.i18xRegister(), true],
     [NativeBeta, "beta:prepare", PUBLICATION, 'Prepare Chrome beta<context="µDisplayName"/>'.i18xRegister(), 'Build the extension ZIP and standalone Windows service without submitting or publishing.<context="µDescription"/>'.i18xRegister(), true],
+    [TesterPrepare, "tester:prepare", DEVELOPMENT, 'Prepare external tester packages<context="µDisplayName"/>'.i18xRegister(), 'Prepare separate verified AIGCF and Bolo archives with a local installer; publish nothing.<context="µDescription"/>'.i18xRegister(), true],
     [NativePublish, "beta:publish", PUBLICATION, 'Publish GitHub beta downloads<context="µDisplayName"/>'.i18xRegister(), 'Upload verified beta packages to the published source commit and verify GitHub asset checksums.<context="µDescription"/>'.i18xRegister(), true],
     [Export, "export", PUBLICATION, 'Create public package<context="µDisplayName"/>'.i18xRegister(), 'Export approved files and verify their hashes.<context="µDescription"/>'.i18xRegister(), true],
     [ExportCheck, "export:check", PUBLICATION, 'Verify public package<context="µDisplayName"/>'.i18xRegister(), 'Reject unexpected files and mismatched hashes.<context="µDescription"/>'.i18xRegister()],
@@ -116,3 +119,4 @@ export { PrivatePrepare as "private:prepare", PrivatePublish as "private:publish
 
 export { PilotServe as "serve:bolo-pilot", PilotStop as "stop:bolo-pilot" };
 export { BackupCheck as "backup:check" };
+export { TesterPrepare as "tester:prepare" };

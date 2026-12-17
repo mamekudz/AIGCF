@@ -4,6 +4,20 @@ import { Challenge, Gate, Contract, GROUPS, PRACTICE, PracticeReport, Hash, PROT
 import { Rotation, SPEC, DESCRIPTOR } from "./fixtures/rotation.mjs";
 import { Timed, TIMED_DESCRIPTOR } from "./fixtures/timed.mjs";
 
+test("adapter-owned analog profiles partition replays without changing legacy divisions", async (_test) => {
+    const adapter = new Rotation();
+    adapter.inputProfile = { id: "test-stick/1", kind: "absolute-axis", factor: 1, parameters: { responseSeconds: 0.06 } };
+    const core = new Challenge({ adapter, gate: new Gate(Contract(DESCRIPTOR).registry, { enabled: GROUPS }) });
+    _test.after(() => core.close());
+    const { id } = await core.dispatch("create", SPEC);
+    const replay = await core.dispatch("export", { id });
+    assert.deepEqual(replay.division.inputProfile, adapter.inputProfile);
+    assert.equal((await core.dispatch("verify", { replay })).valid, true);
+    adapter.inputProfile.factor = 0;
+    assert.equal(replay.division.inputProfile.factor, 1);
+    await assert.rejects(core.dispatch("verify", { replay }), /incompatible_replay/);
+});
+
 test("expanded budgets support long runs and replays beyond the legacy ceilings", async (_test) => {
     const adapter = new Timed();
     const capabilities = adapter.capabilities.bind(adapter);

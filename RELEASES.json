@@ -1,6 +1,32 @@
 [
     {
         "main": 0,
+        "minor": 21,
+        "revision": 0,
+        "info": [
+            "Add game-defined input presets, independent analog, digital, wheel and touch limits, and offline replay-based profile proposals.<context=\"release note\"/>",
+            "Record optional adapter-owned input profiles in replay divisions and reject mismatched profiles while retaining unprofiled adapters.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:15"
+    },
+    {
+        "main": 0,
+        "minor": 20,
+        "revision": 0,
+        "info": [
+            "Prepare reproducible separate AIGCF and Bolo tester packages with verified installation into a fresh workspace.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 19,
+        "revision": 0,
+        "info": [
+            "Add a reproducible Bolo reference run with a Python practice bot, replay verification and an English quickstart.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
         "minor": 18,
         "revision": 0,
         "info": [
@@ -71,7 +97,7 @@
         "info": [
             "Restrict dashboard discovery to the root gulpfile and support a local NAS target with a read-only backup preview.<context=\"release note\"/>",
             "Use the white project logo for better contrast in the dark dashboard.<context=\"release note\"/>",
-            "Document the verified µGulp Ready development workflow and add the official README badge.<context=\"release note\"/>"
+            "Document the verified ÂµGulp Ready development workflow and add the official README badge.<context=\"release note\"/>"
         ],
         "date": "2026-12-16 13:47"
     },

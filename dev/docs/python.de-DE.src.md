@@ -14,6 +14,8 @@ Noch nicht übernommen sind die Oxyd-spezifischen Spiel-, Gymnasium-, Mehrspiele
 
 ## Installation und Verwendung
 
+Ein vollständiger lokaler Bolo-Lauf mit kleinem Python-Bot, Ergebnis, wiederholtem Lauf und Replayprüfung steht ab Entwicklungsstand 0.19.0 im [englischen Schnellstart](bolo-quickstart.en-US.md) und der [deutschen Anleitung](bolo-quickstart.de-DE.src.md). Er benötigt den vollständigen Bolo-Entwicklungsstand, verändert keine Spielquellen und nutzt den bestehenden REST-Client.
+
 Im AIGCF-Projektstamm zunächst `npm ci` und `npm run build` ausführen. Der Build erzeugt die Befehlstabelle und Python-Versionsdatei reproduzierbar. Danach kann der Client ohne Installation über den Suchpfad verwendet werden:
 
 ```powershell

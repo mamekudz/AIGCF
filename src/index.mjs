@@ -15,3 +15,4 @@ export {
 } from "./protocol.mjs";
 
 export { SoloClock } from "./solo-clock.mjs";
+export { INPUT_PRESETS, InputPreset, AnalogAxis, DigitalButton, WheelInput, TouchContact, ProposeInputProfile } from "./input-limits.mjs";
