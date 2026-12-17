@@ -20,6 +20,24 @@ function _Manual(_test, _adapter = new Timed()) {
     return { core, gate, SetTime: (_ms) => (ms = _ms) };
 }
 
+test("realtime uses configured cumulative tick limits across resets", async (_test) => {
+    const adapter = new Timed();
+    const capabilities = adapter.capabilities.bind(adapter);
+    adapter.capabilities = () => ({ ...capabilities(), limits: { ticksPerCall: 240, ticks: 3 } });
+    const { core, SetTime } = _Manual(_test, adapter);
+    const { id } = await core.dispatch("create", { ...SPEC, clock: "realtime" });
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ ticks: 4 }] }), /tick_limit/);
+    SetTime(100);
+    assert.equal((await core.dispatch("result", { id })).ticks, 2);
+    await core.dispatch("reset", { id });
+    SetTime(200);
+    const timing = await core.dispatch("timing", { id });
+    assert.equal(timing.ticks, 3);
+    assert.equal(timing.realtime.exhausted, true);
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ ticks: 1 }] }), /tick_limit/);
+    assert.equal((await core.dispatch("verify", { replay: await core.dispatch("export", { id }) })).valid, true);
+});
+
 test("scheduled actions, one-shot impulses, neutral ticks and realtime replay", async (_test) => {
     const { core, SetTime } = _Manual(_test);
     const { id } = await core.dispatch("create", { ...SPEC, clock: "realtime" });

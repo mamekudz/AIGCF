@@ -9,6 +9,51 @@ import { fileURLToPath } from "node:url";
 import WebSocket from "ws";
 import { Listen, Proxy, Stdio, Gate, Contract, PRACTICE, Invalid } from "aigcf";
 import { Rotation, SPEC, DESCRIPTOR } from "./fixtures/rotation.mjs";
+import PACKAGE from "../../package.json" with { type: "json" };
+
+test("MCP reports the implementation version independently of the negotiated protocol", async () => {
+    for (const serverVersion of [undefined, "host-1.2.3"]) {
+        const input = new PassThrough(), output = new PassThrough();
+        let text = "";
+        output.on("data", (_chunk) => { text += _chunk; });
+        const running = Stdio({ challenge: { async close() {} }, prefix: "fixture", tools: [], input, output, serverVersion });
+        input.end(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-11-25" } }) + "\n");
+        await running;
+        const reply = JSON.parse(text);
+        assert.equal(reply.result.serverInfo.version, serverVersion ?? PACKAGE.version);
+        assert.equal(reply.result.protocolVersion, "2025-11-25");
+    }
+});
+
+test("proxy times out a silent connection without replay and permits an explicit new request", { timeout: 2000 }, async (_test) => {
+    const sockets = [];
+    const client = Proxy(12345, () => {
+        const socket = { readyState: 0, sent: [], send(_data) { this.sent.push(JSON.parse(_data)); }, close() { this.readyState = 3; } };
+        sockets.push(socket);
+        queueMicrotask(() => { socket.readyState = 1; socket.onopen(); });
+        return socket;
+    }, { timeoutMs: 40 });
+    _test.after(() => client.close());
+    const calls = Array.from({ length: 8 }, () => client.dispatch("step", { id: "fixture" }));
+    const failures = await Promise.allSettled(calls);
+    assert.ok(failures.every((_result) => _result.status === "rejected" && _result.reason.message === "timeout"));
+    assert.equal(sockets[0].readyState, 3);
+    assert.equal(sockets[0].sent.length, 8);
+    const next = client.dispatch("catalog");
+    await new Promise((_resolve) => setImmediate(_resolve));
+    assert.equal(sockets.length, 2);
+    assert.equal(sockets[1].sent.length, 1);
+    sockets[0].onmessage({ data: JSON.stringify({ id: 1, result: "late" }) });
+    sockets[1].onmessage({ data: JSON.stringify({ id: sockets[1].sent[0].id, result: "fresh" }) });
+    assert.equal(await next, "fresh");
+});
+
+test("proxy bounds connection establishment and rejects invalid deadlines", { timeout: 2000 }, async (_test) => {
+    const client = Proxy(12345, () => ({ readyState: 0, close() { this.readyState = 3; } }), { timeoutMs: 20 });
+    _test.after(() => client.close());
+    await assert.rejects(client.dispatch("catalog"), /timeout/);
+    for (const timeoutMs of [0, -1, Infinity, 1.5]) assert.throws(() => Proxy(12345, undefined, { timeoutMs }), /invalid_timeout/);
+});
 
 async function _Setup(_test) {
     const adapter = new Rotation();

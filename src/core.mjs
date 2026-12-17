@@ -5,6 +5,18 @@ import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { hash, version, Invalid, check, integer, fields, division } from "./protocol.mjs";
 export { Invalid, check };
+const DEFAULT_LIMITS = Object.freeze({ ticks: 20000, events: 2048, observations: 512, attempts: 100, sessions: 4 });
+function _Limits(_adapter) {
+    const supplied = _adapter.capabilities(false).limits ?? {};
+    check(typeof supplied === "object" && !Array.isArray(supplied), "invalid_adapter_limits");
+    const limits = {};
+    for (const [name, fallback] of Object.entries(DEFAULT_LIMITS)) {
+        const value = supplied[name] === undefined ? fallback : supplied[name];
+        check(integer(value, 1, Number.MAX_SAFE_INTEGER), "invalid_adapter_limits");
+        limits[name] = value;
+    }
+    return Object.freeze(limits);
+}
 const METADATA = [
     "botVersion",
     "rulesVersion",
@@ -84,7 +96,8 @@ function _Validate(_spec, _research, _adapter) {
     return p;
 }
 class Run {
-    constructor(_spec, _p, _driver, _adapter, _now) {
+    constructor(_spec, _p, _driver, _adapter, _now, _limits) {
+        this.limits = _limits;
         this.driver = _driver;
         this.adapter = _adapter;
         this.header = {
@@ -194,7 +207,7 @@ class Run {
         };
     }
     async execute(_op, _args, _source = "local", _guard = () => {}) {
-        check(this.log.length < 2048, "event_limit");
+        check(this.log.length < this.limits.events, "event_limit");
         const record = {
             op: _op,
             source: _source,
@@ -211,7 +224,7 @@ class Run {
             fields(_args, ["inputs"]);
             const ticks = this.adapter.validateInputs(_args.inputs);
             check(this.state.status === "running", "finished");
-            check(this.attempts.reduce((_n, _a) => _n + _a.ticks, 0) + ticks <= 20000, "tick_limit");
+            check(this.attempts.reduce((_n, _a) => _n + _a.ticks, 0) + ticks <= this.limits.ticks, "tick_limit");
             record.inputs = [];
             for (const input of _args.inputs) {
                 _guard();
@@ -232,7 +245,7 @@ class Run {
             }
         } else if (_op === "reset") {
             check(this.header.division.policy !== "first", "first_attempt_only");
-            check(this.attempts.length < 100, "attempt_limit");
+            check(this.attempts.length < this.limits.attempts, "attempt_limit");
             const previous = {
                 ms: (this.attemptEnd ?? this.now()) - this.attemptStarted,
                 times: [],
@@ -246,7 +259,7 @@ class Run {
             });
             await this.init();
         } else if (_op === "observe") {
-            check(this.attempts.reduce((_n, _a) => _n + _a.observations, 0) < 512, "observation_limit");
+            check(this.attempts.reduce((_n, _a) => _n + _a.observations, 0) < this.limits.observations, "observation_limit");
             observation = await this.driver.call("observe");
             attempt.observations++;
             record.digest = hash(observation);
@@ -271,6 +284,7 @@ class Run {
 }
 export class Challenge {
     constructor({ gate: _gate, adapter: _adapter, now: _now = () => performance.now() }) {
+        this.limits = _Limits(_adapter);
         this.gate = _gate;
         this.now = _now;
         this.closed = false;
@@ -388,8 +402,8 @@ export class Challenge {
     }
     async create(_spec, _options) {
         const p = _Validate(_spec, this.research, this.adapter);
-        const driver = await this.adapter.open(p, _options);
-        const run = new Run(_spec, p, driver, this.adapter, this.now);
+        const driver = await this.adapter.open(p, _options, structuredClone(_spec));
+        const run = new Run(_spec, p, driver, this.adapter, this.now, this.limits);
         try {
             await run.init();
             return run;
@@ -434,7 +448,7 @@ export class Challenge {
                 _replay.division?.game === this.adapter.id &&
                 _replay.division.engine === this.adapter.engine &&
                 Array.isArray(_replay.log) &&
-                _replay.log.length <= 2048,
+                _replay.log.length <= this.limits.events,
             "incompatible_replay",
         );
         const run = await this.create(_replay.spec, _options);
@@ -480,19 +494,21 @@ export class Challenge {
             const caps = this.adapter.capabilities(this.research);
             return {
                 ...caps,
+                limits: { ...caps.limits, ...this.limits },
                 modes: caps.modes.filter((_m) => ["human", "reasoning"].includes(_m) || this.gate.has(_m)),
             };
         }
         if (_op === "report") {
             const snapshot = structuredClone(_args.replay);
-            return buildPracticeReport(snapshot, this.adapter.capabilities(false), () => this.verify(snapshot, _guard));
+            const caps = this.adapter.capabilities(false);
+            return buildPracticeReport(snapshot, { ...caps, limits: { ...caps.limits, ...this.limits } }, () => this.verify(snapshot, _guard));
         }
         if (_op === "verify") {
             fields(_args, ["replay"]);
             return this.verify(_args.replay, _guard);
         }
         if (_op === "create") {
-            check(this.sessions.size < 4, "session_limit");
+            check(this.sessions.size < this.limits.sessions, "session_limit");
             const run = await this.create(_args),
                 id = randomUUID();
             try {
@@ -563,8 +579,8 @@ export class Challenge {
                     waiting.push(input);
                     remaining -= count;
                 }
-                check(run.log.length + waiting.length + 1 <= 2048, "event_limit");
-                check(run.attempts.reduce((_sum, _attempt) => _sum + _attempt.ticks, 0) + wait + ticks <= 20000, "tick_limit");
+                check(run.log.length + waiting.length + 1 <= run.limits.events, "event_limit");
+                check(run.attempts.reduce((_sum, _attempt) => _sum + _attempt.ticks, 0) + wait + ticks <= run.limits.ticks, "tick_limit");
             }
             for (const input of waiting) {
                 const state = await run.execute(_op, { inputs: [input] }, _source, _guard);

@@ -1,9 +1,10 @@
 import { createInterface } from "node:readline";
 import { Invalid } from "./protocol.mjs";
-import { version } from "./protocol.mjs";
+import PACKAGE from "../package.json" with { type: "json" };
 export async function stdio({
     challenge: _challenge,
     prefix: _prefix,
+    serverVersion: _serverVersion = PACKAGE.version,
     tools: _tools,
     resources: _resources = [],
     prompts: _prompts = [],
@@ -25,7 +26,7 @@ export async function stdio({
                         : "2025-11-25",
                     serverInfo: {
                         name: _prefix + "-ai-challenge",
-                        version,
+                        version: _serverVersion,
                     },
                     capabilities: {
                         tools: {},

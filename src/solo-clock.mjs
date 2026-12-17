@@ -51,7 +51,7 @@ export class SoloClock {
         check(first + count <= state.tick + this.window, "step_limit");
         check(
             this.run.attempts.reduce((_sum, _attempt) => _sum + _attempt.ticks, 0) + first + count - state.tick <=
-                20000,
+                (this.run.limits?.ticks ?? 20000),
             "tick_limit",
         );
         let tick = first;
@@ -79,7 +79,7 @@ export class SoloClock {
         this.lastNow = now;
         check(run.state.rate === this.rate, "rate_changed");
         const due = Math.floor(((now - this.origin - this.pauseMs) * this.rate) / 1000);
-        const limit = 20000 - run.attempts.slice(0, -1).reduce((_sum, _attempt) => _sum + _attempt.ticks, 0);
+        const limit = (run.limits?.ticks ?? 20000) - run.attempts.slice(0, -1).reduce((_sum, _attempt) => _sum + _attempt.ticks, 0);
         const target = Math.min(due, limit);
         if (run.state.status !== "running" || target <= run.state.tick) return;
         check(target - run.state.tick <= this.window, "realtime_overrun");

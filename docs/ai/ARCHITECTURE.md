@@ -1,6 +1,6 @@
 # Architektur und Implementierungsstand
 
-Basis: Paket/Dienst 0.17.2 (lokaler Entwicklungsstand), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+Basis: Paket/Dienst 0.18.0, Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
 
 ## Komponenten
 
@@ -42,3 +42,7 @@ Bolo und Oxyd nutzen lokal `aigcf: file:../../AIGCF` im jeweiligen Challenge-Pak
 Spielreplay, Datensatz und Modell getrennt versionieren. Eine mit der heutigen Engine wiederholbare alte Aufnahme beweist nicht Identität mit der damaligen Partie. Die Trainingspipeline nimmt deshalb synchrone Beobachtungs-/Aktionspaare auf und prüft sie mit dem nativen Replay. Forschungssicht und erlaubte Wettbewerbsbeobachtung bleiben getrennt.
 
 Offline-Python-Training → validiertes Modell → JavaScript-CPU-Inferenz im Worker oder Dienst. Der ausgelieferte experimentelle Stand `counterfactual-classifier-001` verwendet Schema `bolo-counterfactual/3`, gelernte Auswahl aus festen Manövern und einen eingefrorenen Vorgänger. Modellherkunft: [Metadaten](../../dev/pilots/bolo-native/model-provenance.json). Kein Online-Lernen, keine laufenden Physik-Gegenproben im Browser und kein nachgewiesener allgemeiner Vorteil gegenüber dem Regelbot.
+
+## Robustheit ab 0.18.0
+
+Proxy-Verbindungsaufbau und Antwortwartezeiten sind getrennt begrenzt (je 30 Sekunden, konfigurierbar), ohne automatische Wiederholung gesendeter Aktionen. Challenge-Budgets stammen aus validierten Adapterfähigkeiten und gelten eingefroren für Dispatcher, Läufe, Echtzeit und Replayverifikation. Transportgrößen bleiben separat begrenzt. Adapter erhalten die Spec zusätzlich als isoliertes drittes open-Argument. Das unabhängige ausführbare Beispiel und die Testfixture teilen sich examples/rotation.mjs.

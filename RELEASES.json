@@ -1,6 +1,16 @@
 [
     {
         "main": 0,
+        "minor": 18,
+        "revision": 0,
+        "info": [
+            "Bound proxy connection and response waits without replaying commands, and honor validated adapter session budgets.<context=\"release note\"/>",
+            "Pass isolated session specifications to adapters, report MCP implementation versions and provide a standalone rotation example.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 10:23"
+    },
+    {
+        "main": 0,
         "minor": 17,
         "revision": 2,
         "info": [

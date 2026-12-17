@@ -4,23 +4,30 @@ Stand: 17.12.2026. Branch und Arbeitsbaum beim Einstieg neu prüfen.
 
 ## Aktueller Stand
 
-- Veröffentlichungsauftrag vom 17.12.2026: 0.17.2 über git:publish auf main veröffentlichen und anschließend backup:nas ausführen. Ausgangscommit 82906af; Aufgabenbranch und main lagen vor Übernahme auf demselben Commit. NAS-Änderungen an AGENTS.md und dev/tools/maintenance.mjs sind enthalten. Taskausgabe und Remote-Abgleich belegen den Abschluss.
-- Framework/Dienst 0.17.2 ist zur Veröffentlichung datiert. Chrome bleibt 0.2.4, Protokoll 0.2.0. Store 0.2.4 am 17.12.2026 erneut über die sichtbare, neu geladene Chrome-Oberfläche geprüft: Überprüfung ausstehend, noch nicht veröffentlicht.
-- Fünf gemeldete Fehler lokal bestätigt und korrigiert: Bereinigungsfehler blockieren nicht mehr alle Aufträge; atTick nutzt valide Adapter-Neutraleingaben; fehlende landscape-/variant-Zeichenketten werden früh mit invalid_profile abgewiesen; ws 8.23.3 fixiert; optionaler Pilot ohne Pfade überspringt sauber.
-- Kern-Regressionen decken synchrone/asynchrone Bereinigungsfehler, fehlgeschlagenes interrupt, Wartebarriere, erneute erlaubte Aufträge, neutrale Einzel-Tick-Aktionen, Replay, Eingabeprüfung vor Fortschritt, Terminalzustand während Wartezeit und Profilprüfung vor Treiberöffnung ab. Weitere Wünsche aus privaten Rückmeldungen sind nicht umgesetzt.
+- Veröffentlichungsauftrag 0.18.0 vom 17.12.2026 über git:publish auf main, anschließend backup:nas. Ausgangscommit 38e59ac (AIGCF 0.17.2); Aufgabenbranch und main lagen vor Übernahme auf demselben Commit. Arbeitsbaum zu Beginn sauber. Die früheren fünf Fehlerkorrekturen und die vollständige NAS-Erweiterung sind bereits veröffentlicht.
+- AIGCF 0.18.0 ist für den beauftragten Veröffentlichungsschritt datiert. Chrome weiterhin 0.2.4, Replay-/Vertragsversion 0.2.0. Git-Veröffentlichung und NAS-Kopie sind ausdrücklich beauftragt; Taskausgabe und Remote-Abgleich belegen ihren Abschluss. Kein Store-Upload. Store zuletzt über sichtbare aktualisierte Oberfläche weiterhin in Prüfung; keine bestätigte Storeinstallation.
 
-## Prüfungen
+## Umgesetzte Verbraucherhinweise
 
-npm ci, Build, Taskliste, npm audit (null Befunde) und git diff --check erfolgreich. Vollständige AIGCF-Suite mit AIGCF_REFERENCE_ROOT und AIGCF_BOLO_ROOT: 83 Tests erfolgreich ohne Auslassungen (einschließlich aller 13 Kerntests und des Terminal-Wartefalls). Acht Referenztests einschließlich neuer atTick-Fälle in beiden Spielen bestanden. Echter Bolo-Browserpilot bestanden; ohne Referenzpfade und bei jeweils nur einem Pfad wird explizit übersprungen.
+1. Proxy: je 30 Sekunden für Verbindungsaufbau und Antwort, konfigurierbar mit drittem Argument { timeoutMs }. Timeout trennt nur die betroffene Verbindung, beendet dort alle offenen Aufrufe und entfernt Timer. Neue ausdrückliche Aufrufe verbinden neu; keine automatische Wiederholung gesendeter Aktionen oder Übernahme alter Antworten.
+2. Budgets: capabilities(false).limits kann ticks, events, observations, attempts und sessions setzen. Positive sichere Ganzzahlen, bei Challenge-Erstellung kopiert/eingefroren. Alte Standardwerte bleiben bestehen. Schrittbetrieb, terminierte Aktionen, Reset, Echtzeit und Replayverifikation nutzen diese Grenzen; capabilities und Übungsberichte zeigen effektive Werte. Clients/Replays können keine eigenen Grenzen erzwingen. Transportgrößen bleiben separat begrenzt.
+3. adapter.open(profile, options, spec) erhält zusätzlich eine isolierte vollständige Spec, bestehende Argumente unverändert.
+4. localhost weiterhin abgewiesen, 127.0.0.1 und local_clients_only ausdrücklich dokumentiert.
+5. MCP serverInfo.version verwendet die Paketversion, optional serverVersion des Hosts. MCP-Protokollversion und Replayversion bleiben getrennt.
+6. Gate.change meldet unknown_group getrennt von sealed_profile.
+7. examples/rotation.mjs und rotation-demo.mjs liefern ein ausführbares unabhängiges Beispiel auch im Paket. Testfixture reexportiert denselben Adapter; keine parallele Implementierung.
 
-Im Bolo-Projekt 13 Tests aus test.mjs, report.test.mjs und browser-ai.test.mjs erfolgreich: Regeln/Modell, Start/Pause/manuelle Übernahme, Tastatur, Eingabelatenz, REST/MCP, Python und Replay. Optionale Gymnasium-Umgebungsprüfung mangels Installation nicht ausgeführt. Im Oxyd-Projekt 13 Tests aus practice-report.test.mjs, timing.test.mjs, solo-clock.test.mjs und mcp.test.mjs erfolgreich, einschließlich echter Spiel-/Replayabläufe. Keine komplette Abnahme aller Landschaften, keine Live-Veröffentlichung und kein Test des privaten externen Verbraucheradapters. Lokale Spielpakete sind bereits über Junctions mit AIGCF verbunden; Spielquellen nicht bearbeitet. Portable Veröffentlichungsartefakte der Spielprojekte wurden nicht erneuert.
+## Prüfungen am 17.12.2026
 
-Lokale ausführliche Protokolle unter .local/joxjo-*. Der bestehende Übersetzungsrückstand beträgt nun 98 deutsche und je 235 Einträge in den übrigen Zielsprachen; die zwei neuen Release-Notizen wurden noch nicht übersetzt. Dokumentationspflegequellen aktualisiert, keine Übersetzungsvergleichsstände vorgezogen.
+- Vor Korrektur gezielte fehlgeschlagene Regressionen für unbeschränkte Proxy-Wartezeiten, fehlende Budgetbindung und fehlende Spec-Übergabe; danach bestanden.
+- npm ci (Audit null Befunde), Build, Taskliste, git diff --check und npm run example:rotation erfolgreich; Beispiel verified:true.
+- Vollständige AIGCF-Suite mit AIGCF_REFERENCE_ROOT und AIGCF_BOLO_ROOT: 92 Tests erfolgreich, keine Auslassungen. Acht gemeinsame Referenztests ebenfalls erfolgreich.
+- Neue Regressionen: acht stumme Proxy-Aufrufe, Wiederverbindung ohne Wiederholung, späte alte Antworten, Verbindungsaufbau-Timeout, ungültige Fristen; eingefrorene/ungültige Budgets; 20160 Ticks, 2100 Beobachtungen und Replay mit 2184 Einträgen; Budgetgrenzen über Reset und Echtzeit; fehlende Eventreserve vor Warteschritten; isolierte Spec; MCP-Implementierungsversion und Gruppenfehler. Paket-/Exportgrenze einschließlich der zwei ausdrücklich erlaubten Beispiele geprüft.
+- Bolo: 13 Tests aus test.mjs, report.test.mjs und browser-ai.test.mjs bestanden, einschließlich Regeln/Modell, Start/Pause/manuelle Übernahme, Tastatur/Latenz, REST/MCP, Python und Replay. Optionale Gymnasium-Umgebungsprüfung nicht verfügbar.
+- Oxyd: 13 Tests aus practice-report.test.mjs, timing.test.mjs, solo-clock.test.mjs und mcp.test.mjs bestanden, einschließlich echter Spiel-/Replayabläufe. Lokale Spielpakete nutzen die AIGCF-Junctions; Spielquellen und portable Veröffentlichungsartefakte nicht bearbeitet. Kein vollständiger Test sämtlicher Landschaften und keine eigene End-to-End-Abnahme des privaten Verbraucheradapters.
 
-## NAS und private Daten
+Lokale Protokolle: .local/consumer-*. Produktdokumentations-Pflegequellen und Projektgedächtnis aktualisiert. Übersetzungsvergleichsstände nicht verändert; i18x-Rückstand jetzt 100 deutsche und je 237 Einträge der weiteren Zielsprachen.
 
-backup:nas kopiert jetzt auch .local samt Trainingsdaten, Modellen und Konfigurationen; .local/backup-verification bleibt ausgeschlossen. Vorherige Sicherungsabnahme: 14.716 Dateien tatsächlich zurückkopiert und per SHA-256 geprüft, davon 670 Trainingsdateien. Die anschließende NAS-Aktualisierung ist Teil des aktuellen Veröffentlichungsauftrags. Private Konzepte/Verbraucherberichte bleiben unter dev/docs/internal, lokale Daten unter .local; nichts davon veröffentlichen.
+## Grenzen und nächste Schritte
 
-## Nächste Schritte
-
-Nach Veröffentlichung Verbraucher-Gegenprüfung ermöglichen. Storestatus und bekannte Modell-/Chrome-Grenzen gemäß KNOWN_ISSUES.md separat weiterverfolgen. Der externe Verbraucherbericht bleibt privat; für weitere Kompatibilitätsarbeit berechtigt lesen.
+Ein Client-Timeout beweist keine serverseitige Nichtausführung und macht eine Aktion nicht rückgängig. Längere Berechnungen benötigen eine ausdrücklich höhere Frist; große Replays bleiben an unabhängige Transportlimits gebunden. Nutzer/Verbraucher können nach Veröffentlichung mit ihren eigenen Adaptern gegenprüfen. Nach erfolgreicher Veröffentlichung kann die Verbraucher-Gegenprüfung erfolgen. Private Verbraucherberichte/Konzepte bleiben unter dev/docs/internal, Trainingsdaten und Konfigurationen unter .local; weder öffentlich getrackt noch freigegeben. Keine Änderungen an Einladungen oder externen Issues.

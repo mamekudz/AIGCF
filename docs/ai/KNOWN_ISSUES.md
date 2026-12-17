@@ -27,3 +27,7 @@ Zusätzliche private Rückmeldungen eines Verbraucherprojekts sind verfügbar un
 ## Abgleich 17.12.2026, Entwicklungsstand 0.17.2
 
 Fünf Adapter-/Werkzeugprobleme wurden lokal nachgestellt und korrigiert: blockierter Dispatcher nach Bereinigungsfehler, unvollständige atTick-Neutraleingabe, verspätete Profilvalidierung, veraltete ws-Abhängigkeit und fehlende optionale Pilot-Testauslassung. Regressionsnachweise und Grenzen stehen in HANDOVER.md und LESSONS_LEARNED.md. Veröffentlichung am 17.12.2026 über den bestehenden Task beauftragt. Weitere private Verbraucherwünsche bleiben separat offen; die Korrekturen sind keine unabhängige Abnahme eines externen Spieladapters.
+
+## Verbraucherhinweise, 17.12.2026
+
+Proxy-Zeitlimit und konfigurierbare Adapterbudgets sind im lokalen Stand 0.18.0 implementiert. Die 4-MB-Transportgrenze bleibt unabhängig davon bestehen; sehr große Replays benötigen weiterhin eine passende Transport-/Dateistrategie. Ein serverseitig bereits begonnener Aufruf wird durch einen Client-Timeout nicht zuverlässig rückgängig gemacht. Loopback-Hostprüfung bleibt unverändert, localhost ist keine zulässige URL-Alternative zu 127.0.0.1. Eine End-to-End-Abnahme des privaten Verbraucheradapters liegt weiterhin nicht vor.

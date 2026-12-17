@@ -131,3 +131,5 @@ Ab Entwicklungsstand **0.17.0** bietet der lokale Dienst zusätzlich das bereits
 ## Entwicklung mit KI-Werkzeugen
 
 Verbindliche Regeln: [AGENTS.md](AGENTS.md). Das [anbieterunabhängige Projektgedächtnis](docs/ai/README.md) enthält Kontext, Architekturentscheidungen und die aktuelle Übergabe. Es wird mit jeder Aufgabe gepflegt.
+
+Zum spielunabhängigen Einstieg: `npm run example:rotation` führt den [Rotationsadapter](examples/rotation.mjs) mit Replayprüfung aus. Adapterbudgets und die zusätzliche Sitzungsspezifikation sind in der [Kern-Dokumentation](dev/docs/migration.de-DE.src.md) beschrieben; Proxy-Zeitlimits in der [Transport-Dokumentation](dev/docs/transports.de-DE.src.md).

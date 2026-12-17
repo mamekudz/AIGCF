@@ -101,3 +101,11 @@ Der Proxy verwendet `/v1/mcp-ws`. Dieser Pfad bleibt aus Kompatibilitätsgründe
 Die ausgewählten ursprünglichen Oxyd-MCP-Tests und alle acht Bolo-Integrationstests wurden unverändert erfolgreich ausgeführt. Die optionale Gymnasium-Prüfung in Bolo wurde mangels installiertem Gymnasium übersprungen; die Python-SDK-Prüfung selbst bestand. Ein vollständiger Test sämtlicher Oxyd-Spielvarianten ist damit nicht behauptet.
 
 Die öffentliche README und das Handbuch bleiben bis zum vorgesehenen Übersetzungs-/Veröffentlichungsschritt auf ihrem letzten übersetzten Stand. Die deutschen Pflegequellen dokumentieren den neuen Entwicklungsstand; Vergleichsstände wurden nicht vorgezogen.
+
+## Robustheit und Diagnose ab 0.18.0
+
+`Proxy(port, open?, { timeoutMs: 30000 })` begrenzt sowohl den Verbindungsaufbau als auch danach jede Antwortwartezeit auf standardmäßig 30 Sekunden. Beispiel: `Proxy(port, undefined, { timeoutMs: 120000 })` für ausdrücklich längere lokale Berechnungen. `timeoutMs` ist eine positive ganze Zahl bis 2147483647. Beim Ablauf wird die betreffende Verbindung geschlossen; alle dort offenen Aufrufe werden mit `timeout` abgewiesen, Timer und Warteslots freigegeben. Ein neuer ausdrücklicher Aufruf kann eine neue Verbindung öffnen. Es gibt keine automatische Wiederholung: Eine bereits gesendete Aktion könnte serverseitig ausgeführt worden sein, obwohl ihre Antwort ausblieb. Der Timeout macht eine solche Aktion nicht rückgängig. Veraltete Nachrichten einer alten Verbindung werden ignoriert.
+
+Die URL muss ausdrücklich `127.0.0.1` verwenden, beispielsweise `http://127.0.0.1:PORT/v1`. `localhost` wird wegen des geprüften Host-Headers mit `local_clients_only` abgewiesen, selbst wenn es auf Loopback auflöst. Ebenso bleiben Browser-Origin-Header unzulässig; diese Grenze wird durch die neue Diagnose nicht gelockert.
+
+`Stdio` meldet in `serverInfo.version` standardmäßig die AIGCF-Paketversion. Ein Host kann seine eigene Implementierungsversion als `serverVersion` übergeben. Davon unabhängig sind die ausgehandelte MCP-Version in `protocolVersion` und die Replay-/Vertragsversion 0.2.0. `Gate.change()` unterscheidet nun `unknown_group` (unbekannter Gruppenname) von `sealed_profile` (Änderung einer bekannten Gruppe in einem versiegelten Profil).

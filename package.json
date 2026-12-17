@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.17.2",
+    "version": "0.18.0",
     "private": true,
     "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
@@ -33,7 +33,8 @@
         "test:native": "node --test dev/tests/bolo-native.test.mjs",
         "native:prepare": "node dev/tools/bolo-native-setup.mjs",
         "test:native-browser": "node dev/tools/verify-bolo-native.mjs",
-        "beta:prepare": "gulp beta:prepare"
+        "beta:prepare": "gulp beta:prepare",
+        "example:rotation": "node examples/rotation-demo.mjs"
     },
     "devDependencies": {
         "gulp": "5.0.1",
@@ -84,7 +85,8 @@
         "AI_POLICY.json",
         "TDM_POLICY.md",
         "python/AI_POLICY.json",
-        "python/TDM_POLICY.md"
+        "python/TDM_POLICY.md",
+        "examples/*.mjs"
     ],
     "license": "SEE LICENSE IN LICENSE",
     "microgulp": {

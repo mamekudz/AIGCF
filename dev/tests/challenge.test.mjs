@@ -2,6 +2,84 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Challenge, Gate, Contract, GROUPS, PRACTICE, PracticeReport, Hash, PROTOCOL_VERSION, Invalid } from "aigcf";
 import { Rotation, SPEC, DESCRIPTOR } from "./fixtures/rotation.mjs";
+import { Timed, TIMED_DESCRIPTOR } from "./fixtures/timed.mjs";
+
+test("expanded budgets support long runs and replays beyond the legacy ceilings", async (_test) => {
+    const adapter = new Timed();
+    const capabilities = adapter.capabilities.bind(adapter);
+    adapter.capabilities = () => ({ ...capabilities(), limits: { ticksPerCall: 240, ticks: 20160, events: 2300, observations: 2200 } });
+    const core = new Challenge({ adapter, gate: new Gate(Contract(TIMED_DESCRIPTOR).registry, { enabled: GROUPS }) });
+    _test.after(() => core.close());
+    const { id } = await core.dispatch("create", SPEC);
+    for (let index = 0; index < 84; index++) await core.dispatch("step", { id, inputs: [{ ticks: 240 }] });
+    for (let index = 0; index < 2100; index++) await core.dispatch("observe", { id });
+    const replay = await core.dispatch("export", { id });
+    assert.equal(replay.result.ticks, 20160);
+    assert.equal(replay.log.length, 2184);
+    assert.equal((await core.dispatch("verify", { replay })).valid, true);
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ ticks: 1 }] }), /tick_limit/);
+    const defaultCore = new Challenge({ adapter: new Timed(), gate: new Gate(Contract(TIMED_DESCRIPTOR).registry, { enabled: GROUPS }) });
+    _test.after(() => defaultCore.close());
+    await assert.rejects(defaultCore.dispatch("verify", { replay }), /incompatible_replay/);
+});
+
+test("event budget rejects scheduled actions before any waiting tick is executed", async (_test) => {
+    const adapter = new Rotation();
+    const capabilities = adapter.capabilities.bind(adapter);
+    adapter.capabilities = () => ({ ...capabilities(), limits: { ticksPerCall: 1, events: 2 } });
+    const core = new Challenge({ adapter, gate: new Gate(Contract(DESCRIPTOR).registry, { enabled: GROUPS }) });
+    _test.after(() => core.close());
+    const { id } = await core.dispatch("create", SPEC);
+    await assert.rejects(core.dispatch("step", { id, atTick: 2, inputs: [{ ticks: 1, rotate: 0 }] }), /event_limit/);
+    assert.equal((await core.dispatch("result", { id })).ticks, 0);
+    await core.dispatch("observe", { id });
+    await core.dispatch("observe", { id });
+    await assert.rejects(core.dispatch("observe", { id }), /event_limit/);
+});
+
+test("unknown permission groups have a distinct diagnostic from sealed profiles", () => {
+    const gate = new Gate(Contract(DESCRIPTOR).registry, { fixedProfile: "reasoning" });
+    assert.throws(() => gate.change("missing", true), /unknown_group/);
+    assert.throws(() => gate.change("research", true), /sealed_profile/);
+});
+
+test("adapter budgets are validated, frozen and enforced across reset and verification", async (_test) => {
+    const adapter = new Rotation();
+    const capabilities = adapter.capabilities.bind(adapter);
+    const limits = { ticks: 2, events: 8, observations: 1, attempts: 2, sessions: 1 };
+    adapter.capabilities = () => ({ ...capabilities(), limits: { ticksPerCall: 1, ...limits } });
+    const core = new Challenge({ adapter, gate: new Gate(Contract(DESCRIPTOR).registry, { enabled: GROUPS }) });
+    _test.after(() => core.close());
+    limits.ticks = 100;
+    assert.equal((await core.dispatch("capabilities")).limits.ticks, 2);
+    const { id } = await core.dispatch("create", SPEC);
+    await assert.rejects(core.dispatch("create", SPEC), /session_limit/);
+    await core.dispatch("step", { id, inputs: [{ ticks: 1, rotate: 0 }] });
+    await core.dispatch("observe", { id });
+    await core.dispatch("reset", { id });
+    await core.dispatch("step", { id, inputs: [{ ticks: 1, rotate: 0 }] });
+    await assert.rejects(core.dispatch("step", { id, inputs: [{ ticks: 1, rotate: 0 }] }), /tick_limit/);
+    await assert.rejects(core.dispatch("observe", { id }), /observation_limit/);
+    await assert.rejects(core.dispatch("reset", { id }), /attempt_limit/);
+    assert.equal((await core.dispatch("verify", { replay: await core.dispatch("export", { id }) })).valid, true);
+    for (const ticks of [0, -1, Infinity, 1.5]) {
+        limits.ticks = ticks;
+        assert.throws(() => new Challenge({ adapter, gate: new Gate(Contract(DESCRIPTOR).registry) }), /invalid_adapter_limits/);
+    }
+});
+
+test("adapter.open receives an isolated full specification without changing existing arguments", async (_test) => {
+    const { core, adapter } = _Create(_test);
+    const open = adapter.open.bind(adapter);
+    adapter.open = async (_profile, _options, _spec) => {
+        assert.deepEqual(_profile, { landscape: "rotation-1", variant: "test" });
+        assert.deepEqual(_spec, SPEC);
+        _spec.seed = 123;
+        return open();
+    };
+    const { id } = await core.dispatch("create", SPEC);
+    assert.equal((await core.dispatch("export", { id })).spec.seed, SPEC.seed);
+});
 
 function _Create(_test, _enabled = PRACTICE) {
     const adapter = new Rotation();

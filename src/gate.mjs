@@ -78,7 +78,8 @@ export class Gate {
         return this.#allowed.has(_group);
     }
     change(_group, _on) {
-        check(groups.includes(_group) && !this.#sealed, "sealed_profile");
+        check(groups.includes(_group), "unknown_group");
+        check(!this.#sealed, "sealed_profile");
         if (_on) this.#allowed.add(_group);
         else if (this.#allowed.delete(_group)) this.revoke();
     }

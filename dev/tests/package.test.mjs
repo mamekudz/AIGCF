@@ -32,11 +32,13 @@ test("package exports resolve and the installable archive excludes local data, t
     const args = process.platform === "win32" ? ["/d", "/c", "npm.cmd pack --dry-run --json --ignore-scripts"] : ["pack", "--dry-run", "--json", "--ignore-scripts"];
     const [archive] = JSON.parse(Run(command, args));
     assert.ok(archive.files.some((_file) => _file.path === "src/core.mjs"));
+    for (const file of ["examples/rotation.mjs", "examples/rotation-demo.mjs"]) assert.ok(archive.files.some((_file) => _file.path === file));
+    assert.equal(JSON.parse(Run(process.execPath, ["examples/rotation-demo.mjs"])).verified, true);
     assert.ok(archive.files.some((_file) => _file.path === "python/aigcf/challenge.py"));
     for (const name of ["LICENSE", "RIGHTS.md", "THIRD_PARTY_NOTICES.md", "python/LICENSE", "python/RIGHTS.md", "python/THIRD_PARTY_NOTICES.md", "licenses/ws.LICENSE", "AI_POLICY.json", "TDM_POLICY.md", "python/AI_POLICY.json", "python/TDM_POLICY.md"]) {
         assert.ok(archive.files.some((_file) => _file.path === name));
     }
-    assert.ok(archive.files.every((_file) => /^(src\/|python\/|licenses\/ws\.LICENSE$|dev\/pilots\/bolo-learning\/(policy|observation)\.mjs$|package\.json$|README\.md$|LICENSE$|RIGHTS\.md$|THIRD_PARTY_NOTICES\.md$|AI_POLICY\.json$|TDM_POLICY\.md$)/.test(_file.path)));
+    assert.ok(archive.files.every((_file) => /^(examples\/rotation(?:-demo)?\.mjs$|src\/|python\/|licenses\/ws\.LICENSE$|dev\/pilots\/bolo-learning\/(policy|observation)\.mjs$|package\.json$|README\.md$|LICENSE$|RIGHTS\.md$|THIRD_PARTY_NOTICES\.md$|AI_POLICY\.json$|TDM_POLICY\.md$)/.test(_file.path)));
     assert.ok(archive.files.every((_file) => !/(__pycache__|\.pyc$|internal|\.local)/.test(_file.path)));
 });
 

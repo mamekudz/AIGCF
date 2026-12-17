@@ -144,6 +144,8 @@
     "docs/ai/PROJECT_CONTEXT.md",
     "docs/ai/README.md",
     "docs/ai/ROADMAP.md",
+    "examples/rotation-demo.mjs",
+    "examples/rotation.mjs",
     "gulpfile.mjs",
     "i18x/gulp/de-DE.json",
     "i18x/gulp/en-US.json",

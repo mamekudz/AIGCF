@@ -26,3 +26,11 @@ Ein abgelehntes Bereinigungs-Promise darf den serialisierten Dispatcher nicht da
 Neutrale Warteaktionen sind Adapterwissen. Weitere Pflichtfelder und Ein-Tick-/Ein-Zeilen-Grenzen müssen auch bei atTick gelten; Eingaben vor dem ersten Warteschritt validieren. Die aufgezeichneten Warteschritte müssen separat nachspielbar sein. Fehlende Replay-Profilbezeichner bereits vor dem Öffnen des Treibers abweisen.
 
 Nachweise: neue Fälle in dev/tests/challenge.test.mjs, Vorher-Nachher-Läufe am 17.12.2026 und Referenztests mit echten Bolo-/Oxyd-Adaptern. Optionalen Pilot ohne Referenzpfade ausdrücklich überspringen, mit vollständigen Pfaden tatsächlich ausführen; subprocess-basierte Tests entfernen NODE_TEST_CONTEXT, damit Node den Untertest nicht als rekursiven Testlauf unterdrückt. ws 8.18.3 zeigte einen Audit-Befund; 8.23.3 ist fixiert, anschließend npm ci und npm audit ohne Befunde sowie Transport-/MCP-Tests erfolgreich.
+
+## Verbraucherrobustheit, 17.12.2026 – Entwicklungsstand 0.18.0
+
+Antwortfristen müssen auch den Verbindungsaufbau abdecken. Bei Zeitablauf die betroffene Verbindung samt Warteslots und Timern abschließen; neue Verbindungen dürfen keine späten Antworten der alten übernehmen. Ein Timeout beweist nicht, dass die Aktion nicht ausgeführt wurde: keine automatische Wiederholung mutierender Befehle.
+
+Gemeldete Fähigkeiten müssen mit durchgesetzten Budgets übereinstimmen. Grenzen einmal validieren und kopieren; sowohl Schrittbetrieb, Reset, terminierte Aktionen als auch Echtzeit und Replayprüfung darauf abstellen. Ein importiertes Replay darf keine höheren Grenzen selbst autorisieren. Nachweis durch neue Tests oberhalb der alten 20000-Tick-/2048-Ereignis-/512-Beobachtungsgrenzen sowie kleinere Echtzeit-/Resetbudgets.
+
+Beispiele und Testadapter aus einer Quelle pflegen; neue ausgelieferte Beispieldateien ausdrücklich in öffentliche Freigabeliste und Paketgrenzentest aufnehmen. Ein funktionierendes Repositorybeispiel allein ersetzt keine Prüfung des Paketinhalts.
