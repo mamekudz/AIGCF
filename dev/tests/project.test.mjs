@@ -9,6 +9,18 @@ import { ExportPublic, VerifyExport } from "../tools/publication.mjs";
 import { CheckVersions, I18xReport } from "../tools/checks.mjs";
 import { ReadmeText } from "../tools/docs.mjs";
 
+test("optional Bolo pilot reports a skip when either reference path is absent", () => {
+    for (const paths of [{}, { AIGCF_BOLO_ROOT: ROOT }, { AIGCF_REFERENCE_ROOT: ROOT }]) {
+        const environment = { ...process.env, AIGCF_BOLO_ROOT: "", AIGCF_REFERENCE_ROOT: "", ...paths };
+        delete environment.NODE_TEST_CONTEXT;
+        const output = Run(process.execPath, ["--test", "dev/tests/bolo-pilot.test.mjs"], {
+            env: environment,
+        });
+        assert.match(output, /# SKIP Set AIGCF_BOLO_ROOT and AIGCF_REFERENCE_ROOT/);
+        assert.match(output, /# fail 0/);
+    }
+});
+
 test("gulp import is read-only and exposes complete grouped metadata", async () => {
     const before = Files(".local");
     const tasks = await import("../../gulpfile.mjs");

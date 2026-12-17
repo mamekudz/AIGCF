@@ -68,6 +68,9 @@ export class Rotation {
     countInputs() {
         return 1;
     }
+    neutral(_ticks) {
+        return { rotate: 0, ticks: _ticks };
+    }
     validateInputs(_rows) {
         Check(Array.isArray(_rows) && _rows.length === 1);
         Fields(_rows[0], ["rotate", "ticks"]);

@@ -23,3 +23,7 @@ Behobene Ursachen gehören nach [LESSONS_LEARNED.md](LESSONS_LEARNED.md); hier v
 ## Ergänzung 17.12.2026
 
 Zusätzliche private Rückmeldungen eines Verbraucherprojekts sind verfügbar und müssen vor weiteren Kompatibilitätsänderungen berechtigt geprüft werden. Der frühere Hinweis auf vollständig fehlende Integrationsrückmeldungen ist damit überholt; eine unabhängige Abnahme wird dadurch nicht ersetzt. Vertrauliche Einzelheiten bleiben unter dev/docs/internal/.
+
+## Abgleich 17.12.2026, Entwicklungsstand 0.17.2
+
+Fünf Adapter-/Werkzeugprobleme wurden lokal nachgestellt und korrigiert: blockierter Dispatcher nach Bereinigungsfehler, unvollständige atTick-Neutraleingabe, verspätete Profilvalidierung, veraltete ws-Abhängigkeit und fehlende optionale Pilot-Testauslassung. Regressionsnachweise und Grenzen stehen in HANDOVER.md und LESSONS_LEARNED.md. Veröffentlichung am 17.12.2026 über den bestehenden Task beauftragt. Weitere private Verbraucherwünsche bleiben separat offen; die Korrekturen sind keine unabhängige Abnahme eines externen Spieladapters.

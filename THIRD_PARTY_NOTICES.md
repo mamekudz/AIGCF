@@ -12,7 +12,7 @@ texts and required attributions in redistributed components.
   `dev/vendor/provenance.json` records original source hashes and supplement hashes.
 - npm dependencies, including `ws`, and build tools retain their own licenses.
   AIGCF's proprietary terms do not replace those licenses.
-- `ws@8.18.3`: MIT; its unmodified license is also supplied in
+- `ws@8.23.3`: MIT; its unmodified license is also supplied in
   `licenses/ws.LICENSE`. The npm dependency retains its own upstream notices.
   The vendored i18xe-sync parser is a development tool and is not included in
   AIGCF's npm runtime package. Build dependencies are not relicensed by AIGCF.

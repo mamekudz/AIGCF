@@ -18,3 +18,11 @@ Rekonstruktion am 17.12.2026; historische Ergebnisse aus Git, Fachquellen und be
 Release-Historie darf „In Entwicklung“ nur für nicht veröffentlichte Einträge zeigen. Datum einschließlich Uhrzeit pflegen; rekonstruierte Commitzeit nicht als gesonderten Release-Nachweis darstellen. Framework, Chrome und Protokoll sind unterschiedliche Versionsachsen.
 
 Maßgebliche Details: [Regeln](../../AGENTS.md), [Native-Beta](../../dev/docs/bolo-native.de-DE.src.md), [Training](../../dev/docs/bolo-learning.de-DE.src.md), [offene Probleme](KNOWN_ISSUES.md).
+
+## Adapter-Regressionen, 17.12.2026 – lokal behoben in 0.17.2
+
+Ein abgelehntes Bereinigungs-Promise darf den serialisierten Dispatcher nicht dauerhaft blockieren. Alle Treiber unabhängig aufräumen, das Ende aller Versuche abwarten, Fehler diagnostisch aufbewahren und beim endgültigen Schließen melden. Synchrone Treiberfehler und asynchrone Ablehnungen getrennt testen.
+
+Neutrale Warteaktionen sind Adapterwissen. Weitere Pflichtfelder und Ein-Tick-/Ein-Zeilen-Grenzen müssen auch bei atTick gelten; Eingaben vor dem ersten Warteschritt validieren. Die aufgezeichneten Warteschritte müssen separat nachspielbar sein. Fehlende Replay-Profilbezeichner bereits vor dem Öffnen des Treibers abweisen.
+
+Nachweise: neue Fälle in dev/tests/challenge.test.mjs, Vorher-Nachher-Läufe am 17.12.2026 und Referenztests mit echten Bolo-/Oxyd-Adaptern. Optionalen Pilot ohne Referenzpfade ausdrücklich überspringen, mit vollständigen Pfaden tatsächlich ausführen; subprocess-basierte Tests entfernen NODE_TEST_CONTEXT, damit Node den Untertest nicht als rekursiven Testlauf unterdrückt. ws 8.18.3 zeigte einen Audit-Befund; 8.23.3 ist fixiert, anschließend npm ci und npm audit ohne Befunde sowie Transport-/MCP-Tests erfolgreich.

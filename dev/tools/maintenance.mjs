@@ -18,7 +18,7 @@ export function BackupNas(_options = {}) {
     console.log('NAS backup target: <target/><context="build message"/>'.i18xTrans({ target: destination }));
     if (!_options.dryRun) mkdirSync(destination, { recursive: true });
     const result = spawnSync("robocopy.exe", [source, destination, "/E", "/XJ", "/R:2", "/W:1", "/NP", "/NFL", "/NDL", "/XD",
-        ...["node_modules", ".microgulp", ".local", "dist", "temp", "coverage"].map((_folder) => path.join(source, _folder)),
+        ...["node_modules", ".microgulp", ".local/backup-verification", "dist", "temp", "coverage"].map((_folder) => path.join(source, _folder)),
         ...(_options.dryRun ? ["/L"] : [])], { stdio: "inherit", windowsHide: true });
     if (result.error) throw result.error;
     if (result.status === null || result.status >= 8) throw new Error('Robocopy failed with exit code <code/>.<context="build message"/>'.i18xTrans({ code: result.status }));

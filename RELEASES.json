@@ -2,6 +2,16 @@
     {
         "main": 0,
         "minor": 17,
+        "revision": 2,
+        "info": [
+            "Recover permitted operations after failed revocation cleanup and retain cleanup diagnostics.<context=\"release note\"/>",
+            "Use adapter-neutral scheduled steps, reject incomplete replay profiles early, update ws and skip optional pilot tests without game references.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 10:13"
+    },
+    {
+        "main": 0,
+        "minor": 17,
         "revision": 1,
         "info": [
             "Repair native tab bridge reinjection after extension updates and report when a legacy tab requires reloading.<context=\"release note\"/>"

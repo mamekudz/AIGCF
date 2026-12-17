@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.17.1",
+    "version": "0.17.2",
     "private": true,
     "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
@@ -64,7 +64,7 @@
         "./native-agent": "./src/native-agent.mjs"
     },
     "dependencies": {
-        "ws": "8.18.3"
+        "ws": "8.23.3"
     },
     "files": [
         "src/*.mjs",

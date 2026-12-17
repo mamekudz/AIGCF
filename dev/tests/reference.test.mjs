@@ -44,10 +44,10 @@ test(
             seed: 15,
             mode: "human",
         });
-        await core.dispatch("step", { id, inputs: [{ ticks: 3 }] });
+        await core.dispatch("step", { id, atTick: 2, inputs: [{ ticks: 3 }] });
         await core.dispatch("reset", { id });
         const timing = await core.dispatch("timing", { id });
-        assert.equal(timing.ticks, 3);
+        assert.equal(timing.ticks, 5);
         assert.equal(timing.attemptRealMs.length, 2);
         assert.ok(timing.realMs >= 0);
         assert.ok(timing.events.every((_event) => Number.isFinite(_event.realMs)));
@@ -281,11 +281,11 @@ test(
             seed: 7,
             mode: "reasoning",
         });
-        await core.dispatch("step", { id, inputs: [{ ticks: 3 }] });
+        await core.dispatch("step", { id, atTick: 2, inputs: [{ ticks: 3 }] });
         await core.dispatch("observe", { id });
         await core.dispatch("reset", { id });
         const replay = await core.dispatch("export", { id });
-        assert.equal(replay.result.ticks, 3);
+        assert.equal(replay.result.ticks, 5);
         assert.equal(replay.result.attempts, 2);
         assert.equal((await original.dispatch("verify", { replay })).valid, true);
         assert.deepEqual(await PracticeReport(core, replay), await original.dispatch("report", { replay }));

@@ -80,7 +80,7 @@ function _Validate(_spec, _research, _adapter) {
         check(integer(a.trainingRuns, 0, 1e9) && Number.isFinite(a.computeSeconds), "missing_training_metadata");
     if (_spec.policy === "first") check(!a.trainingRuns && (!a.study || a.study === "cold" || a.study === "transfer"));
     const p = _adapter.resolve(_spec);
-    check(p, "invalid_profile");
+    check(p && typeof p.landscape === "string" && typeof p.variant === "string", "invalid_profile");
     return p;
 }
 class Run {
@@ -280,17 +280,22 @@ export class Challenge {
             this.sessions.clear();
             this.stopping = Promise.all([
                 this.stopping,
-                Promise.resolve()
-                    .then(() => this.adapter.interrupt?.())
-                    .then(() => Promise.all(drivers.map((_driver) => _driver.close()))),
+                this._Cleanup([() => this.adapter.interrupt?.()])
+                    .then(() => this._Cleanup(drivers.map((_driver) => () => _driver.close()))),
             ]);
-            // Retain cleanup failures for dispatch/close without an unhandled rejection.
-            this.stopping.catch(() => {});
         };
         _gate.listeners.add(this.revoke);
         this.sessions = new Map();
         this.adapter = _adapter;
         this.queue = Promise.resolve();
+    }
+    async _Cleanup(_actions) {
+        const results = await Promise.allSettled(_actions.map((_action) => Promise.resolve().then(_action)));
+        for (const result of results) {
+            if (result.status !== "rejected") continue;
+            this.cleanupFailure ??= new Invalid("cleanup_failed", { cause: result.reason });
+            this.gate.log("revoke", "local", "cleanup_failed");
+        }
     }
     get research() {
         return this.gate.has("research") || this.gate.has("development");
@@ -544,18 +549,31 @@ export class Challenge {
         if (_op === "step") {
             const wait = (_args.atTick ?? run.state.tick) - run.state.tick;
             check(integer(wait, 0, 239), "invalid_tick");
-            const inputs = wait
-                ? [
-                      {
-                          ticks: wait,
-                      },
-                      ..._args.inputs,
-                  ]
-                : _args.inputs;
+            const ticks = this.adapter.validateInputs(_args.inputs);
+            const waiting = [];
+            if (wait) {
+                const limit = this.adapter.capabilities(this.research).limits?.ticksPerCall ?? 239;
+                check(integer(limit, 1, Number.MAX_SAFE_INTEGER), "invalid_tick_limit");
+                for (let remaining = wait; remaining > 0;) {
+                    const count = Math.min(remaining, limit);
+                    const input = this.adapter.clock?.neutral
+                        ? this.adapter.clock.neutral(count)
+                        : this.adapter.neutral ? this.adapter.neutral(count) : { ticks: count };
+                    check(this.adapter.validateInputs([input]) === count, "invalid_neutral_input");
+                    waiting.push(input);
+                    remaining -= count;
+                }
+                check(run.log.length + waiting.length + 1 <= 2048, "event_limit");
+                check(run.attempts.reduce((_sum, _attempt) => _sum + _attempt.ticks, 0) + wait + ticks <= 20000, "tick_limit");
+            }
+            for (const input of waiting) {
+                const state = await run.execute(_op, { inputs: [input] }, _source, _guard);
+                if (state.status !== "running") return state;
+            }
             return run.execute(
                 _op,
                 {
-                    inputs,
+                    inputs: _args.inputs,
                 },
                 _source,
                 _guard,
@@ -570,8 +588,9 @@ export class Challenge {
         this.gate.listeners.delete(this.revoke);
         await this.queue;
         await this.stopping;
-        await Promise.all([...this.sessions.values()].map((_run) => _run.driver.close()));
+        await this._Cleanup([...this.sessions.values()].map((_run) => () => _run.driver.close()));
         this.sessions.clear();
-        await this.adapter.close();
+        await this._Cleanup([() => this.adapter.close()]);
+        if (this.cleanupFailure) throw this.cleanupFailure;
     }
 }

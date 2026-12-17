@@ -7,8 +7,11 @@ import { pathToFileURL } from "node:url";
 import { ROOT, ReadJson } from "../tools/core.mjs";
 import { StopBoloPilot } from "../tools/bolo-pilot.mjs";
 
-test("real browser worker lifecycle, limited observations and original engine parity", { timeout: 60000 }, async () => {
-    assert.ok(process.env.AIGCF_BOLO_ROOT && process.env.AIGCF_REFERENCE_ROOT, "Set AIGCF_BOLO_ROOT and AIGCF_REFERENCE_ROOT to the respective ai-challenge directories (Playwright installed in the latter).");
+test("real browser worker lifecycle, limited observations and original engine parity", {
+    timeout: 60000,
+    skip: !(process.env.AIGCF_BOLO_ROOT && process.env.AIGCF_REFERENCE_ROOT) &&
+        "Set AIGCF_BOLO_ROOT and AIGCF_REFERENCE_ROOT to the respective ai-challenge directories (Playwright installed in the latter).",
+}, async () => {
     assert.ok(!existsSync(path.join(ROOT, ".local/bolo-pilot.json")), "Stop the existing pilot before testing.");
     const { launch } = await import(pathToFileURL(path.join(process.env.AIGCF_REFERENCE_ROOT, "deps.mjs")));
     const { Bolo } = await import(pathToFileURL(path.join(process.env.AIGCF_BOLO_ROOT, "engine.mjs")));

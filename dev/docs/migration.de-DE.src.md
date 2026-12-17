@@ -70,3 +70,11 @@ Für die erste Übernahme wurden zusätzlich die vorhandenen `practice-report.te
 ## Dokumentationsstand
 
 Dieses Dokument und die aktualisierte deutsche README-Pflegequelle beschreiben den Entwicklungsstand 0.3.0. Die öffentlichen README-Sprachfassungen und die Handbuchgrundlage beschreiben noch den veröffentlichten Ausgangsstand 0.2.0. Übersetzungsstände wurden bei dieser Entwicklungsänderung nicht vorgezogen; beim nächsten Dokumentations-/Veröffentlichungsschritt sind die Änderungen gezielt zu übernehmen. Es wurde keine deutsche Vergleichsbasis für dieses neue Dokument erfunden.
+
+## Adapterkorrekturen ab 0.17.2
+
+`resolve(spec)` muss ein Profil mit den Zeichenketten `landscape` und `variant` liefern. Die Felder sind historische Replay-Bezeichner, keine Verpflichtung zu einer bestimmten Spielarchitektur. Fehlende oder falsch typisierte Felder werden vor dem Öffnen des Treibers mit `invalid_profile` abgewiesen.
+
+Bei `step` mit künftigem `atTick` erzeugt der Kern die Warteaktionen über `adapter.clock.neutral(ticks)`, alternativ `adapter.neutral(ticks)`. Ohne beide Funktionen bleibt für bestehende Adapter `{ ticks }` erhalten. Adapter mit weiteren Pflichtfeldern müssen eine neutrale Aktion liefern. Die Funktion gibt eine einzelne Eingabezeile zurück, deren validierte Tickzahl genau dem Argument entspricht. Wartezeiten werden anhand von `capabilities().limits.ticksPerCall` in getrennte gültige Schritte aufgeteilt und so im Replay aufgezeichnet. Alle Eingaben werden vor dem ersten Warteschritt validiert; endet das Spiel während der Wartezeit, wird die nachfolgende Aktion nicht mehr ausgeführt. Die bisherigen Sitzungsbudgets bleiben bestehen.
+
+Fehler bei `interrupt()` oder beim Schließen eines Sitzungstreibers nach Berechtigungsentzug blockieren nicht dauerhaft den Dispatcher. Alle Treiber werden unabhängig geschlossen; weitere erlaubte Operationen warten auf den Abschluss aller Schließversuche. Der erste Fehler bleibt lokal als `cleanupFailure` (Typ `Invalid`, Code `cleanup_failed`, ursprünglicher Fehler als `cause`) erhalten und wird im Gate-Protokoll vermerkt. `Challenge.close()` versucht auch die übrigen Treiber und den Adapter zu schließen und meldet anschließend diesen Fehler. Ein fehlgeschlagenes Schließen ist damit diagnostizierbar, aber kein Nachweis einer tatsächlich freigegebenen Engine-Ressource.

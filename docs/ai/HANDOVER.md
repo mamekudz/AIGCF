@@ -1,38 +1,26 @@
 # Aktuelle Übergabe
 
-Stand: 17.12.2026. Beim Einstieg Branch und Arbeitsbaum neu prüfen; diese Datei ist eine Momentaufnahme.
+Stand: 17.12.2026. Branch und Arbeitsbaum beim Einstieg neu prüfen.
 
-## Ausgangsstand
+## Aktueller Stand
 
-- Branch `main`; Ausgangscommit `0c95a48` (öffentlicher Stand). Arbeitsbaum vor dieser Aufgabe sauber.
-- Framework/Dienst 0.17.1, Chrome 0.2.4, Protokoll 0.2.0. GitHub-Beta vorhanden: [v0.17.1-chrome-0.2.4](https://github.com/mamekudz/AIGCF/releases/tag/v0.17.1-chrome-0.2.4).
-- Store 0.2.4 zuletzt am 17.12.2026 ca. 08:49 Europe/Berlin aktualisiert geprüft: Überprüfung ausstehend, nicht veröffentlicht. Wiederkehrende Prüfung angelegt; Installation/Verbindung erst nach Freigabe testen. Keine Storeinstallation behaupten.
+- Veröffentlichungsauftrag vom 17.12.2026: 0.17.2 über git:publish auf main veröffentlichen und anschließend backup:nas ausführen. Ausgangscommit 82906af; Aufgabenbranch und main lagen vor Übernahme auf demselben Commit. NAS-Änderungen an AGENTS.md und dev/tools/maintenance.mjs sind enthalten. Taskausgabe und Remote-Abgleich belegen den Abschluss.
+- Framework/Dienst 0.17.2 ist zur Veröffentlichung datiert. Chrome bleibt 0.2.4, Protokoll 0.2.0. Store 0.2.4 am 17.12.2026 erneut über die sichtbare, neu geladene Chrome-Oberfläche geprüft: Überprüfung ausstehend, noch nicht veröffentlicht.
+- Fünf gemeldete Fehler lokal bestätigt und korrigiert: Bereinigungsfehler blockieren nicht mehr alle Aufträge; atTick nutzt valide Adapter-Neutraleingaben; fehlende landscape-/variant-Zeichenketten werden früh mit invalid_profile abgewiesen; ws 8.23.3 fixiert; optionaler Pilot ohne Pfade überspringt sauber.
+- Kern-Regressionen decken synchrone/asynchrone Bereinigungsfehler, fehlgeschlagenes interrupt, Wartebarriere, erneute erlaubte Aufträge, neutrale Einzel-Tick-Aktionen, Replay, Eingabeprüfung vor Fortschritt, Terminalzustand während Wartezeit und Profilprüfung vor Treiberöffnung ab. Weitere Wünsche aus privaten Rückmeldungen sind nicht umgesetzt.
 
-## Diese Aufgabe
+## Prüfungen
 
-Anbieterunabhängiges Projektgedächtnis tatsächlich angelegt: AGENTS.md übernimmt bisherige Regeln; CLAUDE.md/GEMINI.md sind dünne Verweise. Neun Dateien unter docs/ai dokumentieren Kontext, Architektur, Entscheidungen, Konventionen, offene Probleme, Erkenntnisse, Planung und Übergabe. Öffentliche Dateifreigabe ergänzt; historische Einleitungen relevanter Fachquellen eingeordnet. Keine Laufzeitänderung, kein Modelltraining, kein Push oder Deployment.
+npm ci, Build, Taskliste, npm audit (null Befunde) und git diff --check erfolgreich. Vollständige AIGCF-Suite mit AIGCF_REFERENCE_ROOT und AIGCF_BOLO_ROOT: 83 Tests erfolgreich ohne Auslassungen (einschließlich aller 13 Kerntests und des Terminal-Wartefalls). Acht Referenztests einschließlich neuer atTick-Fälle in beiden Spielen bestanden. Echter Bolo-Browserpilot bestanden; ohne Referenzpfade und bei jeweils nur einem Pfad wird explizit übersprungen.
 
-Relevante Änderungen: AGENTS.md, CLAUDE.md, GEMINI.md, docs/ai/*, dev/public-files.json, ausgewählte dev/docs/*.de-DE.src.md sowie README-Pflegequelle. Produktversionen bleiben unverändert (Dokumentationskonsolidierung).
+Im Bolo-Projekt 13 Tests aus test.mjs, report.test.mjs und browser-ai.test.mjs erfolgreich: Regeln/Modell, Start/Pause/manuelle Übernahme, Tastatur, Eingabelatenz, REST/MCP, Python und Replay. Optionale Gymnasium-Umgebungsprüfung mangels Installation nicht ausgeführt. Im Oxyd-Projekt 13 Tests aus practice-report.test.mjs, timing.test.mjs, solo-clock.test.mjs und mcp.test.mjs erfolgreich, einschließlich echter Spiel-/Replayabläufe. Keine komplette Abnahme aller Landschaften, keine Live-Veröffentlichung und kein Test des privaten externen Verbraucheradapters. Lokale Spielpakete sind bereits über Junctions mit AIGCF verbunden; Spielquellen nicht bearbeitet. Portable Veröffentlichungsartefakte der Spielprojekte wurden nicht erneuert.
 
-## Prüfstatus
+Lokale ausführliche Protokolle unter .local/joxjo-*. Der bestehende Übersetzungsrückstand beträgt nun 98 deutsche und je 235 Einträge in den übrigen Zielsprachen; die zwei neuen Release-Notizen wurden noch nicht übersetzt. Dokumentationspflegequellen aktualisiert, keine Übersetzungsvergleichsstände vorgezogen.
 
-Am 17.12.2026 erfolgreich: `npm run check`, `npm run build`, `npx gulp export`, `git diff --check` sowie alle sechs Tests aus `node --test dev/tests/project.test.mjs` (keine Auslassungen). Zusätzlich 21 Markdown-Dateien auf UTF-8 ohne BOM/LF, 84 lokale öffentliche Links, neun Wissensdateien, beide Anbieterimporte und Erhalt aller bisherigen Regelabschnitte geprüft. Der Export enthält die neuen Wissensdateien und keine internen Quellen. Die gesamte Laufzeit-/Spieltestsuite wurde für diese reine Dokumentationsänderung nicht erneut ausgeführt. Historisch wurde vor GitHub-Veröffentlichung 0.2.4 die allgemeine Suite mit 73 bestandenen und drei optional ausgelassenen Tests berichtet; dies ist kein heutiger Testlauf. Separate Werkzeuge Claude Code, Gemini CLI und Grok Build wurden nicht gestartet. Vorhandener i18x-Rückstand: 96 deutsche und je 233 Einträge in den übrigen sechs Zielsprachen fehlen; kein neuer Programmtext wurde eingeführt. Der README-Hinweis wurde nur in der deutschen Pflegequelle ergänzt; Übersetzungen und Vergleichsstände bleiben bis zum vorgesehenen Schritt unverändert.
+## NAS und private Daten
+
+backup:nas kopiert jetzt auch .local samt Trainingsdaten, Modellen und Konfigurationen; .local/backup-verification bleibt ausgeschlossen. Vorherige Sicherungsabnahme: 14.716 Dateien tatsächlich zurückkopiert und per SHA-256 geprüft, davon 670 Trainingsdateien. Die anschließende NAS-Aktualisierung ist Teil des aktuellen Veröffentlichungsauftrags. Private Konzepte/Verbraucherberichte bleiben unter dev/docs/internal, lokale Daten unter .local; nichts davon veröffentlichen.
 
 ## Nächste Schritte
 
-- Nach Store-Freigabe offizielle Installation, richtige Hostregistrierung und beide Agenten auf öffentlichem Bolo prüfen. Keine Entwurfs-CRX als Storeinstallation zählen; Benutzerinstallation erhalten und aktive Eingabe nicht stören.
-- Weitere Modellverbesserung nur mit frischen Test-Seeds; bekannte Leistungsgrenzen bleiben bestehen.
-- Weitere Aufgaben mit AGENTS.md, dieser Übergabe und aufgabenbezogenen Quellen beginnen. Private Konzepte bei Bedarf berechtigt hinzunehmen, nicht ins öffentliche Gedächtnis kopieren.
-
-Wissenslücken und Entscheidungen: [KNOWN_ISSUES](KNOWN_ISSUES.md), [ROADMAP](ROADMAP.md). Insbesondere keine bestätigte Stone-Cube-Integration, keine vollständigen fremden Chat-Memories und kein Nachweis angenommener privater Mitarbeitereinladungen.
-
-
-## Projektübergreifender Abgleich 17.12.2026
-
-Standardstruktur vollständig vorhanden. Neue private Verbraucherrückmeldung unter dev/docs/internal/stone-cube-feedback-2026-12-17.md gesichert, öffentlicher Wissenslückenhinweis neutral ergänzt. Keine Fehlerkorrektur, keine neue Produkttest-Ausführung und keine Veröffentlichung. Öffentliche Markdown-Verweise im Rahmen der projektübergreifenden Dokumentationsprüfung prüfen.
-
-## Veröffentlichungsauftrag 17.12.2026
-
-Der Entwickler hat die Veröffentlichung dieses Projektgedächtnisses über `git:publish` und anschließend `backup:nas` ausdrücklich beauftragt. Die Taskausgaben und Git-Remote sind der Nachweis des Abschlusses; dieser Eintrag wird vor dem Commit erstellt. Keine neue Produktversion oder Store-Einreichung.
-
-Der übergeordnete lokale KI-Kontextbereich wurde geprüft und bleibt privat außerhalb dieses Repositorys. Die projektübergreifenden Ergänzungen und private Verbraucherrückmeldung bleiben erhalten. Interne Quellen sind weder öffentlich freigegeben noch getrackt; der private Veröffentlichungsworkflow wird durch diesen Auftrag nicht ausgeführt.
+Nach Veröffentlichung Verbraucher-Gegenprüfung ermöglichen. Storestatus und bekannte Modell-/Chrome-Grenzen gemäß KNOWN_ISSUES.md separat weiterverfolgen. Der externe Verbraucherbericht bleibt privat; für weitere Kompatibilitätsarbeit berechtigt lesen.

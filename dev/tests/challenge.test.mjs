@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Challenge, Gate, Contract, GROUPS, PRACTICE, PracticeReport, Hash, PROTOCOL_VERSION } from "aigcf";
+import { Challenge, Gate, Contract, GROUPS, PRACTICE, PracticeReport, Hash, PROTOCOL_VERSION, Invalid } from "aigcf";
 import { Rotation, SPEC, DESCRIPTOR } from "./fixtures/rotation.mjs";
 
 function _Create(_test, _enabled = PRACTICE) {
@@ -11,6 +11,109 @@ function _Create(_test, _enabled = PRACTICE) {
     _test.after(() => core.close());
     return { core, gate, adapter, ...contract };
 }
+
+test("failed revocation cleanup settles every driver and preserves permitted operations", async () => {
+    const adapter = new Rotation();
+    const open = adapter.open.bind(adapter);
+    let closed = 0;
+    let adapterClosed = false;
+    adapter.open = async () => {
+        const driver = await open();
+        driver.close = () => {
+            closed++;
+            if (closed === 1) throw new Error("fixture cleanup failure");
+            return Promise.resolve();
+        };
+        return driver;
+    };
+    adapter.close = async () => { adapterClosed = true; };
+    const gate = new Gate(Contract(DESCRIPTOR).registry, { enabled: GROUPS });
+    const core = new Challenge({ adapter, gate });
+    try {
+        await core.dispatch("create", SPEC);
+        await core.dispatch("create", SPEC);
+        gate.change("research", false);
+        await core.stopping;
+        assert.equal(closed, 2);
+        assert.equal(core.sessions.size, 0);
+        assert.equal((await core.dispatch("catalog")).profiles.length, 1);
+        assert.ok((await core.dispatch("create", SPEC)).id);
+        assert.ok(gate.activity.some((_entry) => _entry.status === "cleanup_failed"));
+    } finally {
+        await assert.rejects(core.close(), (_error) => _error instanceof Invalid && _error.message === "cleanup_failed");
+        assert.equal(adapterClosed, true);
+    }
+});
+
+test("scheduled steps use adapter neutral inputs and replay constrained single-row calls", async (_test) => {
+    const { core } = _Create(_test);
+    const { id } = await core.dispatch("create", SPEC);
+    assert.equal((await core.dispatch("step", { id, atTick: 3, inputs: [{ ticks: 1, rotate: 1 }] })).tick, 4);
+    const replay = await core.dispatch("export", { id });
+    assert.deepEqual(replay.log.map((_event) => _event.inputs[0].rotate), [0, 0, 0, 1]);
+    assert.equal((await core.dispatch("verify", { replay })).valid, true);
+});
+
+test("profiles missing replay identifiers fail before opening an engine", async (_test) => {
+    const { core, adapter } = _Create(_test);
+    for (const profile of [{ variant: "test" }, { landscape: "sample" }, { landscape: 1, variant: "test" }]) {
+        adapter.resolve = () => profile;
+        await assert.rejects(core.dispatch("create", SPEC), (_error) => _error instanceof Invalid && _error.message === "invalid_profile");
+    }
+    assert.equal(adapter.opened, 0);
+});
+
+test("failed interrupt still closes all drivers and waits for asynchronous cleanup", async () => {
+    const adapter = new Rotation();
+    const open = adapter.open.bind(adapter);
+    const release = Promise.withResolvers();
+    let completed = false;
+    adapter.interrupt = async () => { throw new Error("fixture interrupt failure"); };
+    adapter.open = async () => {
+        const driver = await open();
+        driver.close = async () => { await release.promise; completed = true; throw new Error("fixture close failure"); };
+        return driver;
+    };
+    const gate = new Gate(Contract(DESCRIPTOR).registry, { enabled: GROUPS });
+    const core = new Challenge({ adapter, gate });
+    await core.dispatch("create", SPEC);
+    gate.change("research", false);
+    let dispatched = false;
+    const pending = core.dispatch("catalog").then(() => { dispatched = true; });
+    await new Promise((_resolve) => setImmediate(_resolve));
+    assert.equal(dispatched, false);
+    release.resolve();
+    await pending;
+    assert.equal(completed, true);
+    await assert.rejects(core.close(), /cleanup_failed/);
+});
+
+test("scheduled steps validate before advancing and prefer clock neutral over the fallback", async (_test) => {
+    const { core, adapter } = _Create(_test);
+    const { id } = await core.dispatch("create", SPEC);
+    adapter.neutral = () => { throw new Error("wrong neutral factory"); };
+    adapter.clock = { neutral: (_ticks) => ({ ticks: _ticks, rotate: 0 }) };
+    await assert.rejects(core.dispatch("step", { id, atTick: 3, inputs: [{ ticks: 1 }] }));
+    assert.equal((await core.dispatch("result", { id })).ticks, 0);
+    adapter.clock.neutral = () => ({ ticks: 2, rotate: 0 });
+    await assert.rejects(core.dispatch("step", { id, atTick: 3, inputs: [{ ticks: 1, rotate: 1 }] }));
+    assert.equal((await core.dispatch("result", { id })).ticks, 0);
+    adapter.clock.neutral = (_ticks) => ({ ticks: _ticks, rotate: 0 });
+    assert.equal((await core.dispatch("step", { id, atTick: 2, inputs: [{ ticks: 1, rotate: 1 }] })).tick, 3);
+    await assert.rejects(core.dispatch("step", { id, atTick: 1, inputs: [{ ticks: 1, rotate: 1 }] }), /invalid_tick/);
+});
+
+test("scheduled actions are not applied after a terminal state during the wait", async (_test) => {
+    const { core, adapter } = _Create(_test);
+    // This fixture reaches its terminal state during the first waiting tick.
+    adapter.neutral = (_ticks) => ({ ticks: _ticks, rotate: 1 });
+    const { id } = await core.dispatch("create", SPEC);
+    const result = await core.dispatch("step", { id, atTick: 3, inputs: [{ ticks: 1, rotate: -1 }] });
+    assert.deepEqual(result, { tick: 1, status: "won" });
+    const replay = await core.dispatch("export", { id });
+    assert.equal(replay.log.length, 1);
+    assert.equal((await core.dispatch("verify", { replay })).valid, true);
+});
 
 test("independent adapter: attempts, observation digests, replay and verified practice report", async (_test) => {
     const { core, adapter } = _Create(_test);
