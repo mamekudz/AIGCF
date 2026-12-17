@@ -2,9 +2,9 @@
 
 ## Gemeinsamer Dienst
 
-`Listen`, `Proxy` und `Stdio` übernehmen die entsprechenden Module aus OxydClassics. Alle Spieloperationen laufen durch den gemeinsamen Dispatcher und sein `Gate`. Sitzungen gehören zum Dienst, nicht zu einer einzelnen Verbindung. Ein MCP-Client kann deshalb eine per REST angelegte Sitzung beobachten und steuern. Die vorhandenen Spielprojekte wurden nicht auf AIGCF umgestellt; ihre bisherigen Schnittstellen bleiben erhalten.
+`Listen`, `Proxy` und `Stdio` übernehmen die entsprechenden Module aus OxydClassics. Alle Spieloperationen laufen durch den gemeinsamen Dispatcher und sein `Gate`. Sitzungen gehören zum Dienst, nicht zu einer einzelnen Verbindung. Ein MCP-Client kann deshalb eine per REST angelegte Sitzung beobachten und steuern. Dieser Einführungsbericht beschreibt 0.4.0. Seit 0.8.0 nutzen die Spielprojekte AIGCF über kompatible Fassaden; siehe [aktuellen Überblick](../../docs/ai/ARCHITECTURE.md).
 
-Die Paketversion ist 0.4.0; die kompatible Replay-/Vertragsversion bleibt 0.2.0. Das gilt auch für die aus der Referenz übernommenen MCP-Servermetadaten. Benötigt werden Node.js ab 22 und das über die Lockdatei installierte Laufzeitpaket `ws` 8.18.3. Es werden keine Spielengine, Browserautomatisierung oder privaten Servereinstellungen importiert.
+Die damalige Paketversion war 0.4.0; die kompatible Replay-/Vertragsversion bleibt 0.2.0. Das gilt auch für die aus der Referenz übernommenen MCP-Servermetadaten. Benötigt werden Node.js ab 22 und das über die Lockdatei installierte Laufzeitpaket `ws` 8.18.3. Es werden keine Spielengine, Browserautomatisierung oder privaten Servereinstellungen importiert.
 
 ## Dienst starten und stoppen
 

@@ -1,0 +1,20 @@
+# Erkenntnisse für weitere Arbeiten
+
+Rekonstruktion am 17.12.2026; historische Ergebnisse aus Git, Fachquellen und beobachtetem Chatkontext. Sie sind keine heute erneut ausgeführten Tests.
+
+| Erfahrung | Ursache / Abhilfe | Regression vermeiden |
+| --- | --- | --- |
+| Zwei Gulp-Taskbäume | µGulp fand zusätzlich das exportierte gulpfile unter dist/public. Suche auf das Wurzelgulpfile begrenzt. | microgulp.config.json und VS-Code-Suche beachten; Export ist kein zweites Arbeitsprojekt. |
+| Dunkles Logo kaum sichtbar | Farb-/Schwarzfassung auf dunklem Dashboard. Weiße SVG-Fassung für µGulp verwendet. | Geometrie in drei SVG-Fassungen identisch halten, AIGCF-Assets nicht in Spiele kopieren. |
+| i18x-sync unnötiger Altbestand | Für lokale Extraktion genügt der bestehende µGulp-Parser ohne alte HTTP-Abhängigkeiten des Gesamtpakets. | Vendorkopie samt Herkunft/Hash erhalten; separater Prozess verhindert Überschreiben der µGulp-String-API. Nicht als kompromittierte Runtime darstellen. |
+| Native Host nicht gefunden | Windows/MSIX-Pfadvirtualisierung konnte Registrierung und physische Datei auseinanderfallen lassen; 0.16.1 ergänzt physische Pfade und Reparaturprüfung. | Installer/Verify verwenden, tatsächliche Erweiterungs-ID und registrierten Pfad prüfen; kein pauschales Überschreiben fremder Installation. |
+| Brücke nach Update oder Reload fehlt | Bereits geöffnete Tabs behalten alte Scripts; 0.17.1/0.2.1 verbessern Reinjektion, 0.2.2 Wiederverbindung nach Reload. | Alten Tab, neue Seite, Update und Reload separat testen. Freigabe wiederherstellen, Bot nicht automatisch starten. |
+| Store-ZIP ohne erkanntes Manifest | ZIP enthielt `./manifest.json` statt Manifest direkt im Stamm. | Bestehender CreateNativeArchive packt sortierte Wurzeleinträge und prüft Pfade; Dienstpaket und Erweiterungs-ZIP getrennt halten. |
+| Reiner Aktionsfehler täuscht Spielqualität vor | Erstes Netz lernte Beispiele, blieb aber ohne Fortschritt stehen. Weniger Ballverluste bedeuteten nicht besseres Spielen. | Punkte, Verluste, Ballstillstand, Blockierung und Partiedauer gemeinsam messen. |
+| Lehrerziel ist kein Rettungsnachweis | Abgefragte Korrekturaktion wurde nicht zwingend ausgeführt; Verlustfenster enthalten Zukunftswissen. | `targetAction` und `appliedAction` trennen, Zukunft nur offline zum Auswählen/Gewichten, begrenzte Gegenproben isoliert prüfen. |
+| Fokusprüfung durch Testumgebung beeinflusst | Simulierte Ereignisse und echte UI lieferten andere Befunde als angeschlossene Tabsteuerung. | Native Bedienung ohne aktive Tabautomatisierung als gesonderten Test führen; tatsächlichen Dokumentfokus erfassen. |
+| Historische Texte werden scheinbar aktuell | Fachquellen wuchsen um weitere Versionsabschnitte, Einleitungen blieben zurück. | Aktuellen Überblick mit Versionsbelegen ergänzen, ursprüngliche Ergebnisse als historisch markieren. |
+
+Release-Historie darf „In Entwicklung“ nur für nicht veröffentlichte Einträge zeigen. Datum einschließlich Uhrzeit pflegen; rekonstruierte Commitzeit nicht als gesonderten Release-Nachweis darstellen. Framework, Chrome und Protokoll sind unterschiedliche Versionsachsen.
+
+Maßgebliche Details: [Regeln](../../AGENTS.md), [Native-Beta](../../dev/docs/bolo-native.de-DE.src.md), [Training](../../dev/docs/bolo-learning.de-DE.src.md), [offene Probleme](KNOWN_ISSUES.md).

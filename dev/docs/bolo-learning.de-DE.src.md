@@ -1,5 +1,7 @@
 # Erstes lernfähiges Bolo-Modell
 
+> Aktueller Überblick (17.12.2026): Offline trainiertes Modell mit Schema 3 ist inzwischen in Bolo und dem lokalen Dienst auswählbar. Kein Online-Lernen oder GPU-Backend. Die folgenden Versuche sind historische Entwicklungsstände; ihre damaligen Aussagen über fehlende Integration gelten nur für den jeweils beschriebenen Schritt. Siehe [Architektur und Status](../../docs/ai/ARCHITECTURE.md).
+
 Stand: Entwicklungsfassung 0.13.0. Der Pilot trainiert tatsächlich ein kleines neuronales Netz aus aufgezeichneten Entscheidungen. Das Training erfolgt offline in Python; das fertige Netz läuft lokal als JavaScript-Modul oder Browser-Worker. Während einer Partie ändern sich seine Gewichte nicht. Es gibt noch kein Online-Lernen, Reinforcement Learning oder produktiv eingebautes Modell. Die folgenden Abschnitte beschreiben die aufeinanderfolgenden Versuche; der jüngste Ablauf steht unter „Gezielte Fehlerfenster“.
 
 ## Daten und Beobachtungen

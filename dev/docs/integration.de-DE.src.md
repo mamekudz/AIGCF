@@ -1,5 +1,7 @@
 # Lokale Paketintegration
 
+> Standhinweis 17.12.2026: Die Integrationsgrenzen gelten weiterhin. Die historische Beschreibung der ersten Browser-KI unten wurde später um Modellwahl und lokalen Native-Dienst ergänzt. Siehe [Architektur und Status](../../docs/ai/ARCHITECTURE.md).
+
 Seit 0.8.0 verwenden die Challenge-Projekte von Bolo und OxydClassics AIGCF als lokale npm-Abhängigkeit. Es gibt kein Git-Submodul. Die Abhängigkeit steht jeweils in `ai-challenge/package.json` als `"aigcf": "file:../../AIGCF"`; die Lockdatei hält diese Zuordnung fest.
 
 ## Installation

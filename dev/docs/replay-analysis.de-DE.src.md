@@ -1,5 +1,7 @@
 # Bolo-Replays lokal auswerten
 
+> Dieser Bericht beschreibt den begrenzten Analyseadapter ab 0.9.0. Der separate Trainingspfad ist inzwischen vorhanden; aus beliebigen alten Replays entstehen dadurch nicht automatisch freigegebene Trainingsdaten. Siehe [Architektur und Status](../../docs/ai/ARCHITECTURE.md).
+
 Entwicklungsstand AIGCF 0.9.0. Dieser erste Analyseadapter liest `bolo-classic-1986/1` mit Bolos eigenem `ReadReplay` und spielt die Datei zweimal mit der bestehenden Browser-Engine nach. Er verändert weder die Bolo-Quellen noch das Original-Replay. Noch kein Modelltraining, keine Änderung des gemeinsamen Protokolls 0.2.0 und keine neuen REST-/MCP-Endpunkte.
 
 ## Aufruf

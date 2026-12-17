@@ -1,5 +1,7 @@
 # Erste Kernübernahme – AIGCF 0.3.0
 
+> Historischer Extraktionsbericht für 0.3.0. Transporte, Timing und weitere Bausteine wurden später ergänzt. Siehe [Architektur und Status](../../docs/ai/ARCHITECTURE.md).
+
 Ergänzung seit 0.4.0: Die lokalen REST-, WebSocket- und MCP-stdio-Transporte sind inzwischen übernommen. Details stehen in [transports.de-DE.src.md](transports.de-DE.src.md). Dieses Dokument beschreibt den ursprünglichen Kernschritt.
 
 ## Verfügbarer Umfang

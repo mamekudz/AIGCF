@@ -1,8 +1,8 @@
 # Bolo: lokaler Native-Messaging-Prototyp
 
-Aktuell: Framework/Dienst 0.16.0, Chrome-Erweiterung 0.1.0. Für die eigenständige Installation den Abschnitt „Eigenständig installierbare Windows-Beta“ unten verwenden.
+Aktueller Stand (17.12.2026): Framework/Dienst 0.17.1, Chrome-Erweiterung 0.2.4; Regelbot und Modell sind wählbar. Store-Einreichung erfolgt, Freigabe noch ausstehend. [Status und offene Probleme](../../docs/ai/KNOWN_ISSUES.md). Die nachfolgenden Entwicklungsabschnitte enthalten historische Stände. Für die eigenständige Installation den Abschnitt „Eigenständig installierbare Windows-Beta“ unten verwenden.
 
-Der Pilot nutzt die originale lokale Bolo-Engine und den unveränderten Referenz-Regelbot aus dem Bolo-Projekt. Noch kein neues Modelltraining und keine Veröffentlichung auf GitHub Pages.
+Der ursprüngliche Pilot nutzte die originale lokale Bolo-Engine und den Referenz-Regelbot. Die späteren Abschnitte dokumentieren Modellintegration und Veröffentlichung auf GitHub Pages.
 
 ## Aufbau
 

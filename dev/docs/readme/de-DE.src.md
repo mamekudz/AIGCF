@@ -127,3 +127,7 @@ Dienst-ZIP entpacken, `Install.cmd` starten und die Erweiterungs-ID aus dem Popu
 Veröffentlichungsablauf: `git:publish`, danach `beta:prepare` und ausdrücklich `beta:publish`. Der letzte Task prüft Quellcommit, Versionen und Prüfsummen, lädt zuerst in einen GitHub-Entwurf hoch und schaltet erst nach erfolgreicher Hashprüfung die Vorabversion frei. Er reicht nichts im Chrome Web Store ein.
 
 Ab Entwicklungsstand **0.17.0** bietet der lokale Dienst zusätzlich das bereits trainierte Bolo-Modell. Mit Erweiterung **0.2.0** stehen in Bolo getrennte Optionen für den lokalen Regelbot und das lokale Modell bereit. Die Inferenz läuft auf der CPU im lokalen Dienst; kein Online-Lernen. Die Dienstpakete sind lokal und auf der öffentlichen Bolo-Seite in Chrome geprüft.
+
+## Entwicklung mit KI-Werkzeugen
+
+Verbindliche Regeln: [AGENTS.md](AGENTS.md). Das [anbieterunabhängige Projektgedächtnis](docs/ai/README.md) enthält Kontext, Architekturentscheidungen und die aktuelle Übergabe. Es wird mit jeder Aufgabe gepflegt.

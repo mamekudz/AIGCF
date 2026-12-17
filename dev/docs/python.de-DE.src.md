@@ -1,5 +1,7 @@
 # Gemeinsame Python-Anbindung – AIGCF 0.5.0
 
+> Dieser Bericht beschreibt die Einführung in 0.5.0. Die Spielklassen nutzen inzwischen das gemeinsame SDK; Gymnasium bleibt spielbezogen. Siehe [Architektur und Status](../../docs/ai/ARCHITECTURE.md).
+
 ## Umfang
 
 `python/aigcf` enthält den gemeinsamen REST-Client aus `OxydClassics/ai-challenge/python/challenge.py`. Er benötigt Python ab 3.10 und ausschließlich die Standardbibliothek. Er kann jede bereits unterstützte schrittbasierte Einzelspieler-Engine über deren AIGCF-Dienst bedienen. Spielregeln, Eingabeschemas und Assets verbleiben beim Adapter.

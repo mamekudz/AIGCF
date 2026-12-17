@@ -1,5 +1,7 @@
 # Bolo-Browser-Pilot
 
+> Historischer 0.7.0-Pilot. Der separate Trainingspfad und die öffentliche Spielintegration wurden später ergänzt. Siehe [Architektur und Status](../../docs/ai/ARCHITECTURE.md).
+
 Seit AIGCF 0.7.0 steht ein kleiner lokaler Browser-Bot zur Verfügung. Er verwendet unverändert `steer` aus `Bolo/ai-challenge/bot.mjs` (tracking-1, Standardparameter). Es findet kein Modelltraining statt. Die Regeln sind auf Level 1/Seed 7 abgestimmt; erfolgreiche Referenzläufe belegen keine allgemeine Spielbeherrschung.
 
 ## Start und Bedienung
