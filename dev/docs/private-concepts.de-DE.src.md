@@ -2,7 +2,7 @@
 
 Interne Pflegequellen unter `dev/docs/internal/` bleiben aus dem öffentlichen AIGCF-Git und Export ausgeschlossen. Sie werden ausschließlich über die getrennten Tasks `private:prepare` und `private:publish` geteilt. Das feste Ziel ist `mamekudz/privateAIGCF`, Branch `main`. Beide Tasks benötigen Git und eine authentifizierte GitHub-CLI (`gh`); sie prüfen über GitHub, dass das Ziel tatsächlich privat ist.
 
-Die lokale Konfiguration `.local/private-git.json` enthält `checkout` (Pfad einer separaten Arbeitskopie, relativ zur AIGCF-Wurzel oder absolut) und `files` (explizite Liste freigegebener Markdown-Dateien direkt unter `dev/docs/internal/`). Keine Zugangsdaten darin speichern. Die Arbeitskopie einmal aus dem vorhandenen privaten Repository klonen; keinen unabhängigen Verlauf initialisieren.
+Die lokale Konfiguration `.local/private-git.json` enthält `checkout` (Pfad einer separaten Arbeitskopie, relativ zur AIGCF-Wurzel oder absolut) und `files` (explizite Liste freigegebener Markdown-Dateien direkt unter `dev/docs/internal/`). Zusätzlich sind ausschließlich die drei API-Snapshots `dev/docs/internal/oxyd-api/API-de.md`, `commands.json` und `openapi.json` zulässig. Keine beliebigen JSON-Dateien oder Unterverzeichnisse freigeben. Diese Ausnahme ändert weder die öffentliche Freigabeliste noch die npm-Paketgrenze. Keine Zugangsdaten darin speichern. Die Arbeitskopie einmal aus dem vorhandenen privaten Repository klonen; keinen unabhängigen Verlauf initialisieren.
 
 ```json
 {

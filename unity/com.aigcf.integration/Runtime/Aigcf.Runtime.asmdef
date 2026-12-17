@@ -1,0 +1,9 @@
+{
+    "name": "Aigcf.Runtime",
+    "references": [],
+    "autoReferenced": true,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ]
+}

@@ -1,0 +1,79 @@
+{
+    "profile": "grid-navigation/1",
+    "initial": {
+        "position": [
+            0,
+            0
+        ],
+        "target": [
+            4,
+            4
+        ],
+        "bounds": [
+            5,
+            5
+        ]
+    },
+    "actions": [
+        {
+            "move": "right"
+        },
+        {
+            "move": "right"
+        },
+        {
+            "move": "right"
+        },
+        {
+            "move": "right"
+        },
+        {
+            "move": "down"
+        },
+        {
+            "move": "down"
+        },
+        {
+            "move": "down"
+        },
+        {
+            "move": "down"
+        }
+    ],
+    "result": {
+        "success": true,
+        "steps": 8
+    },
+    "boundary": {
+        "action": {
+            "move": "left"
+        },
+        "position": [
+            0,
+            0
+        ]
+    },
+    "invalidActions": [
+        {
+            "move": "teleport"
+        },
+        {
+            "move": "right",
+            "extra": true
+        },
+        {
+            "move": 1
+        },
+        null
+    ],
+    "limit": {
+        "action": {
+            "move": "stay"
+        },
+        "count": 40,
+        "result": {
+            "success": false,
+            "steps": 40
+        }
+    }
+}

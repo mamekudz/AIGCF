@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AIGCF grid connection</title>
+<body><h1>Local Python agent · Grid reference</h1>
+<p>Paste the one-time ticket from your local terminal. This page can only use the agent approved there.</p>
+<label>Pairing ticket <input id="ticket" type="password" autocomplete="off" size="45"></label>
+<button id="connect">Connect</button><button id="run" disabled>Run eight steps</button>
+<button id="reset" disabled>Reset episode</button><button id="stop" disabled>Disconnect</button>
+<pre id="board" aria-label="Grid position"></pre><p id="status" role="status">Disconnected</p>
+<p>This is an engine-independent reference. Unity and Unreal packages are not installed.</p>
+<script type="module" src="/dev/pilots/grid/app.mjs"></script></body></html>

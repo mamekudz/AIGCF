@@ -42,3 +42,15 @@ Diese operativen deutschen Dateien werden direkt gepflegt; keine parallelen `.sr
 - Weitere Werkzeuge: zunächst AGENTS.md ausdrücklich lesen lassen; nur nach belegter Unterstützung einen dünnen Verweis ergänzen. Das Vorhandensein einer Datei garantiert nicht, dass jede Toolversion sie automatisch lädt.
 
 Die Anbieterimporte sind anhand ihrer Dokumentation eingerichtet; separate Claude-/Gemini-/Grok-Laufzeittests wurden nicht durchgeführt.
+
+Externe lokale KI-Prozesse: [Prozessvertrag und Python-/Bolo-Lauf](../../dev/docs/process-agent.de-DE.src.md), ab Entwicklungsstand 0.22.0 lokal auf Windows geprüft; weitere Plattformen offen; Browserkopplung siehe folgenden Abschnitt.
+
+Gemeinsame Enginegrundlage ab 0.23.0: [Spielprofile und Fähigkeiten](../../dev/docs/game-profiles.de-DE.src.md), [authentifizierte Browserkopplung und sichtbarer Schnellstart](../../dev/docs/browser-coupling.de-DE.src.md). Erste Unity- und Unreal-Bindungen siehe unten.
+
+Unity ab 0.24.0: [Paket, Szene, gemeinsamer Python-Bot und Engine-Abnahme](../../dev/docs/unity.de-DE.src.md). Windows-Editor 2022.3.13f1 geprüft.
+
+Unity 0.25.0 ergänzt den lokalen Windows-Player-Build, grafische Editor-/Player-Abnahme und exportierbare, unabhängig geprüfte Raster-Diagnosejournale. Siehe dieselbe Unity-Fachquelle; Web und weitere Plattformen bleiben offen.
+
+Unity-Web ab 0.26.0: [lokaler WebGL-Build, authentifizierte Browserkopplung und Replaydownload](../../dev/docs/unity-web.de-DE.src.md). Echtes WASM/IL2CPP unter Windows/Edge und lokalem HTTP geprüft; kein HTTPS-/Remote-Nachweis.
+
+Unreal ab 0.27.0: [englischer Schnellstart](../../unreal/AIGCF/README.md), [C++-Plugin, Blueprint und Replayprüfung](../../dev/docs/unreal.de-DE.src.md). Windows-Editor 5.8.4 mit NullRHI geprüft, keine grafische Abnahme.

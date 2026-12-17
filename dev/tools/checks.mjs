@@ -1,3 +1,6 @@
+import { BuildUnityData, CheckUnityData } from "./unity.mjs";
+import { BuildUnrealData, CheckUnrealData } from "./unreal.mjs";
+import { BuildGameSchemas, CheckGameSchemas } from "./game-schemas.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -74,6 +77,9 @@ export function CheckDependencies() {
 }
 
 export function CheckProject() {
+    CheckGameSchemas();
+    CheckUnityData();
+    CheckUnrealData();
     CheckVersions();
     CheckPython();
     CheckDocs();
@@ -89,6 +95,9 @@ export function CheckProject() {
 }
 
 export function BuildProject() {
+    BuildGameSchemas();
+    BuildUnityData();
+    BuildUnrealData();
     BuildPython();
     BuildDocs();
     CheckProject();

@@ -4,13 +4,18 @@ import { ROOT, ReadJson, Run } from "./core.mjs";
 
 const REPOSITORY = "mamekudz/privateAIGCF";
 
+export function IsPrivateDocumentPath(_file) {
+    return typeof _file === "string" && (/^dev\/docs\/internal\/[\w.-]+\.md$/.test(_file)
+        || /^dev\/docs\/internal\/oxyd-api\/(?:API-de\.md|commands\.json|openapi\.json)$/.test(_file));
+}
+
 function _Config() {
     if (!existsSync(path.join(ROOT, ".local/private-git.json"))) throw new Error('Configure .local/private-git.json with checkout and files before publishing internal documents.<context="build message"/>'.i18xTrans());
     const config = ReadJson(".local/private-git.json");
     const checkout = path.resolve(ROOT, config.checkout);
     if (!Array.isArray(config.files) || !config.files.length || new Set(config.files).size !== config.files.length) throw new Error('Invalid private document allowlist.<context="build message"/>'.i18xTrans());
     for (const file of config.files) {
-        if (typeof file !== "string" || !/^dev\/docs\/internal\/[\w.-]+\.md$/.test(file)) throw new Error('Invalid private document path.<context="build message"/>'.i18xTrans());
+        if (!IsPrivateDocumentPath(file)) throw new Error('Invalid private document path.<context="build message"/>'.i18xTrans());
         _Regular(path.join(ROOT, file));
     }
     return { checkout, files: config.files };

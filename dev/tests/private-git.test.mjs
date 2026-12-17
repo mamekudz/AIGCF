@@ -4,7 +4,12 @@ import { mkdtempSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Run } from "../tools/core.mjs";
-import { VerifyPrivateRepository } from "../tools/private-git.mjs";
+import { VerifyPrivateRepository, IsPrivateDocumentPath } from "../tools/private-git.mjs";
+
+test("private document paths allow only the three explicit API snapshots", () => {
+    for (const name of ["API-de.md", "commands.json", "openapi.json"]) assert.ok(IsPrivateDocumentPath("dev/docs/internal/oxyd-api/" + name));
+    for (const file of ["../secret.json", "dev/docs/internal/oxyd-api/secret.json", "dev/docs/internal/oxyd-api/../secret.md", "dev/docs/internal/oxyd-api/sub/openapi.json"]) assert.equal(IsPrivateDocumentPath(file), false);
+});
 
 test("private publication rejects public remote, wrong branch and unrelated staged content", () => {
     const root = mkdtempSync(path.join(tmpdir(), "aigcf-private-test-"));

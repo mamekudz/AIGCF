@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIGCF Unity Web reference</title><link rel="stylesheet" href="/style.css"></head>
+<body><h1>AIGCF · Unity Web reference</h1><p>The same Python bot, running through an authenticated local connection.</p>
+<label>One-time ticket <input id="ticket" type="password" autocomplete="off" maxlength="43"></label>
+<button id="connect" disabled>Connect</button><button id="step" disabled>Step</button><button id="run" disabled>Run to result</button><button id="reset" disabled>Reset episode</button><button id="replay" disabled>Download verified replay</button><button id="stop" disabled>Disconnect / Stop</button>
+<p id="status" role="status">Loading Unity…</p><pre id="result"></pre><canvas id="unity-canvas" width="960" height="720" tabindex="0"></canvas>
+<p>Paste a fresh ticket from the local host terminal. No ticket is stored. Expected: success after eight actions. Reset and repeat, then download each replay for independent verification.</p>
+<script type="module" src="/app.mjs"></script></body></html>

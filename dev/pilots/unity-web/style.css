@@ -1,0 +1,1 @@
+body { background:#151b23; color:#f2f5fa; font:17px system-ui; margin:24px auto; max-width:1100px; padding:0 16px; } button,input { font:inherit; padding:9px; margin:5px 3px; } button:disabled { opacity:.5; } canvas { display:block; max-width:100%; background:#151b23; } #status { font-weight:600; } pre { white-space:pre-wrap; }

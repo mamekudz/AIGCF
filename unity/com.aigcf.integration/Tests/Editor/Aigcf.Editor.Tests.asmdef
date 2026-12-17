@@ -1,0 +1,17 @@
+{
+    "name": "Aigcf.Editor.Tests",
+    "references": [
+        "Aigcf.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll",
+        "nunit.framework.dll"
+    ]
+}

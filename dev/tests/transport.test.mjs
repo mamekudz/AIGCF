@@ -358,3 +358,5 @@ test("stdio releases the bridge on stream failure", { timeout: 5000 }, async () 
     assert.equal(closed, true);
     assert.equal(output.listenerCount("error"), 0);
 });
+
+import "./browser-coupling.test.mjs";

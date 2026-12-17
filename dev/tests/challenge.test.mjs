@@ -337,3 +337,14 @@ test("fixed profiles and permission defaults fail closed", async (_test) => {
     const disabled = new Gate(registry);
     assert.throws(() => disabled.authorize("catalog", {}, undefined, disabled.epoch), /group_disabled/);
 });
+
+// The Node process interface is part of the shared runtime acceptance.
+import "./process-agent.test.mjs";
+
+import "./game-profile.test.mjs";
+
+import "./unity-package.test.mjs";
+import "./unity-replay.test.mjs";
+
+import "./unity-web-bridge.test.mjs";
+import "./unreal-package.test.mjs";

@@ -31,6 +31,26 @@ external contributions must be checked before relicensing or commercial reuse.
 Do not treat an absent license file as evidence of ownership. No third-party
 component is relicensed by the addition of the root LICENSE.
 
+## Unity integration
+
+The separate Unity package declares `com.unity.nuget.newtonsoft-json` 3.2.1
+and Unity's built-in IMGUI module as UPM dependencies. Their binaries are
+resolved by Unity Package Manager, not copied into AIGCF's source or npm
+package. Preserve the installed packages' LICENSE.md and Third Party Notices.md
+when distributing a Unity player. The Newtonsoft package includes MIT-licensed
+Newtonsoft.Json and related Unity adaptations with their original notices.
+The engine and Unity Test Framework retain their own license terms; AIGCF's
+license grants no Unity license. Test Framework 1.1.33 is used only by the
+dedicated conformance project.
+
+## Unreal Engine integration
+
+The separate AIGCF source plugin builds against the user's Unreal Engine
+installation, including its WebSockets and JSON modules and editor tools.
+No Unreal Engine source, binaries or generated sample assets are distributed
+in this checkout or the npm package. AIGCF grants no Unreal Engine license.
+The engine and its bundled third-party dependencies retain their own terms.
+
 ## Standalone Windows native service beta
 
 The optional installer bundles the unmodified Node.js 22.19.0 Windows x64 runtime. Its complete license and bundled dependency notices are in `licenses/node-v22.19.0.LICENSE` in the source repository and `runtime/LICENSE` inside the installed payload. Official origin and checksums are recorded in `dev/native-runtime.json`. Node.js is not included in the Chrome extension ZIP.

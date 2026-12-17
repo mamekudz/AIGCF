@@ -52,3 +52,25 @@ Lokale Arbeitsdaten dürfen npm-Links enthalten. Die Prüfung eines nebenwirkung
 ## Eingabezustand und Replays, 17.12.2026
 
 Begrenzung muss pro Simulationstick vor der Physik wirken und ihren Zustand über API-Stapel erhalten. Angeforderte und tatsächlich angewandte Eingaben unterscheiden; native angewandte Replays nicht doppelt filtern. Profil und Parameter gehören zur Replayidentität. Optionaler Eingabezustand in Beobachtungen benötigt auch einen optionalen Vertragsparameter: sonst akzeptiert der Treiber die Beobachtung, aber das Transport-Gate lehnt sie ab. Nachweis: Oxyd solo-clock.test.mjs und die gemeinsamen Challenge-/Eingabetests. Systemaktionen wie Pause/Fortsetzen dürfen nicht durch Gameplay-Tastenintervalle blockiert werden.
+
+## Schema- und Kopplungsabnahme, 17.12.2026
+
+Konformität muss dieselben Daten über native und echte Browserwege prüfen. Reine WebSocket-Tests mit manuell gesetztem Origin ersetzen keine Browserprüfung. Tickets vor Prozessstart verbrauchen, Verbindungen vor dem Warten auf Prozessende widerrufen und Antworten nach Widerruf verwerfen. Ein Reset bestätigt eine neue Episode, setzt aber nicht heimlich die Engine zurück. Nachweis: game-profile.test.mjs und browser-coupling.test.mjs in 0.23.0.
+
+Der Read-only-Gulp-Importtest vergleicht den Dateibaum. Parallel neu angelegte Diagnose-/Referenzlogs können ihn trotz nebenwirkungsfreiem Import scheitern lassen. Gesamtabnahme ohne unabhängige parallele Dateierzeugung ausführen; den Snapshot nicht abschwächen. Erster 0.23.0-Gesamtlauf scheiterte daran, der abschließende Lauf bestand mit 132 Tests und einem erklärten Installer-Skip.
+
+## Unity-Paketabnahme (17.12.2026)
+
+UPM-Newtonsoft wird als vorkompilierte Newtonsoft.Json.dll referenziert, nicht über einen erfundenen Unity.Newtonsoft.Json-Assemblynamen. Native Socketaufgaben greifen nicht direkt auf Szenenobjekte zu; Komponenten prüfen den Hauptthread und verwerfen alte Antworten anhand der Verbindungsgeneration. Engine-Abnahme braucht tatsächlich importierte Szene, passende Testassemblies, aktivierte testables, frische XML-Berichte und tatsächlichen Python-Host. Portable JSON-Prüfungen oder Editor-Quellcode allein belegen keinen Player-/Web-Build.
+
+## Grafische Unity-Abnahme (17.12.2026, bestätigt)
+
+Quelle: 0.25.0, tatsächliche Windows-Editor-/Player-Bedienung. Headless-Erfolg verdeckte zunächst zu kleine, kontrastarme IMGUI-Beschriftung. Komponentenlokale Schrift-/Kontrastanpassung und erneuter sichtbarer Lauf behoben dies. Vier reale JSON-Exporte gegen die unabhängige JavaScript-Referenz prüfen; ein reiner C#-Selbstvergleich genügt dafür nicht. Inspector-Verzögerung nur zur Sichtprüfung verändern und beim Ende des Play Mode auf den gespeicherten Standard zurückfallen lassen. Allgemeine Tests erst nach Schließen des Editors ausführen, da dessen Library-Schreibvorgänge sonst die projektweite Nur-Lese-Importprüfung stören.
+
+## Unity-Web-Abnahme (17.12.2026, bestätigt)
+
+Ein vorhandener WebGLSupport-Ordner beweist keine vollständige Installation. Hier fehlten neben Editor-Erweiterung auch Modulregistrierung und Buildprogramme; die richtige vom Hub verwaltete Installation und vollständiges Modul lösten den Blocker. Keine Einzel-DLL als ausreichenden Reparaturnachweis behandeln. Native Timerthreads im Web durch Browser-Timer beziehungsweise Unity-Framefortsetzung ersetzen. HTML-Steuerung erst nach createUnityInstance bereitstellen; frühe Szenenereignisse sind noch kein bedienbarer Loaderabschluss. Ein verweigertes WebSocket-Upgrade erzeugt in Playwright einen Socketfehler und anschließend Close; negative Tests müssen den tatsächlichen geschlossenen Kanal und gesperrte Steuerung prüfen, statt einen erfundenen C#-Fehlertext vorauszusetzen. Screenshot zusätzlich zur numerischen Abnahme: fehlendes Glyph im Web-Font durch ASCII-Agentenmarkierung beheben.
+
+## Unreal 5.8.4 (17.12.2026, bestätigt)
+
+Quelle: UE `LwsWebSocket.cpp`, `Actor.cpp`, `GameInstance.cpp` und erneute Commandlet-Abnahme 0.27.0. LWS setzt die Origin selbst; ohne zusätzlichen Header gelingt die Kopplung am unveränderten Host. `TryGetNumberField` allein prüft den JSON-Typ nicht. Im Commandlet ohne `BeginPlay` belegt vorhandener Blueprint-Bytecode keine Ausführung: `FEditorScriptExecutionGuard` nur um `ProcessEvent` legen und den Zustandswechsel prüfen. Zum Abbruchtest die tatsächliche Python-Antwort vor Verarbeitung der Game-Thread-Aufgabe abfangen. Welt vor `Shutdown` merken und auch bei Fehlern zerstören. Das exportierte Plattformfeld lautet `WindowsEditor`. Beim Neubau nur die beiden generierten Assets im markierten Projekt ersetzen, damit keine alten Pakete in den neuen Test eingehen.

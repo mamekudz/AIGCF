@@ -1,6 +1,57 @@
 [
     {
         "main": 0,
+        "minor": 27,
+        "revision": 0,
+        "info": [
+            "Add the Unreal C++ and Blueprint grid integration with the shared Python bot and independent replay verification.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 18:51"
+    },
+    {
+        "main": 0,
+        "minor": 26,
+        "revision": 0,
+        "info": [
+            "Add the Unity WebGL bridge with authenticated browser coupling and verified grid replay downloads.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 25,
+        "revision": 0,
+        "info": [
+            "Add the Windows Unity player build and verified grid replay export.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 24,
+        "revision": 0,
+        "info": [
+            "Add the Unity C# package and shared Python grid conformance scene.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 23,
+        "revision": 0,
+        "info": [
+            "Add versioned game profiles, capability negotiation, seed policies and a shared vector-grid conformance task for future engine integrations.<context=\"release note\"/>",
+            "Add explicit local browser pairing with origin-bound single-use grants, registered agents, episode isolation and revocation.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 22,
+        "revision": 0,
+        "info": [
+            "Add a local, versioned external-agent process interface with bounded frames, correlated episodes, timeouts and owned-process shutdown.<context=\"release note\"/>",
+            "Verify the existing Python Bolo policy through the process interface with repeated runs and replay checks.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
         "minor": 21,
         "revision": 0,
         "info": [

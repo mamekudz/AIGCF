@@ -65,3 +65,27 @@ Bestehende euklidische Grenze für zweidimensionalen Betrag und Änderung beibeh
 ## D15 – Oxyd-Profil 2 und Veröffentlichung (17.12.2026)
 
 Ausdrücklicher Nutzerauftrag: bisheriges strongly_limited wird natürlicher Oxyd-Standard, übrige Presets relativ dazu staffeln; vorhandene Replays erhalten; veröffentlichen und NAS sichern. Umsetzung ausschließlich spielbezogen, gemeinsame AIGCF-Multiplikatoren unverändert. Historische Spielprofile und gepinnter Prüflauf bleiben getrennt. Bestehende Lösungsnachweise ausdrücklich Profil 1 zugeordnet; reduzierte Kraft ist keine Garantie gleicher Botleistung.
+
+## D16 – Technische Schnittstellen nach Bot-Abnahme (17.12.2026)
+
+Quelle: Nutzerauftrag und Präzisierung in diesem Arbeitsschritt. Weiterarbeit bedeutet die technische Roadmap, nicht vorrangig Community-Vorlagen. Implementiert: lokaler versionierter Prozesskanal mit vorhandener Gate-/Adaptersemantik, keine zweite Spieluhr oder Sitzungsverwaltung. Neues Prozessprotokoll unabhängig von Replay 0.2.0. Vollständige Spielprofil-/Fähigkeitsaushandlung, Browserkopplung, Remote und Enginepakete bleiben getrennte nächste Abnahmen. Keine erneute Veröffentlichung aus der historischen Freigabe abgeleitet.
+
+## D17 – Versionierte Profile und gesonderte Browserfreigabe (17.12.2026)
+
+Quelle: Nutzerauftrag, gemeinsame Spielprofil-/Fähigkeitsschemas und anschließend authentifizierte Browserkopplung als Grundlage für Unity/Unreal umzusetzen. Implementiert: aigcf-game/1 getrennt vom unveränderten alten 0.2.0-Vertrag; shared Schema-Validator, JSON-Ausgaben und Rasterkonformität. Neue Browserfreigabe nur per lokaler Host-API, Bindung an Origin/Agent/Profil, Tickets einmalig und widerrufbar. Alter Loopback-Dienst bleibt browsergesperrt. Kein Programmstart durch frei gewählte Seitenparameter, kein automatisches Wiederverbinden. Diese direkte lokale Verbindung ergänzt die bestehende Native-Messaging-Beta. Echte Engine-/HTTPS-/Plattformabnahmen und Remote bleiben offen.
+
+## D18 — Unity verwendet den vorhandenen lokalen Host (17.12.2026, implementiert)
+
+Die erste C#-Bindung spricht aigcf-browser/1 über native ClientWebSocket mit lokal erteiltem Ticket. Damit bleiben Agentenregister, Fristen, Prozessaufsicht und derselbe Python-Bot beim vorhandenen Node-Host. Kein zweiter Supervisor in C#. Unity hält nur Szene/Schritte und verwirft veraltete Antworten. Zunächst exakter Profilvergleich für seedlose Host-Schritte, statt ungeprüfte allgemeine C#-Schema-/Replayunterstützung zu behaupten. UPM-Paket getrennt vom npm-Paket; JSON-Konformität und Lizenzen aus gemeinsamen Quellen. Quelle: unity/com.aigcf.integration und tatsächliche 2022.3.13f1-Engineprüfungen.
+
+## D19 — Unity-GUI und Player separat nachweisen (17.12.2026, implementiert/abgenommen)
+
+Quelle: Nutzerauftrag und vier tatsächliche GUI-Läufe unter Unity 2022.3.13f1/Windows, Entwicklungsstand 0.25.0. Editor-Tests ersetzen weder sichtbare Bedienung noch Standalone-Abnahme. Eigener Windows-x64-Mono-Build aus markiertem Testprojekt; derselbe Python-Bot und Profilvertrag bleiben unverändert. Exportiertes Raster-Diagnosejournal wird zusätzlich mit der unabhängigen JavaScript-Referenz rekonstruiert. Keine neue offizielle Replayversion oder implizite Plattformzusage; Web, IL2CPP und weitere Betriebssysteme brauchen eigene Nachweise. Lokale Rohbelege bleiben außerhalb der öffentlichen Freigabeliste.
+
+## D20 — Unity-Web transportiert denselben C#-Vertrag (17.12.2026, implementiert)
+
+Quelle: Web-Brücken-Auftrag, Unity 2022.3.13f1 und tatsächliche Edge/WASM-Abnahme. BrowserSocket/jslib übernimmt nur Browser-I/O, Timer und Download; CouplingConnection und GridWorld bleiben gemeinsame Prüfer/Regeln. Keine zweite Spielimplementierung oder Python-Kopie im Web. Tatsächliche Browser-Origin und vorhandene Tickets, kein nativer Origin-Header im Browser. Rasterdownload wird unabhängig in JavaScript rekonstruiert. Lokaler Server exportiert nur ausdrückliche Dateiauswahl und weist veraltete Quell-Fingerabdrücke zurück. Native IL2CPP-, HTTPS-, andere Browser-/OS-Abnahmen folgen separat; alter 0.2.0-Vertrag bleibt unverändert.
+
+## D21 — Unreal als separates Quellplugin (17.12.2026, umgesetzt)
+
+Quelle: [Unreal-Abnahme 0.27.0](../../dev/docs/unreal.de-DE.src.md) und `dev/tools/grid-host.mjs`. Unity und Unreal verwenden denselben lokalen Host und Python-Prozessvertrag. Unreal hält pro GameInstance eine Sitzung und bindet sie an die konkrete Welt. Zwei Commandlet-Prozesse trennen Asset-Erzeugung und Prüfung der tatsächlich gespeicherten Map. Die Entwicklungsfreigabe erlaubt im Unreal-Modulordner `Private` ausschließlich die sieben benannten C++-Implementierungen; interne Unterlagen und generierte Assets bleiben ausgeschlossen. Enginepakete gehören nicht ins npm-Archiv.

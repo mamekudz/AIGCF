@@ -6,6 +6,10 @@ Stand: 17.12.2026, Bestandsbasis `7d2c2ac` (AIGCF 0.18.0). Status: **verbindlich
 
 Fortschreibung 17.12.2026, Entwicklungsstand 0.19.0: Der lokale Python-/Bolo-Referenzlauf aus T1.2/T1.3 ist jetzt implementiert und geprüft, siehe [Schnellstart](../../dev/docs/bolo-quickstart.en-US.md). Er benutzt vorhandenen Loopback-REST, zwei frische Spielsitzungen und den vorhandenen Replayprüfer. Dies implementiert weder den allgemeinen Prozessagenten noch den neuen Protokollentwurf. Die folgende Bestandsmatrix bleibt die Ausgangserhebung von 0.18.0.
 
+Fortschreibung 17.12.2026, Entwicklungsstand 0.22.0: T0.4/T2.1-Prozesskanal lokal umgesetzt; T2.3 mit Python-/Bolo-Doppellauf geprüft. Gemeinsame maschinenlesbare Prozesshüllen, Session-/Episodenbindung und Prozesslebenszyklus stehen in der [Fachquelle](../../dev/docs/process-agent.de-DE.src.md). Das ersetzt weder erweiterte Spielprofilschemas aus T0.3 noch Browserkopplung, Remote-Grenze oder Drei-Plattform-Abnahme. Die folgende Matrix bleibt historische Ausgangserhebung.
+
+Fortschreibung 17.12.2026, 0.23.0: gemeinsame [Spielprofil-/Fähigkeitsschemas](../../dev/docs/game-profiles.de-DE.src.md) und [authentifizierte lokale Browserkopplung](../../dev/docs/browser-coupling.de-DE.src.md) sind implementiert. Native und Chromium-Python-Rasterreferenz bestehen denselben achtstufigen Konformitätsfall. Die folgende Matrix beschreibt weiterhin den historischen Bestand 0.18.0; neuere Teilabnahmen stehen in der Roadmap. Remote, HTTPS-Web-Builds und echte Unity/Unreal-/Drei-Plattform-Abnahme bleiben offen.
+
 „Vorhanden“ bezeichnet eingesehenen Code, keinen neu ausgeführten Plattformtest. Historische Abnahmen und heutige Prüfungen sind in der Übergabe getrennt. Bestehende Funktionen erweitern und wiederverwenden, nicht parallel neu entwickeln.
 
 | Bereich | Tatsächlicher Stand | Verbindliches Ausbauziel / Lücke |
@@ -90,11 +94,11 @@ Unreal: installierbares Plugin mit C++-API, Blueprint-Knoten, Actor Components f
 
 Ein vorgesehener interner Anwendungsfall wird ausschließlich im privaten Konzept gepflegt. Kein Zugriff auf dessen Quellen ist Voraussetzung: Zuerst eigenständige Beispiele bauen, keine fremden Spielquellen voraussetzen oder ändern.
 
-### Gemeinsame Referenzaufgabe (geplant)
+### Gemeinsame Referenzaufgabe (ab 0.23.0 lokal; Unity ab 0.24.0, Unreal ab 0.27.0)
 
 Eine kleine diskrete Rasteraufgabe ohne Enginephysik: Ein Agent bewegt einen Marker auf einem 5×5-Feld von (0,0) nach (4,4). Beobachtung: Position, Ziel, Feldgrenzen, Episode und Schritt. Aktion: stillstehen oder ein Feld in vier Richtungen; Randbewegung bleibt am Rand. Erfolg beim Ziel, Abbruch nach 40 Schritten; Ergebnis enthält Erfolg und Schrittzahl. Optionaler Seed variiert später Starts, der feste Basisfall braucht keine vorgetäuschte Zufälligkeit. Darstellung gehört nur zur Szene.
 
-Ein externer Python-Referenzbot bewegt zuerst entlang der ersten, dann der zweiten Achse und erreicht im Basisfall nach acht angewendeten Aktionen das Ziel. Unity und Unreal normalisieren ihre Koordinaten im Adapter. Derselbe Bot und dasselbe versionierte Aufgabenprofil müssen unverändert funktionieren; nur Adapter und Verbindungskonfiguration unterscheiden sich. Der konkrete Profilname und maschinenlesbare Schemas werden vor Phase 4 eingefroren. Das Profil ist wegen der Vektorbeobachtung keine bereits gültige 0.2.0-Sitzung.
+Ein externer Python-Referenzbot bewegt zuerst entlang der ersten, dann der zweiten Achse und erreicht im Basisfall nach acht angewendeten Aktionen das Ziel. Unity und Unreal normalisieren ihre Koordinaten im Adapter. Derselbe Bot und dasselbe versionierte Aufgabenprofil müssen unverändert funktionieren; nur Adapter und Verbindungskonfiguration unterscheiden sich. Profilname grid-navigation/1 und maschinenlesbare Schemas samt Konformitätsvektor sind ab 0.23.0 vorhanden. Das Profil ist wegen der Vektorbeobachtung keine bereits gültige 0.2.0-Sitzung.
 
 Konformitätsfälle: identische acht Aktionen und Ergebnisse im kontrollierten Modus; Randaktion; Reset nur bei angebotener Fähigkeit; veraltete Aktion nach Reset; fehlende Pflichtfähigkeit; falsche Version; Abbruch/Stoppen; Prozessverlust; zwei parallele Sitzungen. Live-Modus prüft Fristen und Steuerbarkeit separat und verspricht keine identischen Tickfolgen. Ein erfolgreicher Vergleich dieser diskreten Aufgabe beweist keinen Determinismus beliebiger Enginephysik.
 
@@ -103,3 +107,11 @@ Konformitätsfälle: identische acht Aktionen und Ergebnisse im kontrollierten M
 Jedes Profil weist separat aus: echtzeitfähig, kontrolliert schrittweise, ohne Darstellung, reproduzierbar innerhalb einer definierten Umgebung und plattformübergreifend reproduzierbar **nur bei Nachweis**. Engineversion, Physikmodus, Zeitschritt, Zufall, Plattform, Adapter und Schema gehören zum Nachweis. Replay kann je nach Profil exakt verifiziert, mit deklarierter Toleranz verglichen oder nur als Aufzeichnung ausgewertet werden. Fehlende Verifizierbarkeit ist kein erfolgreicher exakter Replaytest.
 
 Trainingsdaten enthalten Herkunft, Version, Freigabe, Transformationen und tatsächliche Beobachtungs-/Aktionspaare. Replay, Datensatz und Modell getrennt versionieren. Ganze Episoden vorab in Training, Validierung und Test trennen; Modell auf Validierung einfrieren, Testdaten nicht zur Auswahl verwenden. Browser- und externe Inferenz mit gleichem Modell, Schema und Fällen auf Aktionsabweichung, Ergebnis, Latenz und Abbrüche vergleichen. Historische Bolo-Ergebnisse wiederverwenden, nicht als universelle Qualität oder neue Messung ausgeben.
+
+## Lokaler Unity-Stand 0.24.0
+
+Die oben genannte Planung erhält eine erste Implementierung: UPM/C#-Paket, profilgebundene native Kopplung an den vorhandenen Host, Raster-Beispielszene, unveränderter Python-Bot und gemeinsame positive/negative Konformitätsvektoren. Editor 2022.3.13f1 auf Windows tatsächlich kompiliert und in Edit-/Play-Mode geprüft. Ab 0.25.0 sind grafische Bedienung und Windows-x64-Mono-Player mit vier unabhängig verifizierten Diagnosejournalen abgenommen. 0.26.0 ergänzt eine echte lokale HTTP-WebGL-/IL2CPP-Abnahme in Edge mit demselben Python-Bot und unabhängig geprüften Replaydownloads. T4 bleibt für HTTPS, natives IL2CPP, weitere Plattformen, Live und offizielle Replaydienste teilweise offen. Details und reproduzierbare Befehle in der [Unity-Fachquelle](../../dev/docs/unity.de-DE.src.md).
+
+## Unreal-Teilabnahme 0.27.0 (17.12.2026)
+
+Das [Unreal-Plugin](../../dev/docs/unreal.de-DE.src.md) realisiert den geplanten GameInstance-Ansatz mit C++ und Blueprint. UE 5.8.4 unter Windows x64 führte zwei Rasterläufe mit kompiliertem Graphen, demselben Host und unverändertem Bot aus. Weltwechsel und getrennte Sitzungen wurden in Testwelten geprüft. Beide Diagnosejournale stimmen fachlich mit den gespeicherten Unity-Web-Läufen überein. Kein Nachweis für Grafik, PIE-Mehrfensterbetrieb, verpackte Spiele, weitere Plattformen oder Live-Modus.
