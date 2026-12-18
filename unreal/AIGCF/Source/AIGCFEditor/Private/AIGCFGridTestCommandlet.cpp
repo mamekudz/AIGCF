@@ -1,6 +1,7 @@
 #include "AIGCFGridTestCommandlet.h"
 #include "AIGCFGrid.h"
 #include "AIGCFGridExample.h"
+#include "AIGCFGridGameMode.h"
 #include "AIGCFGridComponent.h"
 #include "AIGCFGridSubsystem.h"
 #include "Engine/GameInstance.h"
@@ -20,6 +21,10 @@
 #include "Misc/Paths.h"
 #include "Containers/Ticker.h"
 #include "Async/TaskGraphInterfaces.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "Materials/Material.h"
+#include "Materials/MaterialExpressionVectorParameter.h"
+#include "GameFramework/WorldSettings.h"
 #include "Misc/ScopeExit.h"
 #include "UObject/Script.h"
 #include "IWebSocket.h"
@@ -87,14 +92,40 @@ namespace
         return blueprint;
     }
 
-    bool SaveExampleMap(UBlueprint* _blueprint)
+    UMaterial* CreateCellMaterial()
+    {
+        auto package = CreatePackage(TEXT("/Game/AIGCF/M_Cell"));
+        auto material = NewObject<UMaterial>(package, TEXT("M_Cell"), RF_Public | RF_Standalone);
+        material->SetShadingModel(MSM_Unlit);
+        auto color = NewObject<UMaterialExpressionVectorParameter>(material);
+        color->ParameterName = TEXT("Color");
+        color->DefaultValue = FLinearColor::White;
+        material->GetExpressionCollection().AddExpression(color);
+        if (auto editorOnly = material->GetEditorOnlyData())
+        {
+            editorOnly->EmissiveColor.Expression = color;
+            editorOnly->EmissiveColor.Mask = 1;
+            editorOnly->EmissiveColor.MaskR = editorOnly->EmissiveColor.MaskG = editorOnly->EmissiveColor.MaskB = 1;
+        }
+        material->PreEditChange(nullptr);
+        material->PostEditChange();
+        FAssetRegistryModule::AssetCreated(material);
+        FSavePackageArgs args;
+        args.TopLevelFlags = RF_Public | RF_Standalone;
+        const FString file = FPaths::ProjectContentDir() / TEXT("AIGCF/M_Cell.uasset");
+        return UPackage::SavePackage(package, material, *file, args) ? material : nullptr;
+    }
+
+    bool SaveExampleMap(UBlueprint* _blueprint, UMaterial* _material)
     {
         auto package = CreatePackage(TEXT("/Game/AIGCF/Grid"));
         auto world = UWorld::CreateWorld(EWorldType::Editor, false, TEXT("Grid"), package);
         ON_SCOPE_EXIT { world->DestroyWorld(false); };
         auto actor = world->SpawnActor<AAIGCFGridExample>(_blueprint->GeneratedClass);
-        if (!actor) return false;
+        if (!actor || !_material) return false;
         actor->ConnectFromEnvironment = true;
+        actor->GridMaterial = _material;
+        world->GetWorldSettings()->DefaultGameMode = AAIGCFGridGameMode::StaticClass();
         world->SetFlags(RF_Public | RF_Standalone);
         FSavePackageArgs args;
         args.TopLevelFlags = RF_Public | RF_Standalone;
@@ -128,7 +159,7 @@ int32 UAIGCFGridTestCommandlet::Main(const FString& _params)
     {
         auto blueprint = CreateExampleBlueprint();
         REQUIRE_GRID(blueprint && blueprint->Status == BS_UpToDate, "Blueprint compilation and asset save");
-        REQUIRE_GRID(SaveExampleMap(blueprint), "sample map save");
+        REQUIRE_GRID(SaveExampleMap(blueprint, CreateCellMaterial()), "sample map save");
         return 0;
     }
     REQUIRE_GRID(Vectors(), "shared vectors");

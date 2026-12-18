@@ -53,4 +53,4 @@ Unity 0.25.0 ergänzt den lokalen Windows-Player-Build, grafische Editor-/Player
 
 Unity-Web ab 0.26.0: [lokaler WebGL-Build, authentifizierte Browserkopplung und Replaydownload](../../dev/docs/unity-web.de-DE.src.md). Echtes WASM/IL2CPP unter Windows/Edge und lokalem HTTP geprüft; kein HTTPS-/Remote-Nachweis.
 
-Unreal ab 0.27.0: [englischer Schnellstart](../../unreal/AIGCF/README.md), [C++-Plugin, Blueprint und Replayprüfung](../../dev/docs/unreal.de-DE.src.md). Windows-Editor 5.8.4 mit NullRHI geprüft, keine grafische Abnahme.
+Unreal ab 0.27.0, sichtbar und verpackt ab 0.28.0: [englischer Schnellstart](../../unreal/AIGCF/README.md), [C++-Plugin, Blueprint und Replayprüfung](../../dev/docs/unreal.de-DE.src.md). Windows-Editor 5.8.4 kopflos, als Editor-Spiel und als Windows-Spiel geprüft. PIE-Mehrfensterbetrieb bleibt offen.

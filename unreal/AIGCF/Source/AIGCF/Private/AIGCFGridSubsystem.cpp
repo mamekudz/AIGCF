@@ -82,8 +82,8 @@ bool UAIGCFGridSubsystem::Connect(const FString& _url, const FString& _ticket)
             if (weak.IsValid() && weak->Generation == generation) weak->CloseSession(true, _alreadyClosed);
         });
     };
-    Socket->OnConnectionError().AddLambda([failure](const FString&) { failure(true); });
-    Socket->OnClosed().AddLambda([failure](int32, const FString&, bool) { failure(true); });
+    Socket->OnConnectionError().AddLambda([failure](const FString&) { UE_LOG(LogTemp, Display, TEXT("AIGCF connection error.")); failure(true); });
+    Socket->OnClosed().AddLambda([failure](int32, const FString&, bool) { UE_LOG(LogTemp, Display, TEXT("AIGCF connection closed.")); failure(true); });
     Socket->OnBinaryMessage().AddLambda([failure](const void*, SIZE_T, bool) { failure(false); });
     Socket->OnMessage().AddLambda([weak, generation](const FString& _text)
     {
@@ -179,7 +179,10 @@ void UAIGCFGridSubsystem::Receive(const FString& _text)
         }
         else { Fail(); return; }
     }
-    State = TEXT("ready"); Deadline = 0; OnChanged.Broadcast();
+    const bool paired = State == TEXT("pairing");
+    State = TEXT("ready"); Deadline = 0;
+    if (paired) UE_LOG(LogTemp, Display, TEXT("AIGCF session ready."));
+    OnChanged.Broadcast();
 }
 
 void UAIGCFGridSubsystem::Disconnect()
@@ -191,6 +194,7 @@ void UAIGCFGridSubsystem::CloseSession(bool _failed, bool _alreadyClosed)
 {
     check(IsInGameThread());
     ++Generation; Deadline = 0; State = _failed ? TEXT("failed") : TEXT("disconnected"); Episode.Empty();
+    if (_failed) UE_LOG(LogTemp, Display, TEXT("AIGCF session failed."));
     if (Socket)
     {
         Socket->OnConnected().Clear(); Socket->OnMessage().Clear(); Socket->OnBinaryMessage().Clear();

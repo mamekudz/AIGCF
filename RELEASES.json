@@ -1,6 +1,15 @@
 [
     {
         "main": 0,
+        "minor": 28,
+        "revision": 0,
+        "info": [
+            "Add the visible Unreal grid sample and packaged Windows game with rendered replay export.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 18:52"
+    },
+    {
+        "main": 0,
         "minor": 27,
         "revision": 0,
         "info": [
@@ -14,7 +23,8 @@
         "revision": 0,
         "info": [
             "Add the Unity WebGL bridge with authenticated browser coupling and verified grid replay downloads.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 15:20"
     },
     {
         "main": 0,
@@ -22,7 +32,8 @@
         "revision": 0,
         "info": [
             "Add the Windows Unity player build and verified grid replay export.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 15:19"
     },
     {
         "main": 0,
@@ -30,7 +41,8 @@
         "revision": 0,
         "info": [
             "Add the Unity C# package and shared Python grid conformance scene.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 15:18"
     },
     {
         "main": 0,
@@ -39,7 +51,8 @@
         "info": [
             "Add versioned game profiles, capability negotiation, seed policies and a shared vector-grid conformance task for future engine integrations.<context=\"release note\"/>",
             "Add explicit local browser pairing with origin-bound single-use grants, registered agents, episode isolation and revocation.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 15:17"
     },
     {
         "main": 0,
@@ -48,7 +61,8 @@
         "info": [
             "Add a local, versioned external-agent process interface with bounded frames, correlated episodes, timeouts and owned-process shutdown.<context=\"release note\"/>",
             "Verify the existing Python Bolo policy through the process interface with repeated runs and replay checks.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 15:16"
     },
     {
         "main": 0,
@@ -66,7 +80,8 @@
         "revision": 0,
         "info": [
             "Prepare reproducible separate AIGCF and Bolo tester packages with verified installation into a fresh workspace.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 10:25"
     },
     {
         "main": 0,
@@ -74,7 +89,8 @@
         "revision": 0,
         "info": [
             "Add a reproducible Bolo reference run with a Python practice bot, replay verification and an English quickstart.<context=\"release note\"/>"
-        ]
+        ],
+        "date": "2026-12-17 10:24"
     },
     {
         "main": 0,

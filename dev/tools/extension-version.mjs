@@ -18,13 +18,11 @@ export function CheckExtensionVersion(
         const index = tuple.findIndex((_number, _index) => _number !== previous[_index]);
         if (index < 0 || tuple[index] > previous[index]) throw new Error("extension_releases_not_descending");
         previous = tuple;
-        if (release.date !== undefined) {
-            const date = release.date;
-            const parsed = typeof date === "string" ? Date.parse(date.replace(" ", "T") + ":00Z") : NaN;
-            if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(date) || !Number.isFinite(parsed)
-                || new Date(parsed).toISOString().slice(0, 16).replace("T", " ") !== date) {
-                throw new Error("invalid_extension_release_date");
-            }
+        const date = release.date;
+        const parsed = typeof date === "string" ? Date.parse(date.replace(" ", "T") + ":00Z") : NaN;
+        if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(date) || !Number.isFinite(parsed)
+            || new Date(parsed).toISOString().slice(0, 16).replace("T", " ") !== date) {
+            throw new Error("invalid_extension_release_date");
         }
     }
     const latest = _releases[0];

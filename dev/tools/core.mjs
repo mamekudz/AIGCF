@@ -46,7 +46,7 @@ export function PublicFiles() {
     if (!Array.isArray(files) || new Set(files).size !== files.length) throw new Error('Invalid public file list.<context="build message"/>'.i18xTrans());
     for (const file of files) {
         // Unreal's Private directory holds module implementation units, not private documents.
-        const unrealSource = /^unreal\/AIGCF\/Source\/(?:AIGCF\/Private\/AIGCF(?:Module|Grid(?:Component|Example|Subsystem)?)|AIGCFEditor\/Private\/AIGCF(?:EditorModule|GridTestCommandlet))\.cpp$/.test(file);
+        const unrealSource = /^unreal\/AIGCF\/Source\/(?:AIGCF\/Private\/AIGCF(?:Module|Grid(?:Component|Example|GameMode|Subsystem)?)|AIGCFEditor\/Private\/AIGCF(?:EditorModule|GridTestCommandlet))\.cpp$/.test(file);
         if (typeof file !== "string" || (!/^[\w./-]+$/.test(file) && !/^unity\/com\.aigcf\.integration\/Samples~\/[\w./-]+$/.test(file)) || file.split("/").some((_part) => _part === "..") || path.isAbsolute(file)
             || (!unrealSource && /(?:^|\/)private(?:\/|$)/i.test(file))
             || /(?:^|\/)(?:node_modules|\.local|\.git|\.microgulp|dist|temp|backups|coverage|internal|server\.json)(?:\/|$)|\.env|\.local\.|\.(?:pem|key|pfx|log)$/i.test(file)) {

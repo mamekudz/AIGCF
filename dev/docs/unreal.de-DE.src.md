@@ -1,6 +1,6 @@
 # Unreal: Rasteraufgabe mit C++ und Blueprints
 
-Stand 0.27.0. Das [Quellplugin](../../unreal/AIGCF/README.md) bindet dieselbe Aufgabe `grid-navigation/1` wie [Unity](unity.de-DE.src.md) an den vorhandenen [Loopback-Host](browser-coupling.de-DE.src.md). Die Engine verwaltet die Welt, der Host startet den unveränderten [Python-Bot](../pilots/grid/bot.py). Kein Browser und keine Python-Installation innerhalb von Unreal erforderlich.
+Stand 0.28.0. Das [Quellplugin](../../unreal/AIGCF/README.md) bindet dieselbe Aufgabe `grid-navigation/1` wie [Unity](unity.de-DE.src.md) an den vorhandenen [Loopback-Host](browser-coupling.de-DE.src.md). Die Engine verwaltet die Welt, der Host startet den unveränderten [Python-Bot](../pilots/grid/bot.py). Kein Browser und keine Python-Installation innerhalb von Unreal erforderlich.
 
 ## Start unter Windows x64
 
@@ -17,7 +17,8 @@ npm run test:unreal
 `AIGCF_UNREAL` ist das Verzeichnis oberhalb von `Engine`, `AIGCF_PYTHON` der absolute Interpreterpfad. Die Werkzeuge schreiben nur in das markierte Beispielprojekt `.local/unreal-grid` und in lokale Protokolle bzw. Engine-Caches. Vor einem Neubau den Editor für dieses Projekt schließen. Generierte Projektquellen, Plugin-Kopie, `Content/AIGCF/BP_Grid.uasset` und `Grid.umap` werden neu erstellt; eigene Änderungen dort vorher separat sichern. Bei einer Sperre zuerst den zugehörigen Prozess prüfen.
 
 - `npm run unreal:build` baut `AIGCFGridEditor` (Development, Win64), kompiliert den Blueprint und speichert ihn mit der Map. Dafür wird noch kein Bot benötigt.
-- `npm run example:unreal` baut und startet die Map als Editor-Spiel (`-game`). Die Kamera blickt auf das Raster; Cyan markiert den Agenten, Grün das Ziel. Die Komponente fordert die Schritte automatisch an. Das Fenster schließen, um den Lauf zu beenden. Für eine neue Freigabe den Befehl erneut starten. Beim ersten kalten Start kann die 60-Sekunden-Frist des Tickets ablaufen.
+- `npm run example:unreal` baut und startet die Map als Editor-Spiel (`-game`). Die Kamera blickt auf das Raster; Cyan markiert den Agenten, Grün das Ziel. Die Kopplung beginnt erst, wenn die Spielschleife läuft. Das Fenster schließen, um den Lauf zu beenden. Für eine neue Freigabe den Befehl erneut starten.
+- `npm run test:unreal-visual` lässt dasselbe Editor-Spiel zwei Episoden laufen, speichert ein gerendertes Bild und beide Journale und prüft sie unabhängig. `npm run unreal:build-player` erzeugt das Windows-Spiel unter `.local/unreal-player`. `npm run test:unreal-player` baut es und wiederholt die sichtbare Prüfung mit der eigenständigen Programmdatei.
 - Zum Untersuchen `.local/unreal-grid/AIGCFGrid.uproject` öffnen. Im Inhaltsbrowser `AIGCF/BP_Grid` → `RequestBotStep` zeigt den kompilierten Aufruf von `Step` auf `Session`. Ein direkt geöffneter Editor besitzt kein Ticket. Keine Zugangsdaten im Blueprint speichern.
 
 ## Vertrag und Lebenszyklus
@@ -30,7 +31,9 @@ npm run test:unreal
 
 ## Prüfungen und Nachweise
 
-`npm run test:challenge` prüft die portablen Paket- und Manipulationsfälle ohne Unreal. `npm run test:unreal` baut zusätzlich das Plugin und erzeugt die Assets im ersten Commandlet. Ein zweiter Prozess lädt die gespeicherte Map samt Blueprint und Kamera, erzeugt einen Actor dieser Klasse in einer Testwelt und ruft den kompilierten Graphen pro Schritt auf. Er prüft die gemeinsamen Vektoren, zwei Python-Episoden mit bestätigtem Reset, konkurrierende Aufrufe, Abbruch mit bereits eingetroffener Antwort, Ticketwiederverwendung, fehlerhafte Gegenstellen, zwei GameInstances und einen Weltwechsel. Beide Prozesse verwenden NullRHI. Das ist keine grafische Bedienprüfung und kein Nachweis für mehrere PIE-Fenster.
+`npm run test:challenge` prüft die portablen Paket- und Manipulationsfälle ohne Unreal. `npm run test:unreal` baut zusätzlich das Plugin und erzeugt die Assets im ersten Commandlet. Ein zweiter Prozess lädt die gespeicherte Map samt Blueprint und Kamera, erzeugt einen Actor dieser Klasse in einer Testwelt und ruft den kompilierten Graphen pro Schritt auf. Er prüft die gemeinsamen Vektoren, zwei Python-Episoden mit bestätigtem Reset, konkurrierende Aufrufe, Abbruch mit bereits eingetroffener Antwort, Ticketwiederverwendung, fehlerhafte Gegenstellen, zwei GameInstances und einen Weltwechsel. Beide Prozesse verwenden NullRHI. Das ist kein Nachweis für mehrere PIE-Fenster.
+
+`npm run test:unreal-visual` und `npm run test:unreal-player` starten dagegen ein sichtbares Fenster, warten auf zwei abgeschlossene Episoden und prüfen das gespeicherte Bild auf das grüne Ziel und den cyanen Agenten. Der Editorlauf schreibt die Plattform `WindowsEditor`, das verpackte Spiel `Windows`. Profil, Aktionen, Beobachtung und Ergebnis bleiben vergleichbar; die Journale sind wegen der Plattformangabe nicht bytegleich. Belege liegen unter `.local/unreal-evidence/editor` und `.local/unreal-evidence/player`. Das verpackte Spiel und seine Shader gehören nicht zum öffentlichen Export.
 
 Lokale Belege: `.local/unreal-generate.log`, `.local/unreal-engine.log` sowie `Saved/AIGCF/` im Beispielprojekt. `engine-tests.json` dokumentiert die Engineprüfung. Erst nach erfolgreicher Rekonstruktion beider Läufe mit `GridReference` sowie Vergleich mit der gemeinsamen Aktionsfolge entsteht der vollständige Bericht `verification.json` mit SHA-256 für Bot und Journale. Einzeln erneut prüfen:
 
@@ -41,6 +44,8 @@ npm run replay:unreal -- .local/unreal-grid/Saved/AIGCF/run-2.json
 
 `aigcf-unreal-grid-diagnostic/1` enthält Engine, Plattform, Profil, Aktionen, Endbeobachtung und beide Ergebnisse. Die Prüfung bestätigt Konsistenz, keine Herkunft oder kryptografische Echtheit. Kein offizielles Challenge-Replay: Die Vektorbeobachtung und das seedlose Profil ändern den Vertrag 0.2.0 nicht. Engine-Metadaten unterscheiden sich von Unity; verglichen werden Profil, Aktionen, Beobachtung und Ergebnis.
 
-`examples/grid.mjs` bleibt die Pflegequelle. Der Build übernimmt JSON und Rechtehinweise bytegleich ins Plugin. Die öffentliche Freigabeliste enthält Pluginquellen und Generator, keine erzeugten Unreal-Assets, Binärdateien oder Rohbelege. Das npm-Laufzeitpaket enthält kein Enginepaket. Weitere Engineversionen, macOS, Linux, verpackte Spiele, Live-Betrieb, Remote und offizielle Replaydienste sind nicht abgenommen.
+`examples/grid.mjs` bleibt die Pflegequelle. Der Build übernimmt JSON und Rechtehinweise bytegleich ins Plugin. Die öffentliche Freigabeliste enthält Pluginquellen und Generator, keine erzeugten Unreal-Assets, Binärdateien oder Rohbelege. Das npm-Laufzeitpaket enthält kein Enginepaket. Weitere Engineversionen, macOS, Linux, PIE-Mehrfensterbetrieb, Live-Betrieb, Remote und offizielle Replaydienste sind nicht abgenommen.
 
-Abnahme am 17.12.2026: UE 5.8.4, Windows x64, MSVC 14.44 und Python 3.12. Beide Commandlets ohne Fehler oder Warnungen. Die zwei bytegleichen Journale erreichten `[4,4]` nach je acht Schritten. Bot-Hash, Profil, Aktionen, Beobachtung und Ergebnisse stimmen mit den gespeicherten Unity-Web-Nachweisen von 0.26.0 überein. Kein neuer Unity-Web-Build und keine Sichtprüfung.
+Abnahme am 17.12.2026: UE 5.8.4, Windows x64, MSVC 14.44 und Python 3.12. Beide Commandlets ohne Fehler oder Warnungen. Die zwei bytegleichen Journale erreichten `[4,4]` nach je acht Schritten. Bot-Hash, Profil, Aktionen, Beobachtung und Ergebnisse stimmen mit den gespeicherten Unity-Web-Nachweisen von 0.26.0 überein. Kein neuer Unity-Web-Build.
+
+Abnahme am 18.12.2026: derselbe Editor und dasselbe verpackte Windows-Spiel, jeweils zwei Episoden mit dem unveränderten Python-Bot. Beide gerenderten Bilder zeigen das 5×5-Raster und den cyanen Agenten auf dem grünen Zielfeld. Die Journale wurden unabhängig rekonstruiert. Ein Editorfenster mit mehreren PIE-Instanzen wurde nicht geprüft.

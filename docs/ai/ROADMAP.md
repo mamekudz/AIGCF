@@ -62,11 +62,11 @@ Abhängigkeiten: T0-Profilkonformität, T2-Agent, benötigte SDK-Bindungen aus T
 
 ## T5 – Offizielle Unreal-Integration
 
-Status 17.12.2026: Erste [Unreal-Bindung 0.27.0](../../dev/docs/unreal.de-DE.src.md) im Windows-x64-Editor 5.8.4 mit NullRHI abgenommen. [Englischer Einstieg](../../unreal/AIGCF/README.md).
+Status 18.12.2026: [Unreal-Bindung](../../dev/docs/unreal.de-DE.src.md) im Windows-x64-Editor 5.8.4. 0.27.0 kopflos mit NullRHI, 0.28.0 zusätzlich als sichtbares Editor-Spiel und verpacktes Windows-Spiel. [Englischer Einstieg](../../unreal/AIGCF/README.md).
 
 - T5.1 — umgesetzt: UE 5.8, Runtime-/Editor-Module, C++-API, Actor Component, GameInstance-Subsystem und kompilierter Blueprint-Aufruf. Beispielprojekt und Map werden lokal erzeugt und neu geladen.
 - T5.2 — erste Abnahme: gemeinsamer Python-Bot und `grid-navigation/1`, zweimal acht Schritte, Reset, parallele Instanzen, Weltwechsel, späte Antwort und zehn negative Kopplungsfälle. Beide Journale unabhängig rekonstruiert und mit vorhandenen Unity-Web-Journalen fachlich verglichen.
-- T5.3 — teilweise umgesetzt: Schritte ohne Darstellung, Diagnoseexport und Anleitung vorhanden. Grafische Editor-/PIE-Prüfung, verpacktes Spiel, Live-Betrieb, offizielle Replaydienste und weitere Plattformen bleiben offen.
+- T5.3 — teilweise umgesetzt: sichtbares Editor-Spiel und verpacktes Windows-Spiel mit gerendertem Bild und Diagnoseexport abgenommen. PIE-Mehrfensterbetrieb, Live-Betrieb, offizielle Replaydienste und weitere Plattformen bleiben offen.
 
 Abhängigkeiten: T4-Aufgabenprofil und Referenzbot, T2-Verbindung, Engine-/Buildzugang. Abnahme: derselbe externe Bot steuert Unity und Unreal unverändert ohne Engineabfragen in der KI; nur Adapter und Verbindungskonfiguration wechseln. Ergebnis-/Replayvergleich und Reproduzierbarkeitsgrenzen dokumentieren. Community: C4 Unreal-Vorstellung mit vergleichbarem Beispiel.
 
@@ -101,6 +101,6 @@ Am 17.12.2026 in 0.21.0 lokal umgesetzt: gemeinsame Begrenzungsbausteine und Pre
 
 ## Nächster konkret umsetzbarer Schritt
 
-T2.4: denselben nativen und Browser-Rasterlauf auf echten macOS-ARM64- und Linux-x64-Umgebungen abnehmen; Paketinstallation, Prozesslebenszyklus und Browserzugriff auf Loopback getrennt prüfen. T4: HTTPS-/Browsermatrix und natives IL2CPP bleiben gesonderte Aufgaben. T5: sichtbare Unreal-Beispielmap und verpacktes Spiel gesondert abnehmen. Geplante Modi/Plattformen nicht als abgenommen bezeichnen.
+T2.4: denselben nativen und Browser-Rasterlauf auf echten macOS-ARM64- und Linux-x64-Umgebungen abnehmen; Paketinstallation, Prozesslebenszyklus und Browserzugriff auf Loopback getrennt prüfen. T4: HTTPS-/Browsermatrix und natives IL2CPP bleiben gesonderte Aufgaben. T5: PIE-Mehrfensterbetrieb, Live-Modus und weitere Unreal-Plattformen bleiben offen. Geplante Modi/Plattformen nicht als abgenommen bezeichnen.
 
 HTTPS-Web-Builds, allgemeine Teilnehmer-/Ergebnis-/Replaydienste für neue Profile und Remote bleiben gesonderte Abnahmen. C2-Unterlagen bleiben vorbereitet; externe Kontakte und Veröffentlichung benötigen weiterhin den jeweiligen Auftrag.

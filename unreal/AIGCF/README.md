@@ -39,10 +39,16 @@ These are local diagnostic journals, not official challenge replays.
 ## See the sample
 
 Run `npm run example:unreal` to launch the editor in game mode. Watch the cyan
-cell move toward the green target. Close the window to stop the host. The
-one-time ticket is passed to the child process, never saved in the map. If a
-cold startup takes longer than 60 seconds, close the window and run the command
-again for a fresh ticket.
+agent move onto the green target. Close the window to stop the host. The
+one-time ticket is passed to the child process, never saved in the map. The
+sample connects after the game loop is running.
+
+`npm run test:unreal-visual` checks that rendered editor run: two episodes, a
+saved image and independently verified journals. `npm run unreal:build-player`
+creates the standalone Windows game in `.local/unreal-player`.
+`npm run test:unreal-player` builds it and repeats the visible check. The
+packaged journal records platform `Windows`; the editor journal records
+`WindowsEditor`.
 
 To inspect the Blueprint, open `.local/unreal-grid/AIGCFGrid.uproject` and
 choose **Content → AIGCF → BP_Grid → RequestBotStep**. The graph calls `Step`
@@ -66,5 +72,7 @@ project as disposable: the tools replace its plugin copy, map and Blueprint.
 
 This pilot supports the local, seedless `grid-navigation/1` step profile only.
 If a test fails, check `.local/unreal-generate.log` and `.local/unreal-engine.log`.
-The headless test does not certify rendering, packaged games or other platforms.
+The headless test does not certify rendering. The visible editor and packaged
+Windows checks do not certify in-editor multi-window PIE, live mode or other
+platforms.
 See the [German integration guide](../../dev/docs/unreal.de-DE.src.md).

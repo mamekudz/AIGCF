@@ -66,7 +66,7 @@ Programmtexte mit englischer Quellsprache sind von der deutsch gepflegten Dokume
 
 - Zentrale Pflegequelle für das Framework und den lokalen Dienst: `RELEASES.json` im Projektstamm, exakt diese Schreibweise. Oberste Ebene Array, neueste Version an Index 0. `main`, `minor`, `revision` sind nichtnegative Ganzzahlen; `info` ist ein nichtleeres Array vollständiger en-US-Phrasen mit `<context="release note"/>`.
 - Neue Funktionen erhöhen `minor`, reine Korrekturen `revision`; wesentliche inkompatible Änderungen begründen eine neue Hauptversion. Bei wesentlichen Änderungen Version und Release-Notizen im selben Arbeitsschritt aktualisieren.
-- `date` (`YYYY-MM-DD HH:mm`, Ortszeit Europe/Berlin) erst bei tatsächlicher Veröffentlichung setzen. `commit` oder `commits` nur mit echten, im Repository auflösbaren Git-Bezügen ergänzen.
+- Jeder Eintrag in `RELEASES.json` braucht `date` (`YYYY-MM-DD HH:mm`, Ortszeit Europe/Berlin). „In Entwicklung“ ist kein Release-Status. Fehlt ein eigener Zeitpunkt, gilt die Zeit des vorherigen Eintrags plus eine Minute. `commit` oder `commits` nur mit echten, im Repository auflösbaren Git-Bezügen ergänzen.
 - Die historischen Zeitangaben bis 0.14.1 wurden aus dem jeweils ersten Git-Commit mit dem betreffenden Release-Eintrag rekonstruiert. Gemeinsam eingecheckte Zwischenstände teilen sich dessen Zeitpunkt; dies belegt keine getrennten Veröffentlichungen.
 - `package.json` und Lockdatei müssen der aktuellen Version entsprechen; `check` prüft dies. `releases` zeigt die Historie mit µGulp `LogAccordion`.
 
@@ -158,7 +158,7 @@ eingeräumte Rechte erhalten. Vor kommerzieller Relizenzierung Rechtekette prüf
 
 - Die Chrome-Erweiterung hat eine eigene Pflegequelle `dev/pilots/bolo-native/RELEASES.json` und beginnt unabhängig vom Framework mit `0.1.0`. Neueste Version zuerst; gleiche Eintragsstruktur, i18x-Release-Notizen und Veröffentlichungszeit mit Uhrzeit wie im Stamm.
 - `manifest.json.version` muss dieser eigenen Historie entsprechen. `check` und `beta:prepare` prüfen das. Framework-Änderungen allein erhöhen die Erweiterungsversion nicht; Änderungen an der ausgelieferten Erweiterung schon.
-- Framework-/Dienstversion, Erweiterungsversion und Native-Messaging-Protokollversion getrennt halten. Die Beta-Metadaten dokumentieren beide Produktversionen. Kein Veröffentlichungsdatum für eine lediglich vorbereitete Beta setzen.
+- Framework-/Dienstversion, Erweiterungsversion und Native-Messaging-Protokollversion getrennt halten. Die Beta-Metadaten dokumentieren beide Produktversionen. Auch eine nur vorbereitete Beta braucht Datum und Uhrzeit nach derselben Regel; das Datum ist keine Store-Einreichung.
 
 ## Installierbare Native-Beta ab 0.16.0
 

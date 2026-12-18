@@ -1,6 +1,6 @@
 # Architektur und Implementierungsstand
 
-Basis: Paket/Dienst 0.27.0 (17.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+Basis: Paket/Dienst 0.28.0 (18.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
 
 Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATION_CONCEPT.md) mit Codeabgleich, Protokollentwurf, Plattformmatrix und offiziellen Unity-/Unreal-Zielen; Umsetzung und Community-Abhängigkeiten in der [Roadmap](ROADMAP.md). Die nachstehende Tabelle beschreibt weiterhin den Ist-Stand.
 
@@ -26,7 +26,7 @@ Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATIO
 | Replay-Analyse und Training | Bolo-Pilot implementiert | [Analyse](../../dev/docs/replay-analysis.de-DE.src.md), [Training](../../dev/docs/bolo-learning.de-DE.src.md); keine universelle Trainingsplattform |
 | Lokaler Dienst und Erweiterung | Beta implementiert | `src/native-agent.mjs`, `dev/pilots/bolo-native/`; [Native-Beta](../../dev/docs/bolo-native.de-DE.src.md) |
 | WebAssembly, WebGL/WebGPU | Option / nicht im aktuellen Modell | Kleine Netze laufen in JavaScript auf CPU; GPU nur nach konkreter Messung |
-| Unity und Unreal | Gemeinsame Rasteraufgabe mit demselben Python-Bot | [Unity](../../dev/docs/unity.de-DE.src.md): 2022.3.13f1, Windows-Editor, Mono-Player und lokales WebGL/IL2CPP in Edge. [Unreal](../../dev/docs/unreal.de-DE.src.md): C++ und Blueprint im Windows-Editor 5.8.4 mit NullRHI. Weitere Plattformen, HTTPS und Remote offen. |
+| Unity und Unreal | Gemeinsame Rasteraufgabe mit demselben Python-Bot | [Unity](../../dev/docs/unity.de-DE.src.md): 2022.3.13f1, Windows-Editor, Mono-Player und lokales WebGL/IL2CPP in Edge. [Unreal](../../dev/docs/unreal.de-DE.src.md): C++ und Blueprint im Windows-Editor 5.8.4, kopflos sowie als sichtbares Editor-Spiel und verpacktes Windows-Spiel. Weitere Plattformen, PIE-Mehrfensterbetrieb, HTTPS und Remote offen. |
 
 ## Datenflüsse und Zuständigkeit
 
@@ -70,4 +70,4 @@ WebGL 0.26.0 verwendet BrowserSocket/jslib unter denselben C#-Vertragsprüfungen
 
 ## Unreal ab 0.27.0
 
-`unreal/AIGCF` trennt das Laufzeitmodul (Raster, GameInstance-Subsystem, Actor Component und Beispielactor) vom Editor-Commandlet (Blueprint, Map und Abnahme). WebSocket-Antworten gehen generationsgebunden an den Game Thread. Die Weltbereinigung leert nur die eigene Welt und ihr Journal. `dev/tools/grid-host.mjs` bedient Unity und Unreal; `dev/tools/unreal-replay.mjs` rekonstruiert die C++-Diagnosejournale in JavaScript. Keine zweite Python-Kopie oder neue Challenge-Protokollversion. [Fachquelle](../../dev/docs/unreal.de-DE.src.md).
+`unreal/AIGCF` trennt das Laufzeitmodul (Raster, GameInstance-Subsystem, Actor Component und Beispielactor) vom Editor-Commandlet (Blueprint, Map und Abnahme). Ab 0.28.0 stellt das Beispiel gerenderte Zellen dar und kann ein Windows-Spiel erzeugen. WebSocket-Antworten gehen generationsgebunden an den Game Thread. Die Weltbereinigung leert nur die eigene Welt und ihr Journal. `dev/tools/grid-host.mjs` bedient Unity und Unreal; `dev/tools/unreal-replay.mjs` rekonstruiert die C++-Diagnosejournale in JavaScript. Keine zweite Python-Kopie oder neue Challenge-Protokollversion. [Fachquelle](../../dev/docs/unreal.de-DE.src.md).

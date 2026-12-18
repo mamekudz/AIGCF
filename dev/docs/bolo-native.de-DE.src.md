@@ -86,7 +86,7 @@ Noch kein Store-Upload, keine Store-Einreichung und keine GitHub-Veröffentlichu
 
 ## Eigene Erweiterungsversion
 
-Die Chrome-Erweiterung beginnt als eigenständige Beta mit **0.1.0**. Ihre Pflegequelle ist `dev/pilots/bolo-native/RELEASES.json`; `manifest.json` enthält die dazu passende Chrome-Version. AIGCF und der lokale Dienst behalten ihre eigene Versionsfolge im Projektstamm. Das Native-Messaging-Protokoll bleibt unabhängig davon `aigcf-bolo-native/1`. `npm run check` und `npm run beta:prepare` erkennen Versionsabweichungen. Die Beta-ZIP enthält die eigene Release-Historie; `preparation.json` nennt `extensionVersion` und `serviceVersion`. Veröffentlichungsdaten inklusive Uhrzeit werden erst bei einer tatsächlichen Veröffentlichung eingetragen.
+Die Chrome-Erweiterung beginnt als eigenständige Beta mit **0.1.0**. Ihre Pflegequelle ist `dev/pilots/bolo-native/RELEASES.json`; `manifest.json` enthält die dazu passende Chrome-Version. AIGCF und der lokale Dienst behalten ihre eigene Versionsfolge im Projektstamm. Das Native-Messaging-Protokoll bleibt unabhängig davon `aigcf-bolo-native/1`. `npm run check` und `npm run beta:prepare` erkennen Versionsabweichungen. Die Beta-ZIP enthält die eigene Release-Historie; `preparation.json` nennt `extensionVersion` und `serviceVersion`. Jeder Eintrag braucht Datum und Uhrzeit. Fehlt ein eigener Zeitpunkt, gilt die Zeit des vorherigen Eintrags plus eine Minute. Das Datum ist keine Store-Einreichung.
 
 ## Eigenständig installierbare Windows-Beta ab Dienst 0.16.0
 

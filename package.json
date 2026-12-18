@@ -1,6 +1,6 @@
 {
     "name": "aigcf",
-    "version": "0.27.0",
+    "version": "0.28.0",
     "private": true,
     "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
     "type": "module",
@@ -52,6 +52,9 @@
         "test:unity-web": "node --test dev/tests/unity-web.test.mjs",
         "unreal:build": "node dev/tools/unreal.mjs build",
         "example:unreal": "node dev/tools/unreal.mjs play",
+        "unreal:build-player": "node dev/tools/unreal.mjs build-player",
+        "test:unreal-visual": "node dev/tools/unreal.mjs visual",
+        "test:unreal-player": "node dev/tools/unreal.mjs player",
         "test:unreal": "node dev/tools/unreal.mjs",
         "replay:unreal": "node dev/tools/unreal-replay.mjs"
     },

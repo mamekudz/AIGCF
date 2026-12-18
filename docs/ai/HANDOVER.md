@@ -1,24 +1,22 @@
 # Aktuelle Übergabe
 
-Stand 17.12.2026: **AIGCF 0.27.0 – erste Unreal-Integration unter Windows x64 mit NullRHI abgenommen.** Gemeinsamer Quellstand 0.22–0.27 auf Basis `f54ed31`. Aufgabenbranch `codex/natural-bots-community`; Git-Veröffentlichung ausschließlich über `main`. Für diesen Stand wurden Git-Commit/Push und private NAS-Sicherung ausdrücklich beauftragt; keine dauerhafte Freigabe, kein Store-/Server- oder privater Git-Upload.
+Stand 18.12.2026: **AIGCF 0.28.0 – sichtbares Unreal-Editor-Spiel und verpacktes Windows-Spiel abgenommen.** Das Release-Datum ist `2026-12-17 18:52`, eine Minute nach 0.27.0, weil ein eigener Veröffentlichungszeitpunkt fehlt. Einträge ohne Datum sind unzulässig. Aufgabenbranch `codex/natural-bots-community`. Dieser Auftrag umfasst keine Git-Veröffentlichung, keine NAS-Sicherung und keinen Store- oder Server-Upload.
 
 ## Einstieg
 
-[Englischer Schnellstart](../../unreal/AIGCF/README.md) und [deutsche Fachquelle](../../dev/docs/unreal.de-DE.src.md). `unreal/AIGCF` ist die Pflegequelle, `.local/unreal-grid` das markierte, neu erzeugbare Beispielprojekt. `npm run unreal:build` erstellt Editor, Blueprint und Map, `npm run test:unreal` führt die vollständige Engineprüfung aus. `AIGCF_UNREAL` auf das UE-5.8-Stammverzeichnis und `AIGCF_PYTHON` auf den absoluten Interpreterpfad setzen. Für das sichtbare Editor-Spiel `npm run example:unreal` verwenden.
+[Englischer Schnellstart](../../unreal/AIGCF/README.md) und [deutsche Fachquelle](../../dev/docs/unreal.de-DE.src.md). `npm run example:unreal` öffnet die sichtbare Beispielmap. `npm run test:unreal-visual` und `npm run test:unreal-player` prüfen Editor-Spiel und Windows-Build. `npm run test:unreal` bleibt die kopflose Vertragsprüfung. `AIGCF_UNREAL` auf das UE-5.8-Stammverzeichnis und `AIGCF_PYTHON` auf den absoluten Interpreterpfad setzen.
 
 ## Abnahme dieses Stands
 
-- `npm run test:unreal`: UE 5.8.4, VS 2022/MSVC 14.44, Python 3.12. C++-Neubau und zwei Commandlets ohne Fehler oder Warnungen. Blueprint und Map im ersten Prozess erzeugt, im zweiten neu geladen. Kompilierter `RequestBotStep` steuerte zweimal acht Schritte mit `dev/pilots/grid/bot.py` über `dev/tools/grid-host.mjs`, bestätigter Reset, Ziel `[4,4]`. Gemeinsame Vektoren einschließlich Rand und Limit bestanden.
-- Zehn negative Gegenstellen, verbrauchtes Ticket, unzulässige URL, parallele Aufträge, bereits eingetroffene Python-Antwort nach Stop, GameInstance-Isolation, Weltwechsel und Shutdown geprüft. Ursachen und Korrekturen in [Lessons Learned](LESSONS_LEARNED.md).
-- `dev/tools/unreal-replay.mjs` rekonstruierte beide bytegleichen Journale unabhängig. Nachweis `.local/unreal-grid/Saved/AIGCF/verification.json`; Protokolle `.local/unreal-generate.log` und `.local/unreal-engine.log`. Vergleich mit beiden vorhandenen Unity-Web-Journalen: identischer Bot-Hash, Profil, Aktionsfolge, Endbeobachtung und Ergebnisse. Diagnoseformat, kein offizielles Replay 0.2.0.
-- `npm ci` offline aus lokalem Standardcache, `npm run build`, `npm test` und `npm run tasks` sequenziell erfolgreich. Python-Version generiert. 139 bestanden, 0 fehlgeschlagen, externer Installationstest ohne `AIGCF_TESTER_SET` übersprungen. Einschließlich Export-/npm-Paketgrenze und portabler Unreal-Tests. `docs:diff` ausgeführt; keine Übersetzungsstände fortgeschrieben. i18x: en-US vollständig, 124 deutsche und je 260 weitere Einträge fehlen. Kein Online-Audit.
+- UE 5.8.4, Windows x64, MSVC 14.44, Python 3.12. `npm run test:unreal-visual`: Editor im Spielmodus, zwei Episoden mit `dev/pilots/grid/bot.py`, Ziel `[4,4]`, gerendertes Bild mit cyanem Agenten auf grünem Zielfeld. Plattform `WindowsEditor`. Nachweis `.local/unreal-evidence/editor`.
+- `npm run test:unreal-player`: `RunUAT BuildCookRun` für `AIGCFGrid`, Development, Win64. Die Programmdatei `.local/unreal-player/Windows/AIGCFGrid.exe` wiederholte zwei Episoden und das Bild. Plattform `Windows`. Nachweis `.local/unreal-evidence/player`. Beide Journalpaare unabhängig rekonstruiert. Profil, Aktionen, Beobachtung und Ergebnis entsprechen dem bekannten Rasterfall; die Plattformangabe macht Editor- und Spieljournal nicht bytegleich.
+- `npm run test:unreal` danach erneut: Commandlets ohne Fehler oder Warnungen, Blueprint, Vektoren, Reset, negative Gegenstellen und Weltwechsel bestanden. Erwartete Sitzungsfehler werden angezeigt, aber nicht als Commandlet-Fehler gewertet.
+- `npm ci --offline` aus dem lokalen npm-Cache, `npm run build`, `npm test` und `npm run tasks` sequenziell erfolgreich. 139 bestanden, 0 fehlgeschlagen, ein externer Installationstest ohne `AIGCF_TESTER_SET` übersprungen. `docs:diff` ausgeführt. Vergleichsbasis `dev/docs/unreal.de-DE.md` fehlt; keine Übersetzung angelegt. i18x: en-US vollständig, 125 deutsche und je 261 weitere Einträge fehlen, 138 Quellphrasen seit dem Stand hinzugefügt.
 
 ## Grenzen und nächste Schritte
 
-T5: sichtbare Map, PIE-Mehrfensterbetrieb und verpacktes Spiel separat prüfen. Keine grafische Unreal-Abnahme, kein Live-Modus, keine macOS-/Linux-/Remote-Abnahme. Allgemeine Tests wegen Dateibaumprüfung nicht parallel zu Enginegenerierung oder NAS-Kopie starten. Keine lokalen Binärdateien oder Rohbelege in den öffentlichen Export übernehmen.
+PIE-Mehrfensterbetrieb, Live-Modus, macOS, Linux, HTTPS, natives Unity-IL2CPP und Remote bleiben offen. Das verpackte Spiel, Shader und Bilder bleiben unter `.local` und gehören nicht in den öffentlichen Export. Allgemeine Tests nicht parallel zur Enginegenerierung starten.
 
 ## Erhaltener Vorgängerstand
 
-Historisch 0.26.0: Unity 2022.3.13f1 aus dem Hub-Ordner mit Suffix `-x86_64`, lokaler HTTP-WebGL-/IL2CPP-Lauf in Edge und native Editorprüfungen bestanden. Keine erneute Unity-Engine- oder Web-Abnahme für 0.27.0. Vor neuem Weblauf den Fingerabdruck mit `npm run unity:build-web` erneuern. T2.4 und T4: Plattformmatrix, HTTPS und natives IL2CPP offen.
-
-Oxyd 1.24.1 lokal mit 28/28 Solobots und 84 Replays; zwei bekannte Strategie-Testfehler dort. Bolo-Testerpaket 0.20.0 eingefroren, Chrome 0.2.4 unverändert. Touch-Hardwarekalibrierung offen. Private Kommunikation und Aufträge ausschließlich dev/docs/internal/. Historische Veröffentlichungsfreigaben gelten nicht für diesen Auftrag.
+Historisch 0.27.0: kopflose Unreal-Abnahme mit NullRHI, zwei bytegleichen Journalen und fachlichem Vergleich zu den Unity-Web-Nachweisen von 0.26.0. Keine erneute Unity-Web-Abnahme für 0.28.0. T2.4 und T4 bleiben die nächsten Plattformaufgaben.

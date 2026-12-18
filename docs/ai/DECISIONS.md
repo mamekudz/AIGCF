@@ -89,3 +89,11 @@ Quelle: Web-Brücken-Auftrag, Unity 2022.3.13f1 und tatsächliche Edge/WASM-Abna
 ## D21 — Unreal als separates Quellplugin (17.12.2026, umgesetzt)
 
 Quelle: [Unreal-Abnahme 0.27.0](../../dev/docs/unreal.de-DE.src.md) und `dev/tools/grid-host.mjs`. Unity und Unreal verwenden denselben lokalen Host und Python-Prozessvertrag. Unreal hält pro GameInstance eine Sitzung und bindet sie an die konkrete Welt. Zwei Commandlet-Prozesse trennen Asset-Erzeugung und Prüfung der tatsächlich gespeicherten Map. Die Entwicklungsfreigabe erlaubt im Unreal-Modulordner `Private` ausschließlich die sieben benannten C++-Implementierungen; interne Unterlagen und generierte Assets bleiben ausgeschlossen. Enginepakete gehören nicht ins npm-Archiv.
+
+## D23 — Release-Einträge haben immer ein Datum (18.12.2026, verbindlich)
+
+Quelle: Anzeige der Release-Historie und Korrektur vom 18.12.2026. Ein fehlendes `date` wird als „In Entwicklung“ gezeigt. Dieser Status ist unzulässig. Stamm- und Erweiterungs-`RELEASES.json` verlangen Datum und Uhrzeit. Fehlt ein eigener Zeitpunkt, wird die Zeit des vorherigen Eintrags plus eine Minute eingetragen. Das Datum allein belegt weder Commit, Push noch Store-Einreichung.
+
+## D22 — Sichtbares Unreal-Spiel bleibt ein lokaler Nachweis (18.12.2026, umgesetzt)
+
+Quelle: Editorlauf und verpacktes Windows-Spiel in 0.28.0. Die Beispielmap zeigt das Raster mit einem unbeleuchteten Material; der Agent und das Ziel sind getrennte Zellen. Die Kopplung startet erst in der laufenden Spielschleife, damit die vorhandene 10-Sekunden-Frist nicht während des Engine-Starts abläuft. Editor und verpacktes Spiel exportieren Diagnosejournale mit unterschiedlicher Plattformangabe. Die achte ausdrücklich freigegebene Private-Implementierung ist `AIGCFGridGameMode.cpp`. Erzeugte Assets, das Spiel und die Bilder bleiben lokal. PIE-Mehrfensterbetrieb ist damit nicht entschieden.
