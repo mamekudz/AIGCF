@@ -31,20 +31,70 @@ namespace Aigcf {
             WebGLInput.captureAllKeyboardInput = false;
 #endif
         }
+#if UNITY_STANDALONE && !UNITY_EDITOR
+        // Unreal-style local acceptance: host sets URL/ticket/evidence and AUTOEXIT=1.
+        private async void Start() {
+            if (Environment.GetEnvironmentVariable("AIGCF_UNITY_AUTOEXIT") != "1") return;
+            var autoUrl = Environment.GetEnvironmentVariable("AIGCF_UNITY_URL");
+            var autoTicket = Environment.GetEnvironmentVariable("AIGCF_UNITY_TICKET");
+            var evidence = Environment.GetEnvironmentVariable("AIGCF_UNITY_EVIDENCE");
+            var runsText = Environment.GetEnvironmentVariable("AIGCF_UNITY_RUNS");
+            var mode = Environment.GetEnvironmentVariable("AIGCF_UNITY_MODE") ?? "steps";
+            var runs = runsText == "2" ? 2 : 1;
+            try {
+                if (string.IsNullOrEmpty(autoUrl) || string.IsNullOrEmpty(autoTicket)) throw new InvalidOperationException("auto_credentials_required");
+                if (string.IsNullOrEmpty(evidence) || !Path.IsPathRooted(evidence)) throw new InvalidOperationException("absolute_evidence_directory_required");
+                Directory.CreateDirectory(evidence);
+                StepDelaySeconds = 0.05f;
+                await Task.Delay(500);
+                await Connect(autoUrl, autoTicket);
+                if (connection.Mode != mode) throw new InvalidOperationException("unexpected_mode");
+                for (var run = 1; run <= runs; run++) {
+                    if (run > 1) await ResetEpisode();
+                    if (mode == "live") await RunLiveEpisode();
+                    else await RunEpisode();
+                    var replay = DiagnosticReplay();
+                    if (replay.ToString(Formatting.None).Contains(autoTicket)) throw new InvalidOperationException("ticket_leaked_into_replay");
+                    var file = Path.Combine(evidence, "run-" + run + ".json");
+                    File.WriteAllText(file, replay.ToString(Formatting.Indented) + "\n", new System.Text.UTF8Encoding(false));
+                }
+                var report = new JObject {
+                    ["runs"] = runs, ["steps"] = World.Result()["steps"], ["success"] = World.Result()["success"],
+                    ["x"] = World.X, ["y"] = World.Y, ["platform"] = Application.platform.ToString(),
+                    ["mode"] = connection.Mode, ["timeAuthority"] = connection.TimeAuthority,
+#if ENABLE_IL2CPP
+                    ["scriptingBackend"] = "IL2CPP",
+#else
+                    ["scriptingBackend"] = "Mono",
+#endif
+                };
+                File.WriteAllText(Path.Combine(evidence, "acceptance.json"), report.ToString(Formatting.Indented) + "\n", new System.Text.UTF8Encoding(false));
+            } catch (Exception error) {
+                try {
+                    if (!string.IsNullOrEmpty(evidence) && Path.IsPathRooted(evidence)) {
+                        Directory.CreateDirectory(evidence);
+                        File.WriteAllText(Path.Combine(evidence, "failure.json"),
+                            new JObject { ["error"] = error.GetType().Name, ["message"] = error.Message }.ToString(Formatting.Indented) + "\n",
+                            new System.Text.UTF8Encoding(false));
+                    }
+                } catch { /* keep quitting */ }
+            } finally { Application.Quit(); }
+        }
+#endif
         private void _MainThread() {
             if (Thread.CurrentThread.ManagedThreadId != mainThread) throw new InvalidOperationException("unity_main_thread_required");
         }
 
-        public async Task Connect(string _url, string _ticket) {
+        public async Task Connect(string _url, string _ticket, int _timeoutMs = 5000) {
             _MainThread();
             Disconnect();
             var current = generation;
-            var client = connection = new CouplingConnection(JObject.Parse(Profile.text));
+            var client = connection = new CouplingConnection(JObject.Parse(Profile.text), _timeoutMs);
             try {
                 await client.Open(_url, _ticket);
                 _MainThread();
                 if (current != generation) throw new OperationCanceledException();
-                World.Reset(); Actions.Clear(); Status = "Connected";
+                World.Reset(); Actions.Clear(); Status = "Connected (" + client.Mode + ")";
             } catch { if (current == generation) Disconnect(); throw; }
         }
         public async Task Step() {
@@ -85,6 +135,13 @@ namespace Aigcf {
             return new JObject {
                 ["format"] = "aigcf-grid-diagnostic/1", ["profile"] = JObject.Parse(Profile.text),
                 ["unity"] = Application.unityVersion, ["platform"] = Application.platform.ToString(),
+                ["mode"] = connection != null ? connection.Mode : null,
+                ["timeAuthority"] = connection != null ? connection.TimeAuthority : null,
+#if ENABLE_IL2CPP
+                ["scriptingBackend"] = "IL2CPP",
+#else
+                ["scriptingBackend"] = "Mono",
+#endif
                 ["actions"] = new JArray(Actions), ["observation"] = World.Observe(),
                 ["result"] = World.Result(), ["verifiedResult"] = ReplayResult()
             };
@@ -124,6 +181,40 @@ namespace Aigcf {
 #endif
                 }
             } finally { running = false; }
+        }
+        // Engine clock: wait briefly for a fresh action, otherwise apply neutral stay.
+        public async Task RunLiveEpisode(int _deadlineMs = 100) {
+            _MainThread();
+            if (running || connection == null || connection.Mode != "live") throw new InvalidOperationException("live_unavailable");
+            running = true;
+            var current = generation;
+            var neutral = new JObject { ["move"] = "stay" };
+            try {
+                while (current == generation && !World.Done && isActiveAndEnabled) {
+                    working = true;
+                    var tick = World.Tick;
+                    var observation = World.Observe();
+                    var request = connection.Request(observation, tick);
+                    var finished = await Task.WhenAny(request, Task.Delay(_deadlineMs));
+                    _MainThread();
+                    if (current != generation || !isActiveAndEnabled) throw new OperationCanceledException();
+                    JObject action = null;
+                    if (finished == request && request.Status == TaskStatus.RanToCompletion) {
+                        action = await request;
+                        if (World.Tick == tick) {
+                            World.Apply(action); Actions.Add((JObject)action.DeepClone());
+                        }
+                    } else {
+                        if (World.Tick == tick) {
+                            World.Apply(neutral); Actions.Add((JObject)neutral.DeepClone());
+                        }
+                        try { await request; } catch { if (current == generation) throw; }
+                    }
+                    working = false;
+                    Status = World.Result().ToString(Formatting.None);
+                    await Task.Yield();
+                }
+            } finally { working = false; running = false; }
         }
         public void Disconnect() { _MainThread(); generation++; connection?.Dispose(); connection = null; Status = "Disconnected"; ticket = ""; }
         private void OnDisable() { Disconnect(); }
@@ -183,6 +274,7 @@ namespace Aigcf {
             var canControl = GUI.enabled;
             GUI.enabled = canControl && !World.Done;
             if (GUILayout.Button("Run to result")) _Run(RunEpisode);
+            if (GUILayout.Button("Run live")) _Run(() => RunLiveEpisode());
             if (GUILayout.Button("Step")) _Run(Step);
             GUI.enabled = canControl;
             if (GUILayout.Button("Reset episode")) _Run(ResetEpisode);

@@ -24,7 +24,7 @@ test("seedless vector profile negotiates and eight applied actions solve the sha
 });
 
 test("negotiation rejects unknown versions, requirements and inconsistent clock claims", () => {
-    for (const change of [{ mode: "live" }, { contract: "0.2.0" }, { profiles: [{ id: GRID_PROFILE.id, versions: [2] }] }, { required: ["teleport"] }]) {
+    for (const change of [{ mode: "unknown" }, { contract: "0.2.0" }, { profiles: [{ id: GRID_PROFILE.id, versions: [2] }] }, { required: ["teleport"] }]) {
         assert.throws(() => NegotiateProfile([GRID_PROFILE], { ...GRID_REQUIREMENTS, ...change }));
     }
     const profile = structuredClone(GRID_PROFILE);
@@ -53,11 +53,9 @@ test("optional seeds are absent rather than fabricated; required seeds are enfor
 });
 
 test("live and controlled clocks negotiate independently without a second clock", () => {
-    const live = structuredClone(GRID_PROFILE);
-    live.capabilities.modes.push("live"); live.capabilities.timeAuthorities.live = "engine";
-    assert.equal(NegotiateProfile([live], { ...GRID_REQUIREMENTS, mode: "live" }).timeAuthority, "engine");
-    assert.equal(NegotiateProfile([live], GRID_REQUIREMENTS).timeAuthority, "host");
-    const invalid = structuredClone(live); invalid.action.properties.move.maximum = 10;
+    assert.equal(NegotiateProfile([GRID_PROFILE], { ...GRID_REQUIREMENTS, mode: "live" }).timeAuthority, "engine");
+    assert.equal(NegotiateProfile([GRID_PROFILE], GRID_REQUIREMENTS).timeAuthority, "host");
+    const invalid = structuredClone(GRID_PROFILE); invalid.action.properties.move.maximum = 10;
     assert.throws(() => ValidateGameProfile(invalid), /unsupported_schema_keyword/);
 });
 

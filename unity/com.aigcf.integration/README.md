@@ -12,7 +12,7 @@ The sample uses `aigcf-game/1`, `grid-navigation/1`, `aigcf-browser/1` for the l
 
 To run engine tests from the checkout, set `AIGCF_UNITY` to the absolute Unity Editor executable and run `npm run test:unity`. This creates a dedicated `.local/unity-grid` project, imports this package, and runs Edit Mode and Play Mode tests with a real Python process. XML reports are written under `.local/`. Running the Unity Test Runner manually without the host fixtures skips the integration cases. Shared JSON fixtures are generated from `examples/grid.mjs`; do not edit their package copies.
 
-Scope: seedless host-controlled steps, exact expected profile matching, reset, result, action replay and stop. No general C# profile negotiator, live mode, remote endpoint or old Challenge session facade. Native builds use `ClientWebSocket`; the new WebGL binding uses the browser WebSocket through a jslib bridge. Its separate acceptance status is recorded below. Windows Editor 2022.3.13f1 and a Windows x64 Mono/DX11 player have passed graphical acceptance. Other editor versions, operating systems, native IL2CPP and externally hosted HTTPS require separate acceptance. Local HTTP WebGL acceptance is documented below.
+Scope: seedless host-controlled steps, optional engine-clock live mode, exact expected profile matching, reset, result, action replay and stop. No general C# profile negotiator, remote endpoint or old Challenge session facade. Native builds use `ClientWebSocket`; the new WebGL binding uses the browser WebSocket through a jslib bridge. Its separate acceptance status is recorded below. Windows Editor 2022.3.13f1, a Windows x64 Mono/DX11 player and a Windows x64 IL2CPP player have passed acceptance. Other editor versions, operating systems and externally hosted HTTPS require separate acceptance. Local HTTP and local HTTPS WebGL acceptance is documented below.
 
 ## Standalone Windows quick start
 
@@ -26,6 +26,10 @@ Scope: seedless host-controlled steps, exact expected profile matching, reset, r
 
 Acceptance evidence: two graphical Editor runs and two standalone runs produced identical eight-action solutions and passed independent replay checks. Replay files contain profile, actions, result and engine/platform metadata, never the ticket or endpoint. This is a local unsigned test build; no installer or distribution release is implied.
 
+## Native Windows IL2CPP player (0.32.0)
+
+Install Windows Build Support (IL2CPP) for the same Editor. From the AIGCF checkout, with `AIGCF_UNITY` and `AIGCF_PYTHON` set, run `npm run test:unity-player-il2cpp`. This builds `.local/unity-player-il2cpp` (`GameAssembly.dll`, no `MonoBleedingEdge`), connects with a one-time ticket, runs two episodes and writes independently verified journals under `.local/unity-evidence/il2cpp-player`. The Mono player path remains separate. Automated acceptance uses `AIGCF_UNITY_AUTOEXIT` with the same URL/ticket/evidence pattern as Unreal.
+
 ## Unity Web bridge (0.26.0, local development)
 
 Install matching WebGL Build Support for Unity 2022.3.13f1. From the AIGCF checkout, with `AIGCF_UNITY` and `AIGCF_PYTHON` configured, run `npm run unity:build-web`, then `npm run example:unity-web`. Close the Editor using the marked `.local/unity-grid` project first. Open the printed local page; after Unity loads, paste a fresh one-time ticket. Press Enter in the terminal for a new ticket if needed.
@@ -36,4 +40,4 @@ The browser supplies its real Origin; the host binds a single-use ticket to this
 
 For actual WASM acceptance, run `npm run test:unity-web` after a successful WebGL build, with `AIGCF_REFERENCE_ROOT` pointing to the existing Playwright helper. This is separate from portable bridge tests and native Unity tests. Current build/acceptance results and any environment blockers are recorded in the AIGCF handover and the German Unity Web documentation.
 
-Verified locally: Unity 2022.3.13f1 WebGL/IL2CPP in Edge 159 on Windows over local HTTP. Two real browser runs each reach the goal in eight identical Python actions, reset correctly, and download independently verified replays. Wrong Origin, invalid/reused tickets and revocation are rejected. The canvas marks the agent with **A**; use the HTML control bar above it. This does not certify external HTTPS hosting or other browsers/platforms.
+Verified locally: Unity 2022.3.13f1 WebGL/IL2CPP in Edge 159 on Windows over local HTTP. Two real browser runs each reach the goal in eight identical Python actions, reset correctly, and download independently verified replays. Wrong Origin, invalid/reused tickets and revocation are rejected. The canvas marks the agent with **A**; use the HTML control bar above it. Local HTTPS/WSS loopback acceptance is available through the AIGCF checkout (`npm run test:unity-web-https`). This does not certify external HTTPS hosting or other browsers/platforms.

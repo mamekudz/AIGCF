@@ -97,3 +97,23 @@ Quelle: Anzeige der Release-Historie und Korrektur vom 18.12.2026. Ein fehlendes
 ## D22 — Sichtbares Unreal-Spiel bleibt ein lokaler Nachweis (18.12.2026, umgesetzt)
 
 Quelle: Editorlauf und verpacktes Windows-Spiel in 0.28.0. Die Beispielmap zeigt das Raster mit einem unbeleuchteten Material; der Agent und das Ziel sind getrennte Zellen. Die Kopplung startet erst in der laufenden Spielschleife, damit die vorhandene 10-Sekunden-Frist nicht während des Engine-Starts abläuft. Editor und verpacktes Spiel exportieren Diagnosejournale mit unterschiedlicher Plattformangabe. Die achte ausdrücklich freigegebene Private-Implementierung ist `AIGCFGridGameMode.cpp`. Erzeugte Assets, das Spiel und die Bilder bleiben lokal. PIE-Mehrfensterbetrieb ist damit nicht entschieden.
+
+## D24 — Linux-x64-Abnahme unter WSL ersetzt macOS nicht (18.12.2026, abgenommen)
+
+Quelle: Lauf auf diesem Rechner, Ubuntu 24.04.3 in WSL2, Node 22.19.0, Python 3.12.3, Playwright 1.62.1. Die Lockdatei wurde in einem eigenen Linux-Verzeichnis installiert. Prozesslebenszyklus, nativer Raster-Bot, headless Chromium auf Loopback und der Bolo-Prozesslauf bestanden. NSS und ALSA lagen nicht im System und wurden lokal entpackt, weil keine Administratorfreigabe vorlag. macOS ARM64 bleibt ohne Umgebung offen. Ein WSL-Lauf ist kein signiertes Linux-Installationspaket.
+
+## D25 — Unreal-PIE mit zwei Fenstern unter einem Prozess (18.12.2026, abgenommen)
+
+Quelle: `AIGCFPieAccept` und `npm run test:unreal-pie` in 0.30.0. Zwei PIE-Fenster teilen einen Editorprozess, besitzen aber getrennte GameInstances und Tickets. Die Demo-Autokopplung bleibt für `-game` und das verpackte Spiel; die PIE-Abnahme steuert die Sitzungen über den Editorbefehl. Zwei parallele `-game`-Prozesse ersetzen diesen Nachweis nicht. Live-Modus bleibt offen.
+
+## D26 — Unity-Web HTTPS braucht WSS auf Loopback (18.12.2026, abgenommen)
+
+Quelle: 0.31.0, lokales Self-Signed-Zertifikat und Edge mit `ignoreHTTPSErrors`. Eine HTTPS-Seite darf keine `ws://`-Kopplung öffnen. Deshalb akzeptiert `ListenBrowserCoupling` optionales TLS und liefert `wss://127.0.0.1`. Zertifikat und Schlüssel bleiben unter `.local/unity-web-https` und gehören nicht in den öffentlichen Export. Das ersetzt weder eine öffentliche CA noch fremd gehostetes HTTPS.
+
+## D27 — Natives Windows-IL2CPP getrennt vom Mono-Player (19.12.2026, abgenommen)
+
+Quelle: 0.32.0, Hub-Modul `windows-il2cpp` und vorhandene VS Build Tools mit MSVC. Mono- und IL2CPP-Player bleiben getrennte Ausgabeverzeichnisse und Owner-Marker. Abnahme steuert den Standalone-Player über dieselben Env-Variablen wie Unreal (`AIGCF_UNITY_URL`/`TICKET`/`EVIDENCE`/`RUNS`/`AUTOEXIT`) und prüft `GameAssembly.dll` sowie fehlendes `MonoBleedingEdge`. Ein fehlgeschlagener Hub-Install von Visual Studio Community blockiert den Build nicht, solange VC-Tools verfügbar sind.
+
+## D28 — Live-Modus nutzt ausschließlich die Engine-Uhr (19.12.2026, abgenommen)
+
+Quelle: 0.33.0, bestehender Kopplungsvertrag mit `mode: live` / `timeAuthority: engine`. Die Rasteraufgabe bleibt diskret; Live prüft Fristen und Steuerbarkeit, nicht identische Tickfolgen. Verspätete Antworten werden verworfen; fehlt eine frische Aktion, wendet der Adapter neutrales `stay` an. Kein zweiter Hosttakt. Unity und Unreal nutzen denselben Python-Bot und dieselbe Profil-ID.

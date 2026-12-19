@@ -28,12 +28,12 @@ Abhängigkeiten: Bolo-Adapter und lokale Spiel-/Browserwerkzeuge; neue Profilfun
 
 ## T2 – Lokaler Agent und externe KI
 
-Status: lokaler Prozess-Supervisor und Python-/Bolo-CLI ab 0.22.0 implementiert und auf Windows x64 geprüft. Lokale Origin-/Ticketkopplung ab 0.23.0 geprüft; drei Plattformpakete und HTTPS-Web-Build-Abnahme weiterhin offen.
+Status: lokaler Prozess-Supervisor und Python-/Bolo-CLI ab 0.22.0 implementiert und auf Windows x64 geprüft. Lokale Origin-/Ticketkopplung ab 0.23.0 geprüft. Ab 0.29.0 zusätzlich Ubuntu 24.04 in WSL2 für Raster, Loopback-Browser und Bolo-Prozesslauf. Lokales HTTPS/WSS für Unity-Web ab 0.31.0. macOS, drei Plattformpakete und fremd gehostetes HTTPS weiterhin offen.
 
 - T2.1 — lokal umgesetzt: Node-ProcessAgent und CLI-Referenzlauf, begrenztes stdin/stdout-JSON, separater stderr-Puffer, Zeitlimits, Absturz/EOF, Korrelation und Beendigung eigener Prozesse. Keine Shellauswertung, Wiederholung oder automatischer Neustart. Prozessgruppen/Kindeskinder und Betriebssystem-Sandbox nicht implementiert.
 - T2.2 — lokal umgesetzt: explizites Host-Agentenregister, Origin-/Host-Prüfung, einmalige ablaufende Tickets, getrennte Verbindungen/Episoden, Revoke/StopAll und Prozessbeendigung. Keine Programmauswahl durch Webseiten. Sichtbares Rasterbeispiel und Schutzfälle geprüft. Dauerhafte Benutzer-/Installationsverwaltung nicht enthalten. [Fachquelle](../../dev/docs/browser-coupling.de-DE.src.md).
 - T2.3 — teilweise: Python-tracking-1 zweimal über den Prozesskanal in Bolo ausgeführt (323 Ticks, 81 Entscheidungen, beide Replays gültig und vergleichbar). Derselbe zusätzliche Raster-Python-Bot läuft nativ und über Browserkopplung. Bestehende Chrome-Native-Messaging-Beta unverändert; Windows-Loopback-Abnahme ersetzt keine HTTPS-/Browser-/Plattformmatrix.
-- T2.4: Windows x64, macOS ARM64 und Linux x64 als automatisierte Build-/Testmatrix beginnen; Laufzeitprovenienz, Lizenzen und Installation prüfen.
+- T2.4 — teilweise: Windows x64 zuvor geprüft. Linux x64 am 18.12.2026 unter Ubuntu 24.04.3 in WSL2 mit Node 22.19.0 und Python 3.12.3: Lockdatei-Installation, Prozesslebenszyklus, nativer Raster-Bot, headless Chromium 151 auf Loopback und Bolo-Prozesslauf zweimal 323 Ticks / 81 Entscheidungen. Nachweis `.local/linux-evidence`. macOS ARM64 ohne vorhandene Umgebung offen; kein Linux-Installationspaket und keine Signierung.
 - T2.5: Separate authentifizierte Remote-Verbindung gemäß T0 prüfen: TLS, Identität, Teilnehmerrechte, Abbruch und Ressourcenlimits. Keine pauschale Remote-Freigabe des heutigen Dienstes.
 
 Abhängigkeiten: T0-Vertrag, T1-Referenzlauf, drei echte Testumgebungen und Runtime-Artefakte. Abnahme: derselbe Beispielbot steuert Bolo über den Agenten auf allen drei Betriebssystemen; parallele Sitzungen bleiben getrennt, Stoppen und Prozessfehler nachgewiesen. Nicht geprüfte Ziele bleiben offen. Remote-Teilabnahme mit nicht autorisiertem Zugriff und Verbindungsabbruch gesondert ausweisen. Community: C4-Anlass „lokaler Agent“ erst für tatsächlich geprüfte Plattformen.
@@ -51,22 +51,22 @@ Abhängigkeiten: T1-Daten, T2-Prozessanbindung, getrennte Trainings-/Validierung
 
 ## T4 – Offizielle Unity-Integration
 
-Status: UPM-/C#-Paket und Raster-Szene im Windows-Editor 2022.3.13f1 kompiliert und mit identischem Python-Bot geprüft. Grafische Editor- und Windows-x64-Mono-Player-Abnahme bestanden; lokaler HTTP-WebGL-/IL2CPP-Lauf in Edge ab 0.26.0 bestanden; HTTPS, natives IL2CPP und Drei-Plattform-Abnahme offen. [Unity-Fachquelle](../../dev/docs/unity.de-DE.src.md).
+Status: UPM-/C#-Paket und Raster-Szene im Windows-Editor 2022.3.13f1 kompiliert und mit identischem Python-Bot geprüft. Grafische Editor- und Windows-x64-Mono-Player-Abnahme bestanden; lokaler HTTP-WebGL-/IL2CPP-Lauf in Edge ab 0.26.0 und lokaler HTTPS/WSS-Lauf ab 0.31.0 bestanden; natives Windows-IL2CPP-Player ab 0.32.0 abgenommen; Drei-Plattform-Abnahme offen. [Unity-Fachquelle](../../dev/docs/unity.de-DE.src.md).
 
 - T4.1 — erste Umsetzung: UPM-Paket mit C#-Verbindung, Rasterkomponente, Inspector-Profil/Schrittverzögerung, versionierten GUIDs und importierbarer Szene. Unity 2022.3.13f1 auf Windows geprüft; weitere Versionen offen.
-- T4.2 — teilweise umgesetzt: seedloses Schrittprofil, bestätigte Episodenresets, Ergebnis und nachspielbares Diagnosejournal. Fristen/Abbruch ohne verspätete Weltänderungen. Headless im Editor geprüft; Live, Ereignisdienst und offizielles Replayformat bleiben offen.
-- T4.3 — teilweise umgesetzt: nativer C#-Client zum vorhandenen lokalen Kopplungsdienst mit Einmalticket, ohne neue Prozesshülle. Windows-Editor und Standalone-Windows-x64-Mono-Player geprüft; Web-Brücke ab 0.26.0 mit echtem WASM/IL2CPP unter lokalem HTTP in Edge geprüft; HTTPS und weitere Plattformen offen. Remote erst nach T2.5.
+- T4.2 — teilweise umgesetzt: seedloses Schrittprofil, bestätigte Episodenresets, Ergebnis und nachspielbares Diagnosejournal. Fristen/Abbruch ohne verspätete Weltänderungen. Headless im Editor geprüft; Live-Modus mit Engine-Uhr ab 0.33.0 geprüft; Ereignisdienst und offizielles Replayformat bleiben offen.
+- T4.3 — teilweise umgesetzt: nativer C#-Client zum vorhandenen lokalen Kopplungsdienst mit Einmalticket, ohne neue Prozesshülle. Windows-Editor und Standalone-Windows-x64-Mono-Player geprüft; Web-Brücke ab 0.26.0 mit echtem WASM/IL2CPP unter lokalem HTTP in Edge und ab 0.31.0 unter lokalem HTTPS/WSS geprüft; natives Windows-IL2CPP-Player ab 0.32.0 mit automatisierter Doppel-Episode und unabhängigen Journalen geprüft; weitere Plattformen offen. Remote erst nach T2.5.
 - T4.4 — erste Abnahme: echte Raster-Beispielszene, unveränderter dev/pilots/grid/bot.py und identische JSON-Testvektoren. Zweimal acht Aktionen, Reset, Rand, ungültige Aktionen, 40-Schritt-Limit, Replaygleichheit und Abbruch geprüft. Grafische Abnahme 0.25.0: je zwei Editor-/Player-Läufe, vier identische Acht-Aktions-Journale unabhängig geprüft; sichtbarer Stop vor dem Ziel. 0.26.0 ergänzt zwei WebGL-Läufe, Replaydownloads und unabhängige Prüfung derselben acht Aktionen sowie echte Origin-/Ticket-/Widerrufsgegenproben. Interner Anwendungsfall unverändert.
 
 Abhängigkeiten: T0-Profilkonformität, T2-Agent, benötigte SDK-Bindungen aus T3, lizenzierter Engine-/Buildzugang. Abnahme: externer Referenzbot steuert die Beispielaufgabe; Ergebnisse und Replaynachweise sind auswertbar. Acht bestätigte Aktionen im festen Schrittfall, Reset/Abbruch/Fehlerfälle und angebotene optionale Modi prüfen. Native und Web getrennt belegen. Community: C4 Unity-Demo, Installationsanleitung und Integrationsaufgaben.
 
 ## T5 – Offizielle Unreal-Integration
 
-Status 18.12.2026: [Unreal-Bindung](../../dev/docs/unreal.de-DE.src.md) im Windows-x64-Editor 5.8.4. 0.27.0 kopflos mit NullRHI, 0.28.0 zusätzlich als sichtbares Editor-Spiel und verpacktes Windows-Spiel. [Englischer Einstieg](../../unreal/AIGCF/README.md).
+Status 18.12.2026: [Unreal-Bindung](../../dev/docs/unreal.de-DE.src.md) im Windows-x64-Editor 5.8.4. 0.27.0 kopflos mit NullRHI, 0.28.0 als sichtbares Editor-Spiel und verpacktes Windows-Spiel, 0.30.0 mit PIE-Mehrfensterbetrieb. [Englischer Einstieg](../../unreal/AIGCF/README.md).
 
 - T5.1 — umgesetzt: UE 5.8, Runtime-/Editor-Module, C++-API, Actor Component, GameInstance-Subsystem und kompilierter Blueprint-Aufruf. Beispielprojekt und Map werden lokal erzeugt und neu geladen.
 - T5.2 — erste Abnahme: gemeinsamer Python-Bot und `grid-navigation/1`, zweimal acht Schritte, Reset, parallele Instanzen, Weltwechsel, späte Antwort und zehn negative Kopplungsfälle. Beide Journale unabhängig rekonstruiert und mit vorhandenen Unity-Web-Journalen fachlich verglichen.
-- T5.3 — teilweise umgesetzt: sichtbares Editor-Spiel und verpacktes Windows-Spiel mit gerendertem Bild und Diagnoseexport abgenommen. PIE-Mehrfensterbetrieb, Live-Betrieb, offizielle Replaydienste und weitere Plattformen bleiben offen.
+- T5.3 — teilweise umgesetzt: sichtbares Editor-Spiel und verpacktes Windows-Spiel mit gerendertem Bild und Diagnoseexport abgenommen. Ab 0.30.0 zusätzlich PIE mit zwei Fenstern unter einem Prozess, getrennten GameInstance-Sitzungen und unabhängig geprüften Journalen. Live-Betrieb mit Engine-Uhr ab 0.33.0 geprüft; offizielle Replaydienste und weitere Plattformen bleiben offen.
 
 Abhängigkeiten: T4-Aufgabenprofil und Referenzbot, T2-Verbindung, Engine-/Buildzugang. Abnahme: derselbe externe Bot steuert Unity und Unreal unverändert ohne Engineabfragen in der KI; nur Adapter und Verbindungskonfiguration wechseln. Ergebnis-/Replayvergleich und Reproduzierbarkeitsgrenzen dokumentieren. Community: C4 Unreal-Vorstellung mit vergleichbarem Beispiel.
 
@@ -101,6 +101,6 @@ Am 17.12.2026 in 0.21.0 lokal umgesetzt: gemeinsame Begrenzungsbausteine und Pre
 
 ## Nächster konkret umsetzbarer Schritt
 
-T2.4: denselben nativen und Browser-Rasterlauf auf echten macOS-ARM64- und Linux-x64-Umgebungen abnehmen; Paketinstallation, Prozesslebenszyklus und Browserzugriff auf Loopback getrennt prüfen. T4: HTTPS-/Browsermatrix und natives IL2CPP bleiben gesonderte Aufgaben. T5: PIE-Mehrfensterbetrieb, Live-Modus und weitere Unreal-Plattformen bleiben offen. Geplante Modi/Plattformen nicht als abgenommen bezeichnen.
+0.33.0 (Live-Modus), 0.32.0 (natives Windows-IL2CPP) und 0.31.0 (lokales Unity-Web HTTPS/WSS) sind abgenommen. T4/T5: erweiterte Browsermatrix und weitere Plattformen gesondert. T2.4 bleibt für macOS ARM64 offen. Linux-Installationspaket, Signierung und CI folgen mit T6. Geplante Modi/Plattformen nicht als abgenommen bezeichnen.
 
-HTTPS-Web-Builds, allgemeine Teilnehmer-/Ergebnis-/Replaydienste für neue Profile und Remote bleiben gesonderte Abnahmen. C2-Unterlagen bleiben vorbereitet; externe Kontakte und Veröffentlichung benötigen weiterhin den jeweiligen Auftrag.
+Fremd gehostetes HTTPS, allgemeine Teilnehmer-/Ergebnis-/Replaydienste für neue Profile und Remote bleiben gesonderte Abnahmen. C2-Unterlagen bleiben vorbereitet; externe Kontakte und Veröffentlichung benötigen weiterhin den jeweiligen Auftrag.

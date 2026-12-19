@@ -5,7 +5,8 @@
     "seed": "none",
     "capabilities": {
         "modes": [
-            "steps"
+            "steps",
+            "live"
         ],
         "reset": true,
         "headless": true,
@@ -13,7 +14,8 @@
         "replay": "exact",
         "reproducibility": "environment",
         "timeAuthorities": {
-            "steps": "host"
+            "steps": "host",
+            "live": "engine"
         }
     },
     "observation": {

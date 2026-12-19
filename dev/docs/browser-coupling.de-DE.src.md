@@ -22,7 +22,7 @@ Danach `observe` mit monotoner Request-ID, aktueller Episode, Tick und profilier
 
 Maximal 16 Freigaben/aktive Verbindungen zusammen, acht WebSockets, 32 TCP-Verbindungen, zwölf Upgradeversuche pro Sekunde, 120 Nachrichten pro Sekunde und Verbindung. Frames und Ausgangspuffer auf 65.536 Byte begrenzt, binäre Frames und Kompression nicht angeboten. Nicht authentifizierte Verbindung nach drei Sekunden schließen. Aktive Freigabe standardmäßig fünf Minuten gültig, lokal begrenzt auf höchstens eine Stunde. Ablauf beendet den Agenten. Keine unbegrenzte Sitzung oder automatische Wiederverbindung. ProcessAgent-Fristen gelten zusätzlich.
 
-Origin-Bindung schützt nicht vor fremdem Code/XSS innerhalb derselben freigegebenen Origin. Ticketbesitz ist eine lokale Steuerberechtigung, keine Personenerkennung oder offizielle Wettbewerbsidentität. Seiten müssen entsprechend vertrauenswürdig sein. Das Beispiel wurde mit einer lokalen HTTP-Seite geprüft; HTTPS-Web-Builds, Browserregeln für lokale Netzverbindungen und andere Browser benötigen eigene Abnahme. Kein Remote-Hosting, TLS-Dienst oder allgemeiner Login implementiert.
+Origin-Bindung schützt nicht vor fremdem Code/XSS innerhalb derselben freigegebenen Origin. Ticketbesitz ist eine lokale Steuerberechtigung, keine Personenerkennung oder offizielle Wettbewerbsidentität. Seiten müssen entsprechend vertrauenswürdig sein. Das Rasterbeispiel wurde mit lokaler HTTP-Seite und ab 0.31.0 zusätzlich mit lokalem HTTPS/WSS auf Loopback geprüft. Fremd gehostete HTTPS-Seiten, andere Browser und öffentliche Zertifikate benötigen eigene Abnahme. Kein Remote-Hosting oder allgemeiner Login implementiert. `ListenBrowserCoupling({ tls })` liefert `wss://127.0.0.1` mit demselben Host- und Origin-Schutz.
 
 ## Sichtbarer lokaler Schnellstart
 
@@ -37,6 +37,6 @@ Die ausgegebene lokale Seitenadresse öffnen, Ticket binnen 60 Sekunden aus dem 
 
 ## Tatsächlich geprüfte Fälle
 
-`npm run test:profiles`, `npm run test:coupling`; auch in test:challenge, test:transport und npm test eingebunden. Für echte Chromium-Tests `AIGCF_REFERENCE_ROOT` auf einen lokalen Oxyd-ai-challenge-Ordner mit Playwright/deps.mjs setzen; ohne diese Voraussetzung werden Browserfälle ausdrücklich übersprungen.
+`npm run test:profiles`, `npm run test:coupling`; auch in test:challenge, test:transport und npm test eingebunden. Für echte Chromium-Tests `AIGCF_REFERENCE_ROOT` auf einen lokalen Oxyd-ai-challenge-Ordner mit Playwright/deps.mjs setzen; ohne diese Voraussetzung werden Browserfälle ausdrücklich übersprungen. `npm run test:linux-grid` wiederholt auf Ubuntu 24.04 in WSL2 die Prozess-, Raster- und Browserfälle mit Playwright 1.62.1 und headless Chromium. Dafür werden Node 22.19.0, NSS und ALSA lokal entpackt, ohne die Windows-Installation zu ersetzen. macOS bleibt aus.
 
 Native Python-Referenz und echte Browserkopplung: identische acht Aktionen und Ergebnis, Aktionsnachspiel, Reset mit neuer Episode, sichtbare Bedienung. Schutzfälle: falsche Origin/Host, verbrauchtes/abgelaufenes Ticket, Ablauf aktiver Freigabe, fehlende Authentifizierung, keine unbekannte Agentenwahl, alte Episode, doppelter Tick, Zusatzbefehl, fehlende Reset-Fähigkeit, zwei isolierte Verbindungen, Widerruf während ausstehender Anfrage und globaler Stop. Bestehende 0.2.0-Transporte bleiben separat geprüft.

@@ -20,7 +20,11 @@ namespace Aigcf.Editor {
             PlayerSettings.defaultScreenWidth = 960; PlayerSettings.defaultScreenHeight = 720;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed; PlayerSettings.resizableWindow = true;
             PlayerSettings.runInBackground = true;
-            PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, ScriptingImplementation.Mono2x);
+            // Default remains Mono; IL2CPP acceptance sets AIGCF_UNITY_SCRIPTING=il2cpp.
+            var scripting = Environment.GetEnvironmentVariable("AIGCF_UNITY_SCRIPTING");
+            var backend = string.Equals(scripting, "il2cpp", StringComparison.OrdinalIgnoreCase)
+                ? ScriptingImplementation.IL2CPP : ScriptingImplementation.Mono2x;
+            PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, backend);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { "Assets/AIGCF/Grid.unity" }, locationPathName = target,
                 target = BuildTarget.StandaloneWindows64, options = BuildOptions.None

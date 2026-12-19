@@ -3,12 +3,16 @@ const _Object = (_properties) => ({ type: "object", properties: _properties, req
 const POSITION = { type: "array", minItems: 2, maxItems: 2, "x-unit": "cell", items: { type: "integer", minimum: 0, maximum: 4 } };
 export const GRID_PROFILE = {
     contract: GAME_PROFILE_VERSION, id: "grid-navigation", version: 1, seed: "none",
-    capabilities: { modes: ["steps"], reset: true, headless: true, players: 1, replay: "exact", reproducibility: "environment", timeAuthorities: { steps: "host" } },
+    capabilities: {
+        modes: ["steps", "live"], reset: true, headless: true, players: 1, replay: "exact", reproducibility: "environment",
+        timeAuthorities: { steps: "host", live: "engine" },
+    },
     observation: _Object({ position: POSITION, target: POSITION, bounds: { ...POSITION, items: { type: "integer", minimum: 1, maximum: 5 } } }),
     action: _Object({ move: { type: "string", enum: ["stay", "right", "left", "up", "down"] } }),
     result: _Object({ success: { type: "boolean" }, steps: { type: "integer", minimum: 0, maximum: 40 } }),
 };
 export const GRID_REQUIREMENTS = { contract: GAME_PROFILE_VERSION, profiles: [{ id: GRID_PROFILE.id, versions: [1] }], mode: "steps", required: ["reset", "headless"], replay: "exact" };
+export const GRID_LIVE_REQUIREMENTS = { ...GRID_REQUIREMENTS, mode: "live" };
 
 // Engine-independent reference task, not a Unity or Unreal integration.
 export class GridReference {

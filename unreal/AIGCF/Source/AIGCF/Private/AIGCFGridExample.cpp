@@ -54,7 +54,8 @@ void AAIGCFGridExample::BeginPlay()
     Super::BeginPlay();
     Session = GridComponent->GetSession();
     if (auto controller = GetWorld()->GetFirstPlayerController()) controller->SetViewTarget(this);
-    if (ConnectFromEnvironment)
+    // PIE multi-window acceptance drives sessions from the editor command.
+    if (ConnectFromEnvironment && FPlatformMisc::GetEnvironmentVariable(TEXT("AIGCF_UNREAL_PIE_ACCEPT")) != TEXT("1"))
     {
         const FString runs = FPlatformMisc::GetEnvironmentVariable(TEXT("AIGCF_UNREAL_RUNS"));
         RequestedRuns = runs == TEXT("2") ? 2 : 1;
@@ -94,7 +95,7 @@ void AAIGCFGridExample::Tick(float _deltaTime)
 {
     Super::Tick(_deltaTime);
     if (auto controller = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr) controller->SetViewTarget(this);
-    if (!ConnectFromEnvironment || !Session || Exported) return;
+    if (!ConnectFromEnvironment || FPlatformMisc::GetEnvironmentVariable(TEXT("AIGCF_UNREAL_PIE_ACCEPT")) == TEXT("1") || !Session || Exported) return;
     if (AwaitingReset)
     {
         if (Session->IsReady() && Session->GetSteps() == 0)

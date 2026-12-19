@@ -39,12 +39,12 @@ npm run example:bolo-process
 
 Der CLI-Einstieg startet zwei frische Prozesse/Sitzungen mit dem bestehenden Python-tracking-1-Bot (Wrapper `dev/pilots/bolo-reference/process-bot.py`). Keine neue Strategie: dieselbe bekannte öffentliche Übung, Seed 7. Hostseitig vorhandene Challenge/Gate/Adapter-Prüfungen; kein REST-Port erforderlich. Ergebnis und beide Originalreplays unter `.local/bolo-process/`, unabhängige Replayprüfung und Vergleich ohne Wandzeit. Abbruch mit Ctrl+C beendet Prozess und Sitzung. CLI-stdout enthält nur das Ergebnis, Fehler gehen nach stderr mit Exitcode 1.
 
-Windows-x64-Abnahme am 17.12.2026: zweimal 323 Ticks / 81 Entscheidungen, Referenzfall gelöst, beide Replays gültig und vergleichbar. Kein Blindtest und kein Training. macOS ARM64 und Linux x64 sowie Browserkopplung noch nicht abgenommen.
+Windows-x64-Abnahme am 17.12.2026: zweimal 323 Ticks / 81 Entscheidungen, Referenzfall gelöst, beide Replays gültig und vergleichbar. Dieselbe Prozessabnahme am 18.12.2026 unter Ubuntu 24.04.3 in WSL2 mit Node 22.19.0 und Python 3.12.3. Kein Blindtest und kein Training. macOS ARM64 ist weiterhin nicht abgenommen. Die Browserkopplung ist ein separater Vertrag.
 
 ## Abnahme und nächste Schnittstellenarbeit
 
 `npm run test:process` und eingebunden in `npm run test:challenge`/`npm test`: fragmentierte Frames, zwei isolierte Prozesse, Version/Session/Episode, Framegröße, EOF/Absturz, Timeout, konkurrierende Anfrage, Stoppen und keine Wiederholung. Der echte Python-/Bolo-Lauf ist zusätzlich auszuführen; ein reiner Protokolltest ersetzt ihn nicht.
 
-Spielprofilschemas, Vektoren/optionaler Seed, Fähigkeitsaushandlung sowie lokale Browserfreigabe mit Widerruf sind ab 0.23.0 umgesetzt. Wiederverbindung erfordert eine neue Freigabe. Offen bleiben allgemeine Teilnehmer-/Replaydienste, opt-in Remote-Grenze und T2.4-Plattformmatrix. Unity/Unreal müssen die vorhandenen Konformitätsfälle mit ihren echten Enginebindungen nachweisen. Bestehende Loopback-Prüfungen bleiben unverändert.
+Spielprofilschemas, Vektoren/optionaler Seed, Fähigkeitsaushandlung sowie lokale Browserfreigabe mit Widerruf sind ab 0.23.0 umgesetzt. Wiederverbindung erfordert eine neue Freigabe. Offen bleiben allgemeine Teilnehmer-/Replaydienste, opt-in Remote-Grenze, macOS und das Linux-Installationspaket der T2.4-Matrix. Unity/Unreal müssen die vorhandenen Konformitätsfälle mit ihren echten Enginebindungen nachweisen. Bestehende Loopback-Prüfungen bleiben unverändert.
 
 Fortschreibung 0.23.0: gemeinsame Spielprofile und lokale Browserkopplung inzwischen als separate Erweiterungen umgesetzt, siehe [Spielprofile](game-profiles.de-DE.src.md) und [Browserkopplung](browser-coupling.de-DE.src.md). Die obige Prozess-Teilabnahme und deren Plattformgrenzen bleiben erhalten; Remote/Enginepakete weiterhin offen.

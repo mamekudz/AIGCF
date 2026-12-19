@@ -11,6 +11,7 @@ import { ExportPublic, VerifyExport, PrepareGit, PublishGit } from "./dev/tools/
 import { BackupNas } from "./dev/tools/maintenance.mjs";
 import { ServeDocs, StopDocs } from "./dev/tools/preview.mjs";
 import { PrepareServer, ServerStatus, PublishServer, RollbackServer } from "./dev/tools/server.mjs";
+import { RunLinuxGrid } from "./dev/tools/linux-grid.mjs";
 
 export const µProjectTitle = "AIGCF";
 export const µGroups = { collapsed: "all" };
@@ -35,7 +36,7 @@ async function GitStatus() {
 }
 async function Build() { await Exclusive(BuildProject); }
 async function Check() { CheckProject(); }
-async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/input-limits.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/bolo-reference.test.mjs", "dev/tests/tester-kit.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-native.test.mjs", "dev/tests/extension-version.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs"], { stdio: "inherit" }); }); }
+async function Test() { await Exclusive(() => { BuildProject(); Run(process.execPath, ["--test", "dev/tests/project.test.mjs", "dev/tests/challenge.test.mjs", "dev/tests/input-limits.test.mjs", "dev/tests/transport.test.mjs", "dev/tests/python.test.mjs", "dev/tests/bolo-reference.test.mjs", "dev/tests/tester-kit.test.mjs", "dev/tests/clock.test.mjs", "dev/tests/browser-agent.test.mjs", "dev/tests/bolo-native.test.mjs", "dev/tests/extension-version.test.mjs", "dev/tests/bolo-replay-analysis.test.mjs", "dev/tests/bolo-learning.test.mjs", "dev/tests/private-git.test.mjs", "dev/tests/heatmap.test.mjs", "dev/tests/multiplayer.test.mjs", "dev/tests/package.test.mjs", "dev/tests/coupling-tls.test.mjs", "dev/tests/coupling-live.test.mjs"], { stdio: "inherit" }); }); }
 async function PilotServe() { await ServeBoloPilot(); }
 async function PilotStop() { await StopBoloPilot(); }
 async function Serve() { await ServeDocs(); }
@@ -61,6 +62,7 @@ async function ServerPrepare() { await Exclusive(PrepareServer); }
 async function ServerInspect() { ServerStatus(); }
 async function ServerPublish() { await Exclusive(PublishServer); }
 async function ServerRollback() { await Exclusive(RollbackServer); }
+async function LinuxGrid() { await Exclusive(RunLinuxGrid); }
 
 const INFO = 'Info<context="µGroup"/>'.i18xRegister();
 const DEVELOPMENT = 'Development<context="µGroup"/>'.i18xRegister();
@@ -99,7 +101,8 @@ for (const [task, name, group, label, description, writes] of [
     [ServerPrepare, "server:prepare", PUBLICATION, 'Prepare server publication<context="µDisplayName"/>'.i18xRegister(), 'Validate private configuration and create a local release archive.<context="µDescription"/>'.i18xRegister(), true],
     [ServerInspect, "server:status", PUBLICATION, 'Check server status<context="µDisplayName"/>'.i18xRegister(), 'Read current, previous and pending release identifiers over SSH.<context="µDescription"/>'.i18xRegister()],
     [ServerPublish, "server:publish", PUBLICATION, 'Publish to server<context="µDisplayName"/>'.i18xRegister(), 'Upload, activate and verify a release; restore the previous release on failure.<context="µDescription"/>'.i18xRegister(), true],
-    [ServerRollback, "server:rollback", PUBLICATION, 'Roll back server publication<context="µDisplayName"/>'.i18xRegister(), 'Restore and verify the previous server release.<context="µDescription"/>'.i18xRegister(), true]
+    [ServerRollback, "server:rollback", PUBLICATION, 'Roll back server publication<context="µDisplayName"/>'.i18xRegister(), 'Restore and verify the previous server release.<context="µDescription"/>'.i18xRegister(), true],
+    [LinuxGrid, "test:linux-grid", DEVELOPMENT, 'Run Linux x64 grid acceptance<context="µDisplayName"/>'.i18xRegister(), 'Install the locked package in WSL Ubuntu and run the grid, browser and optional Bolo process checks.<context="µDescription"/>'.i18xRegister(), true]
 ]) {
     task.displayName = name;
     task.µGroup = group;
@@ -120,3 +123,4 @@ export { PrivatePrepare as "private:prepare", PrivatePublish as "private:publish
 export { PilotServe as "serve:bolo-pilot", PilotStop as "stop:bolo-pilot" };
 export { BackupCheck as "backup:check" };
 export { TesterPrepare as "tester:prepare" };
+export { LinuxGrid as "test:linux-grid" };

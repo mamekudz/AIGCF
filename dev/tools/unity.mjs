@@ -1,10 +1,13 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync, unlinkSync } from "node:fs";
 import { resolve, dirname, isAbsolute, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { CreateGridHost as CreateUnityHost, GridGrant as UnityGrant } from "./grid-host.mjs";
-export { CreateUnityHost, UnityGrant };
+import { isDeepStrictEqual } from "node:util";
+import { GRID_CONFORMANCE } from "../../examples/grid.mjs";
+import { CreateGridHost as CreateUnityHost, GridGrant as UnityGrant, GridLiveGrant as UnityLiveGrant } from "./grid-host.mjs";
+import { VerifyUnityReplay } from "./unity-replay.mjs";
+export { CreateUnityHost, UnityGrant, UnityLiveGrant };
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 export const UNITY_PACKAGE = resolve(ROOT, "unity/com.aigcf.integration");
@@ -66,20 +69,83 @@ export async function PrepareUnityProject(_target = "Win64") {
     copyFileSync(resolve(UNITY_PACKAGE, "Samples~/Grid/Grid.unity.meta"), resolve(project, "Assets/AIGCF/Grid.unity.meta"));
     return project;
 }
-export async function BuildWindowsPlayer() {
+export async function BuildWindowsPlayer(_options = {}) {
+    const il2cpp = _options.il2cpp === true;
     const project = await PrepareUnityProject();
-    const directory = resolve(ROOT, ".local/unity-player");
+    const directory = resolve(ROOT, il2cpp ? ".local/unity-player-il2cpp" : ".local/unity-player");
+    const owner = il2cpp ? "aigcf-unity-player-il2cpp/1" : "aigcf-unity-player/1";
     const marker = resolve(directory, "aigcf-build.json");
-    if (existsSync(directory) && (!existsSync(marker) || JSON.parse(readFileSync(marker)).owner !== "aigcf-unity-player/1")) throw new Error("unity_player_directory_not_owned");
+    if (existsSync(directory) && (!existsSync(marker) || JSON.parse(readFileSync(marker)).owner !== owner)) throw new Error("unity_player_directory_not_owned");
     mkdirSync(directory, { recursive: true });
-    writeFileSync(marker, JSON.stringify({ owner: "aigcf-unity-player/1" }) + "\n");
+    writeFileSync(marker, JSON.stringify({ owner }) + "\n");
     const executable = resolve(directory, "AIGCF-Grid.exe");
     await _Editor(["-batchmode", "-nographics", "-quit", "-projectPath", project, "-buildTarget", "Win64",
-        "-executeMethod", "Aigcf.Editor.GridSceneTools.BuildWindowsPlayer", "-logFile", resolve(ROOT, ".local/unity-player-build.log")],
-    { AIGCF_UNITY_PLAYER: executable });
+        "-executeMethod", "Aigcf.Editor.GridSceneTools.BuildWindowsPlayer",
+        "-logFile", resolve(ROOT, il2cpp ? ".local/unity-player-il2cpp-build.log" : ".local/unity-player-build.log")],
+    { AIGCF_UNITY_PLAYER: executable, AIGCF_UNITY_SCRIPTING: il2cpp ? "il2cpp" : "mono" }, il2cpp ? 1200000 : 300000);
     if (!existsSync(executable)) throw new Error("player_output_missing");
-    console.log("Windows player: " + executable);
+    if (il2cpp) {
+        if (!existsSync(resolve(directory, "GameAssembly.dll"))) throw new Error("il2cpp_gameassembly_missing");
+        if (existsSync(resolve(directory, "MonoBleedingEdge"))) throw new Error("il2cpp_build_still_contains_mono");
+    }
+    console.log((il2cpp ? "Windows IL2CPP player: " : "Windows player: ") + executable);
     return executable;
+}
+async function _RunPlayer(_executable, _env, _timeoutMs = 180000) {
+    await new Promise((_resolve, _reject) => {
+        const child = spawn(_executable, [], { windowsHide: false, stdio: "ignore", env: { ...process.env, ..._env }, cwd: dirname(_executable) });
+        const timeout = setTimeout(() => { child.kill(); _reject(new Error("unity_player_timeout")); }, _timeoutMs);
+        child.once("error", (_error) => { clearTimeout(timeout); _reject(_error); });
+        child.once("exit", (_code) => { clearTimeout(timeout); _code === 0 || _code === null ? _resolve() : _reject(new Error("unity_player_exit_" + _code)); });
+    });
+}
+async function _AcceptPlayer(_executable, _evidence, _grantFactory, _env, _expect) {
+    mkdirSync(_evidence, { recursive: true });
+    for (const name of ["run-1.json", "run-2.json", "acceptance.json", "failure.json"]) {
+        const file = resolve(_evidence, name);
+        if (existsSync(file)) unlinkSync(file);
+    }
+    const host = await CreateUnityHost();
+    try {
+        const grant = _grantFactory(host);
+        await _RunPlayer(_executable, {
+            AIGCF_UNITY_URL: grant.url, AIGCF_UNITY_TICKET: grant.ticket, AIGCF_UNITY_EVIDENCE: _evidence,
+            AIGCF_UNITY_RUNS: "2", AIGCF_UNITY_AUTOEXIT: "1", ..._env,
+        }, 300000);
+        if (existsSync(resolve(_evidence, "failure.json"))) throw new Error("unity_player_acceptance_failed: " + readFileSync(resolve(_evidence, "failure.json"), "utf8"));
+        const report = JSON.parse(readFileSync(resolve(_evidence, "acceptance.json"), "utf8"));
+        const replays = [1, 2].map((_run) => JSON.parse(readFileSync(resolve(_evidence, `run-${_run}.json`), "utf8")));
+        const verified = replays.map(VerifyUnityReplay);
+        if (report.runs !== 2 || report.platform !== "WindowsPlayer" || report.success !== true ||
+            report.x !== 4 || report.y !== 4 || report.steps < 8 || report.steps > 40 ||
+            verified.some((_result) => _result.result.success !== true || _result.result.steps !== report.steps) ||
+            JSON.stringify(replays).includes(grant.ticket)) throw new Error("unity_player_acceptance_missing");
+        for (const [key, value] of Object.entries(_expect)) {
+            if (report[key] !== value) throw new Error("unity_player_acceptance_missing:" + key);
+        }
+        if (_expect.mode !== "live") {
+            if (!isDeepStrictEqual(replays[0].actions, GRID_CONFORMANCE.actions) ||
+                !isDeepStrictEqual(replays[1].actions, GRID_CONFORMANCE.actions)) throw new Error("unity_player_actions_mismatch");
+        }
+        writeFileSync(resolve(_evidence, "verification.json"), JSON.stringify({
+            ..._expect, records: verified, mode: report.mode, steps: report.steps,
+        }, null, 4) + "\n");
+        return { report, verified };
+    } finally { await host.Close(); }
+}
+export async function TestWindowsIl2CppPlayer() {
+    const executable = await BuildWindowsPlayer({ il2cpp: true });
+    const result = await _AcceptPlayer(executable, resolve(ROOT, ".local/unity-evidence/il2cpp-player"),
+        UnityGrant, { AIGCF_UNITY_MODE: "steps" }, { scriptingBackend: "IL2CPP", mode: "steps" });
+    console.log("Windows IL2CPP player: two Python runs and independent replays passed.");
+    return result;
+}
+export async function TestUnityLive() {
+    const executable = await BuildWindowsPlayer();
+    const result = await _AcceptPlayer(executable, resolve(ROOT, ".local/unity-evidence/live-player"),
+        UnityLiveGrant, { AIGCF_UNITY_MODE: "live" }, { mode: "live", timeAuthority: "engine", scriptingBackend: "Mono" });
+    console.log("Unity live player: engine-clock runs reached the goal with verified journals.");
+    return result;
 }
 export function UnityWebFingerprint() {
     const hash = createHash("sha256");
@@ -139,6 +205,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
         process.stdin.resume(); process.stdin.on("data", Grant);
         process.once("SIGINT", async () => { await host.Close(); process.stdin.pause(); });
     } else if (process.argv[2] === "build-player") await BuildWindowsPlayer();
+    else if (process.argv[2] === "build-player-il2cpp") await BuildWindowsPlayer({ il2cpp: true });
+    else if (process.argv[2] === "player-il2cpp") await TestWindowsIl2CppPlayer();
+    else if (process.argv[2] === "live") await TestUnityLive();
     else if (process.argv[2] === "build-web") await BuildWebPlayer();
     else await TestUnity();
 }

@@ -57,7 +57,7 @@ test("single-use grants bind origin, host and registered agent before process st
         assert.equal(counts.stops, 1);
         assert.throws(() => _Grant(service, { agent: "unregistered" }));
         assert.throws(() => _Grant(service, { origin: "null" }));
-        assert.throws(() => _Grant(service, { requirements: { ...GRID_REQUIREMENTS, mode: "live" } }));
+        assert.throws(() => _Grant(service, { requirements: { ...GRID_REQUIREMENTS, mode: "unknown" } }));
     } finally { await service.Close(); }
 });
 

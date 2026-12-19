@@ -43,14 +43,14 @@ Diese operativen deutschen Dateien werden direkt gepflegt; keine parallelen `.sr
 
 Die Anbieterimporte sind anhand ihrer Dokumentation eingerichtet; separate Claude-/Gemini-/Grok-Laufzeittests wurden nicht durchgeführt.
 
-Externe lokale KI-Prozesse: [Prozessvertrag und Python-/Bolo-Lauf](../../dev/docs/process-agent.de-DE.src.md), ab Entwicklungsstand 0.22.0 lokal auf Windows geprüft; weitere Plattformen offen; Browserkopplung siehe folgenden Abschnitt.
+Externe lokale KI-Prozesse: [Prozessvertrag und Python-/Bolo-Lauf](../../dev/docs/process-agent.de-DE.src.md), ab Entwicklungsstand 0.22.0 lokal auf Windows und ab 0.29.0 unter Ubuntu 24.04 in WSL2 geprüft; macOS offen; Browserkopplung siehe folgenden Abschnitt.
 
 Gemeinsame Enginegrundlage ab 0.23.0: [Spielprofile und Fähigkeiten](../../dev/docs/game-profiles.de-DE.src.md), [authentifizierte Browserkopplung und sichtbarer Schnellstart](../../dev/docs/browser-coupling.de-DE.src.md). Erste Unity- und Unreal-Bindungen siehe unten.
 
 Unity ab 0.24.0: [Paket, Szene, gemeinsamer Python-Bot und Engine-Abnahme](../../dev/docs/unity.de-DE.src.md). Windows-Editor 2022.3.13f1 geprüft.
 
-Unity 0.25.0 ergänzt den lokalen Windows-Player-Build, grafische Editor-/Player-Abnahme und exportierbare, unabhängig geprüfte Raster-Diagnosejournale. Siehe dieselbe Unity-Fachquelle; Web und weitere Plattformen bleiben offen.
+Unity 0.25.0 ergänzt den lokalen Windows-Player-Build, grafische Editor-/Player-Abnahme und exportierbare, unabhängig geprüfte Raster-Diagnosejournale. Ab 0.32.0 ist zusätzlich der native Windows-IL2CPP-Player automatisiert abgenommen. Siehe dieselbe Unity-Fachquelle; weitere Plattformen bleiben offen.
 
-Unity-Web ab 0.26.0: [lokaler WebGL-Build, authentifizierte Browserkopplung und Replaydownload](../../dev/docs/unity-web.de-DE.src.md). Echtes WASM/IL2CPP unter Windows/Edge und lokalem HTTP geprüft; kein HTTPS-/Remote-Nachweis.
+Unity-Web ab 0.26.0: [lokaler WebGL-Build, authentifizierte Browserkopplung und Replaydownload](../../dev/docs/unity-web.de-DE.src.md). Echtes WASM/IL2CPP unter Windows/Edge und lokalem HTTP geprüft; ab 0.31.0 zusätzlich lokales HTTPS/WSS auf Loopback. Fremd gehostetes HTTPS und Remote bleiben offen.
 
-Unreal ab 0.27.0, sichtbar und verpackt ab 0.28.0: [englischer Schnellstart](../../unreal/AIGCF/README.md), [C++-Plugin, Blueprint und Replayprüfung](../../dev/docs/unreal.de-DE.src.md). Windows-Editor 5.8.4 kopflos, als Editor-Spiel und als Windows-Spiel geprüft. PIE-Mehrfensterbetrieb bleibt offen.
+Unreal ab 0.27.0, sichtbar und verpackt ab 0.28.0, PIE ab 0.30.0, Live ab 0.33.0: [englischer Schnellstart](../../unreal/AIGCF/README.md), [C++-Plugin, Blueprint und Replayprüfung](../../dev/docs/unreal.de-DE.src.md). Windows-Editor 5.8.4 kopflos, als Editor-Spiel, als Windows-Spiel, mit zwei PIE-Fenstern und mit Engine-Uhr-Live geprüft.

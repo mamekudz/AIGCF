@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { createServer as createHttpsServer } from "node:https";
 import { once } from "node:events";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { WebSocketServer } from "ws";
@@ -14,10 +15,16 @@ function _Origin(_value) {
         url.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)), "invalid_browser_origin");
     return _value;
 }
+function _Tls(_tls) {
+    if (_tls == null) return null;
+    check(typeof _tls === "object" && _tls.cert != null && _tls.key != null, "invalid_coupling_tls");
+    return { cert: _tls.cert, key: _tls.key };
+}
 
 // Grants are created by local host code, never by an HTTP/browser endpoint.
-export async function ListenBrowserCoupling({ agents: _agents, port: _port = 0, authMs: _authMs = 3000 } = {}) {
+export async function ListenBrowserCoupling({ agents: _agents, port: _port = 0, authMs: _authMs = 3000, tls: _tls } = {}) {
     check(_agents && typeof _agents === "object" && integer(_authMs, 50, 10000) && integer(_port, 0, 65535), "invalid_coupling_config");
+    const tls = _Tls(_tls);
     const agents = new Map(Object.entries(_agents).map(([_id, _agent]) => {
         check(typeof _agent.create === "function" && Array.isArray(_agent.profiles), "invalid_registered_agent");
         return [_id, { create: _agent.create, profiles: structuredClone(_agent.profiles) }];
@@ -25,9 +32,10 @@ export async function ListenBrowserCoupling({ agents: _agents, port: _port = 0, 
     const grants = new Map(), active = new Map(), stopping = new Set();
     let enabled = true, attempts = 0, windowStart = Date.now();
     const peers = new WebSocketServer({ noServer: true, maxPayload: LIMIT, perMessageDeflate: false });
-    const server = createServer((_req, _res) => {
+    const request = (_req, _res) => {
         _res.writeHead(404, { "Cache-Control": "no-store", "Content-Type": "text/plain" }); _res.end("Not found");
-    });
+    };
+    const server = tls ? createHttpsServer(tls, request) : createServer(request);
     server.headersTimeout = 5000;
     server.requestTimeout = 5000;
     server.maxConnections = 32;
@@ -113,7 +121,7 @@ export async function ListenBrowserCoupling({ agents: _agents, port: _port = 0, 
     server.listen(_port, "127.0.0.1");
     try { await once(server, "listening"); }
     catch (_error) { peers.close(); server.close(); throw _error; }
-    const url = `ws://127.0.0.1:${server.address().port}/couple`;
+    const url = `${tls ? "wss" : "ws"}://127.0.0.1:${server.address().port}/couple`;
     const cleanup = setInterval(() => { for (const [key, grant] of grants) if (grant.expiresAt <= Date.now()) grants.delete(key); }, 1000);
     cleanup.unref();
     function Grant({ origin: _origin, agent: _agent, requirements: _requirements, options: _options = {}, ticketMs: _ticketMs = 60000, durationMs: _durationMs = 300000 }) {

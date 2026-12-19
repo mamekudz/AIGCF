@@ -34,6 +34,10 @@ public:
     bool IsReady() const { return State == TEXT("ready"); }
     UFUNCTION(BlueprintPure, Category="AIGCF|Grid")
     FString GetState() const { return State; }
+    UFUNCTION(BlueprintPure, Category="AIGCF|Grid")
+    FString GetMode() const { return Mode; }
+    UFUNCTION(BlueprintPure, Category="AIGCF|Grid")
+    bool IsLive() const { return Mode == TEXT("live"); }
     // Returns verified diagnostic JSON in memory; no network-selected file paths.
     UFUNCTION(BlueprintCallable, Category="AIGCF|Grid")
     FString ExportReplay() const;
@@ -51,9 +55,13 @@ private:
     TSharedPtr<IWebSocket> Socket;
     FString State = TEXT("disconnected");
     FString Episode;
+    FString Mode;
+    FString TimeAuthority;
     int32 Generation = 0;
     int32 RequestId = 0;
+    int32 PendingTick = -1;
     double Deadline = 0;
+    double LiveDeadlineSeconds = 0.1;
     FDelegateHandle WorldCleanupHandle;
     TWeakObjectPtr<UWorld> SessionWorld;
     void Receive(const FString& _text);

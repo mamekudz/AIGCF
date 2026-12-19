@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CheckExtensionVersion } from "../tools/extension-version.mjs";
 
-const RELEASE = { main: 0, minor: 1, revision: 0, info: ['Initial beta.<context="release note"/>'] };
+const RELEASE = { main: 0, minor: 1, revision: 0, info: ['Initial beta.<context="release note"/>'], date: "2026-12-16 12:00" };
 
 test("extension version is independent and matches its own manifest", () => {
     assert.equal(CheckExtensionVersion(), "0.2.4");

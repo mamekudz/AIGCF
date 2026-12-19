@@ -1,6 +1,6 @@
 # Unreal: Rasteraufgabe mit C++ und Blueprints
 
-Stand 0.28.0. Das [Quellplugin](../../unreal/AIGCF/README.md) bindet dieselbe Aufgabe `grid-navigation/1` wie [Unity](unity.de-DE.src.md) an den vorhandenen [Loopback-Host](browser-coupling.de-DE.src.md). Die Engine verwaltet die Welt, der Host startet den unveränderten [Python-Bot](../pilots/grid/bot.py). Kein Browser und keine Python-Installation innerhalb von Unreal erforderlich.
+Stand 0.33.0. Das [Quellplugin](../../unreal/AIGCF/README.md) bindet dieselbe Aufgabe `grid-navigation/1` wie [Unity](unity.de-DE.src.md) an den vorhandenen [Loopback-Host](browser-coupling.de-DE.src.md). Die Engine verwaltet die Welt, der Host startet den unveränderten [Python-Bot](../pilots/grid/bot.py). Kein Browser und keine Python-Installation innerhalb von Unreal erforderlich. Live-Modus mit Engine-Uhr ist ab 0.33.0 lokal abgenommen (`npm run test:unreal-live`).
 
 ## Start unter Windows x64
 
@@ -18,12 +18,12 @@ npm run test:unreal
 
 - `npm run unreal:build` baut `AIGCFGridEditor` (Development, Win64), kompiliert den Blueprint und speichert ihn mit der Map. Dafür wird noch kein Bot benötigt.
 - `npm run example:unreal` baut und startet die Map als Editor-Spiel (`-game`). Die Kamera blickt auf das Raster; Cyan markiert den Agenten, Grün das Ziel. Die Kopplung beginnt erst, wenn die Spielschleife läuft. Das Fenster schließen, um den Lauf zu beenden. Für eine neue Freigabe den Befehl erneut starten.
-- `npm run test:unreal-visual` lässt dasselbe Editor-Spiel zwei Episoden laufen, speichert ein gerendertes Bild und beide Journale und prüft sie unabhängig. `npm run unreal:build-player` erzeugt das Windows-Spiel unter `.local/unreal-player`. `npm run test:unreal-player` baut es und wiederholt die sichtbare Prüfung mit der eigenständigen Programmdatei.
+- `npm run test:unreal-visual` lässt dasselbe Editor-Spiel zwei Episoden laufen, speichert ein gerendertes Bild und beide Journale und prüft sie unabhängig. `npm run unreal:build-player` erzeugt das Windows-Spiel unter `.local/unreal-player`. `npm run test:unreal-player` baut es und wiederholt die sichtbare Prüfung mit der eigenständigen Programmdatei. `npm run test:unreal-pie` startet den Editor, öffnet zwei PIE-Fenster unter einem Prozess und prüft getrennte GameInstance-Sitzungen mit eigenen Tickets. `npm run test:unreal-live` verbindet mit `mode: live`, wendet bei Fristablauf neutrales `stay` an und prüft unabhängig verifizierte Journale.
 - Zum Untersuchen `.local/unreal-grid/AIGCFGrid.uproject` öffnen. Im Inhaltsbrowser `AIGCF/BP_Grid` → `RequestBotStep` zeigt den kompilierten Aufruf von `Step` auf `Session`. Ein direkt geöffneter Editor besitzt kein Ticket. Keine Zugangsdaten im Blueprint speichern.
 
 ## Vertrag und Lebenszyklus
 
-`FAIGCFGrid` beginnt auf `[0,0]`, Ziel `[4,4]`, Feld `[5,5]`, x nach rechts und y nach unten. Schritte bewegen um eine Zelle oder halten an; Randaktionen zählen, verlassen das Feld aber nicht. Das Ziel oder 40 Aktionen beenden die Episode. Viermal `right`, dann viermal `down` ergibt `success=true`, `steps=8`. Keine Physik, kein Seed, kein Live-Modus. Die Darstellungsverzögerung `StepInterval` ist keine zweite Simulationsuhr.
+`FAIGCFGrid` beginnt auf `[0,0]`, Ziel `[4,4]`, Feld `[5,5]`, x nach rechts und y nach unten. Schritte bewegen um eine Zelle oder halten an; Randaktionen zählen, verlassen das Feld aber nicht. Das Ziel oder 40 Aktionen beenden die Episode. Viermal `right`, dann viermal `down` ergibt `success=true`, `steps=8`. Keine Physik, kein Seed. Im Live-Modus ist die Engine die Zeitautorität; `StepInterval` steuert nur die Anzeigetaktung, keine zweite Simulationsuhr.
 
 `UAIGCFGridComponent.GetSession` liefert das `UAIGCFGridSubsystem` der jeweiligen GameInstance. Auf dem Game Thread `Connect` mit lokaler URL und Einmalticket aufrufen. Der Rückgabewert bestätigt den Start, nicht die Kopplung. Über `OnChanged`/`GetState` auf `ready` warten. Nur dann `Step` oder `ResetEpisode` anfordern. Während `waiting` oder `resetting` ist kein zweiter Auftrag erlaubt. Erst die Bestätigung mit neuer Episode setzt Welt und Journal zurück. Vor Reset `ExportReplay` aufrufen; die Funktion liefert nach lokaler Rekonstruktion JSON im Speicher. `Disconnect` beendet die Verbindung. Keine automatische Wiederholung. `EndPlay`, Weltbereinigung und Subsystem-Abbau beenden die jeweilige Sitzung.
 
@@ -44,8 +44,10 @@ npm run replay:unreal -- .local/unreal-grid/Saved/AIGCF/run-2.json
 
 `aigcf-unreal-grid-diagnostic/1` enthält Engine, Plattform, Profil, Aktionen, Endbeobachtung und beide Ergebnisse. Die Prüfung bestätigt Konsistenz, keine Herkunft oder kryptografische Echtheit. Kein offizielles Challenge-Replay: Die Vektorbeobachtung und das seedlose Profil ändern den Vertrag 0.2.0 nicht. Engine-Metadaten unterscheiden sich von Unity; verglichen werden Profil, Aktionen, Beobachtung und Ergebnis.
 
-`examples/grid.mjs` bleibt die Pflegequelle. Der Build übernimmt JSON und Rechtehinweise bytegleich ins Plugin. Die öffentliche Freigabeliste enthält Pluginquellen und Generator, keine erzeugten Unreal-Assets, Binärdateien oder Rohbelege. Das npm-Laufzeitpaket enthält kein Enginepaket. Weitere Engineversionen, macOS, Linux, PIE-Mehrfensterbetrieb, Live-Betrieb, Remote und offizielle Replaydienste sind nicht abgenommen.
+`examples/grid.mjs` bleibt die Pflegequelle. Der Build übernimmt JSON und Rechtehinweise bytegleich ins Plugin. Die öffentliche Freigabeliste enthält Pluginquellen und Generator, keine erzeugten Unreal-Assets, Binärdateien oder Rohbelege. Das npm-Laufzeitpaket enthält kein Enginepaket. Weitere Engineversionen, macOS, Linux, Remote und offizielle Replaydienste sind nicht abgenommen.
 
 Abnahme am 17.12.2026: UE 5.8.4, Windows x64, MSVC 14.44 und Python 3.12. Beide Commandlets ohne Fehler oder Warnungen. Die zwei bytegleichen Journale erreichten `[4,4]` nach je acht Schritten. Bot-Hash, Profil, Aktionen, Beobachtung und Ergebnisse stimmen mit den gespeicherten Unity-Web-Nachweisen von 0.26.0 überein. Kein neuer Unity-Web-Build.
 
-Abnahme am 18.12.2026: derselbe Editor und dasselbe verpackte Windows-Spiel, jeweils zwei Episoden mit dem unveränderten Python-Bot. Beide gerenderten Bilder zeigen das 5×5-Raster und den cyanen Agenten auf dem grünen Zielfeld. Die Journale wurden unabhängig rekonstruiert. Ein Editorfenster mit mehreren PIE-Instanzen wurde nicht geprüft.
+Abnahme am 18.12.2026: derselbe Editor und dasselbe verpackte Windows-Spiel, jeweils zwei Episoden mit dem unveränderten Python-Bot. Beide gerenderten Bilder zeigen das 5×5-Raster und den cyanen Agenten auf dem grünen Zielfeld. Die Journale wurden unabhängig rekonstruiert.
+
+PIE-Abnahme am 18.12.2026 (0.30.0): `AIGCFPieAccept` startet zwei PIE-Fenster unter einem Prozess (`PlayNumberOfClients=2`, `RunUnderOneProcess`). Jede GameInstance erhält ein eigenes Ticket, löst acht Schritte und exportiert ein Journal unter `.local/unreal-evidence/pie`. Die zweite Sitzung bleibt während der ersten bei null Schritten. Live-Abnahme am 19.12.2026 (0.33.0): `npm run test:unreal-live` mit Engine-Uhr und Nachweis unter `.local/unreal-evidence/live`.

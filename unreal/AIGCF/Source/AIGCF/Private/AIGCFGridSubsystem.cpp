@@ -56,7 +56,7 @@ bool UAIGCFGridSubsystem::Connect(const FString& _url, const FString& _ticket)
     if (!world || world->bIsTearingDown) return false;
     Disconnect();
     SessionWorld = world;
-    Grid.Reset(); Actions.Empty(); RequestId = 0; Episode.Empty();
+    Grid.Reset(); Actions.Empty(); RequestId = 0; Episode.Empty(); Mode.Empty(); TimeAuthority.Empty(); PendingTick = -1;
     State = TEXT("pairing"); Deadline = FPlatformTime::Seconds() + 10;
     const int32 generation = Generation;
     TWeakObjectPtr<UAIGCFGridSubsystem> weak(this);
@@ -112,7 +112,9 @@ bool UAIGCFGridSubsystem::Step()
     message->SetStringField(TEXT("episode"), Episode);
     message->SetNumberField(TEXT("tick"), Grid.Steps);
     message->SetObjectField(TEXT("data"), Grid.Observe());
-    State = TEXT("waiting"); Deadline = FPlatformTime::Seconds() + 10;
+    PendingTick = Grid.Steps;
+    State = TEXT("waiting");
+    Deadline = FPlatformTime::Seconds() + (Mode == TEXT("live") ? LiveDeadlineSeconds : 10.0);
     Send(message); OnChanged.Broadcast();
     return true;
 }
@@ -134,22 +136,30 @@ bool UAIGCFGridSubsystem::ResetEpisode()
 void UAIGCFGridSubsystem::Receive(const FString& _text)
 {
     check(IsInGameThread());
-    if (Deadline <= 0 || FPlatformTime::Seconds() >= Deadline) { Fail(); return; }
+    if (Deadline <= 0)
+    {
+        // Live may already have applied a neutral action; ignore the late reply.
+        if (Mode == TEXT("live") && State == TEXT("ready")) return;
+        Fail(); return;
+    }
+    if (FPlatformTime::Seconds() >= Deadline) { Fail(); return; }
     const auto message = AIGCF::Parse(_text);
     if (!message) { Fail(); return; }
     if (State == TEXT("pairing"))
     {
         const TSharedPtr<FJsonObject>* profile = nullptr;
         const TSharedPtr<FJsonObject>* options = nullptr;
-        FString session, episode;
+        FString session, episode, mode, authority;
         if (!Fields(message, { TEXT("type"), TEXT("protocol"), TEXT("session"), TEXT("episode"), TEXT("profile"), TEXT("mode"), TEXT("timeAuthority"), TEXT("options") }) ||
             !StringIs(message, TEXT("type"), TEXT("paired")) || !StringIs(message, TEXT("protocol"), TEXT("aigcf-browser/1")) ||
-            !StringIs(message, TEXT("mode"), TEXT("steps")) || !StringIs(message, TEXT("timeAuthority"), TEXT("host")) ||
+            !message->HasTypedField<EJson::String>(TEXT("mode")) || !message->TryGetStringField(TEXT("mode"), mode) ||
+            !message->HasTypedField<EJson::String>(TEXT("timeAuthority")) || !message->TryGetStringField(TEXT("timeAuthority"), authority) ||
+            !((mode == TEXT("steps") && authority == TEXT("host")) || (mode == TEXT("live") && authority == TEXT("engine"))) ||
             !message->HasTypedField<EJson::String>(TEXT("session")) || !message->TryGetStringField(TEXT("session"), session) || !Uuid(session) ||
             !message->HasTypedField<EJson::String>(TEXT("episode")) || !message->TryGetStringField(TEXT("episode"), episode) || !Uuid(episode) ||
             !message->TryGetObjectField(TEXT("options"), options) || (*options)->Values.Num() != 0 ||
             !message->TryGetObjectField(TEXT("profile"), profile) || !AIGCF::Equal(*profile, AIGCF::LoadData(TEXT("grid-navigation.profile.json")))) { Fail(); return; }
-        Episode = episode;
+        Episode = episode; Mode = mode; TimeAuthority = authority;
         // The socket no longer needs to retain its single-use ticket closure.
         Socket->OnConnected().Clear();
     }
@@ -165,9 +175,17 @@ void UAIGCFGridSubsystem::Receive(const FString& _text)
             const TSharedPtr<FJsonObject>* action = nullptr;
             if (!Fields(message, { TEXT("type"), TEXT("id"), TEXT("episode"), TEXT("tick"), TEXT("data") }) ||
                 !StringIs(message, TEXT("type"), TEXT("action")) || !episode.Equals(Episode, ESearchCase::CaseSensitive) ||
-                !message->HasTypedField<EJson::Number>(TEXT("tick")) || !message->TryGetNumberField(TEXT("tick"), tick) || tick != Grid.Steps ||
-                !message->TryGetObjectField(TEXT("data"), action) || !Grid.Apply(*action)) { Fail(); return; }
+                !message->HasTypedField<EJson::Number>(TEXT("tick")) || !message->TryGetNumberField(TEXT("tick"), tick) ||
+                !message->TryGetObjectField(TEXT("data"), action)) { Fail(); return; }
+            // Live: a late reply for an already advanced engine tick is discarded, not fatal.
+            if (tick != Grid.Steps)
+            {
+                if (Mode != TEXT("live") || tick != PendingTick) { Fail(); return; }
+                PendingTick = -1; State = TEXT("ready"); Deadline = 0; OnChanged.Broadcast(); return;
+            }
+            if (!Grid.Apply(*action)) { Fail(); return; }
             Actions.Add(MakeShared<FJsonValueObject>(*action));
+            PendingTick = -1;
         }
         else if (State == TEXT("resetting"))
         {
@@ -193,7 +211,8 @@ void UAIGCFGridSubsystem::Disconnect()
 void UAIGCFGridSubsystem::CloseSession(bool _failed, bool _alreadyClosed)
 {
     check(IsInGameThread());
-    ++Generation; Deadline = 0; State = _failed ? TEXT("failed") : TEXT("disconnected"); Episode.Empty();
+    ++Generation; Deadline = 0; PendingTick = -1; State = _failed ? TEXT("failed") : TEXT("disconnected");
+    Episode.Empty(); Mode.Empty(); TimeAuthority.Empty();
     if (_failed) UE_LOG(LogTemp, Display, TEXT("AIGCF session failed."));
     if (Socket)
     {
@@ -207,7 +226,17 @@ void UAIGCFGridSubsystem::CloseSession(bool _failed, bool _alreadyClosed)
 
 void UAIGCFGridSubsystem::Tick(float _deltaTime)
 {
-    if (Deadline > 0 && FPlatformTime::Seconds() >= Deadline) Fail();
+    if (Deadline <= 0 || FPlatformTime::Seconds() < Deadline) return;
+    if (Mode == TEXT("live") && State == TEXT("waiting") && PendingTick == Grid.Steps && !Grid.IsDone())
+    {
+        auto stay = MakeShared<FJsonObject>();
+        stay->SetStringField(TEXT("move"), TEXT("stay"));
+        if (!Grid.Apply(stay)) { Fail(); return; }
+        Actions.Add(MakeShared<FJsonValueObject>(stay));
+        PendingTick = -1; State = TEXT("ready"); Deadline = 0; OnChanged.Broadcast();
+        return;
+    }
+    Fail();
 }
 
 void UAIGCFGridSubsystem::Deinitialize()
@@ -226,6 +255,8 @@ FString UAIGCFGridSubsystem::ExportReplay() const
     object->SetStringField(TEXT("format"), TEXT("aigcf-unreal-grid-diagnostic/1"));
     object->SetStringField(TEXT("unreal"), FEngineVersion::Current().ToString());
     object->SetStringField(TEXT("platform"), FPlatformProperties::PlatformName());
+    if (!Mode.IsEmpty()) object->SetStringField(TEXT("mode"), Mode);
+    if (!TimeAuthority.IsEmpty()) object->SetStringField(TEXT("timeAuthority"), TimeAuthority);
     const auto profile = AIGCF::LoadData(TEXT("grid-navigation.profile.json"));
     if (!profile) return FString();
     object->SetObjectField(TEXT("profile"), profile);

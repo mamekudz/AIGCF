@@ -73,6 +73,6 @@ project as disposable: the tools replace its plugin copy, map and Blueprint.
 This pilot supports the local, seedless `grid-navigation/1` step profile only.
 If a test fails, check `.local/unreal-generate.log` and `.local/unreal-engine.log`.
 The headless test does not certify rendering. The visible editor and packaged
-Windows checks do not certify in-editor multi-window PIE, live mode or other
+Windows checks include multi-window PIE under one process. They do not certify live mode or other
 platforms.
 See the [German integration guide](../../dev/docs/unreal.de-DE.src.md).

@@ -1,6 +1,51 @@
 [
     {
         "main": 0,
+        "minor": 33,
+        "revision": 0,
+        "info": [
+            "Add engine-clock live mode for the shared grid in Unity and Unreal with verified deadline handling.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 01:05"
+    },
+    {
+        "main": 0,
+        "minor": 32,
+        "revision": 0,
+        "info": [
+            "Add native Windows IL2CPP player acceptance with automated grid runs and verified diagnostic replays.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 00:48"
+    },
+    {
+        "main": 0,
+        "minor": 31,
+        "revision": 0,
+        "info": [
+            "Add local HTTPS Unity Web serving with WSS coupling and a verified loopback TLS acceptance.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-18 23:59"
+    },
+    {
+        "main": 0,
+        "minor": 30,
+        "revision": 0,
+        "info": [
+            "Add Unreal multi-window PIE acceptance with isolated GameInstance sessions and verified grid replays.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-18 23:45"
+    },
+    {
+        "main": 0,
+        "minor": 29,
+        "revision": 0,
+        "info": [
+            "Add the Linux x64 WSL acceptance for the shared grid, loopback browser and Bolo process run.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-18 23:30"
+    },
+    {
+        "main": 0,
         "minor": 28,
         "revision": 0,
         "info": [

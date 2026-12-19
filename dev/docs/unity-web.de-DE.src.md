@@ -1,6 +1,6 @@
 # Unity-Web-Brücke
 
-Entwicklungsstand 0.26.0, ausschließlich lokal. Die native Unity-Bindung wird um WebGL ergänzt. Build und tatsächliche Abnahme werden in der Übergabe mit Umgebung und Grenzen festgehalten; eine allgemeine HTTPS-/Browser-/Plattformfreigabe folgt daraus nicht.
+Entwicklungsstand 0.31.0, ausschließlich lokal. Die native Unity-Bindung wird um WebGL ergänzt. Build und tatsächliche Abnahme werden in der Übergabe mit Umgebung und Grenzen festgehalten; eine allgemeine öffentliche HTTPS-/Browser-/Plattformfreigabe folgt daraus nicht.
 
 ## Ablauf
 
@@ -31,7 +31,7 @@ node dev/tools/unity-replay.mjs C:/Pfad/aigcf-grid-replay.json
 
 Es bleibt das Format aigcf-grid-diagnostic/1, nun zusätzlich Plattform WebGLPlayer. Alter 0.2.0-Replaykern bleibt unverändert. Konsistenzprüfung ist kein kryptografischer Herkunftsnachweis. Vor Reset/Disconnect exportieren. Disconnect / Stop beziehungsweise Schließen der Seite beendet die Steuerverbindung; Ctrl+C beendet den eigenen Host.
 
-Der lokale Server liefert ausschließlich die drei Seitendateien, vier genau bestimmte Build-Artefakte und geheimnisfreie Konfiguration. Kein allgemeiner Projektdateiserver. Host-/Originprüfung, keine CORS-Wildcards, CSP ohne freie Skriptquellen; WASM-Ausführung explizit erlaubt. Build unkomprimiert, damit kein falsch konfigurierter Content-Encoding-Header vorausgesetzt wird. Keine Serververöffentlichung, HTTPS-Konfiguration, Domain oder Zertifikatsausnahme wird angelegt. Unity-Playerdateien bleiben unter .local/unity-web und außerhalb der öffentlichen Freigabeliste/npm-Paketgrenze.
+Der lokale Server liefert ausschließlich die drei Seitendateien, vier genau bestimmte Build-Artefakte und geheimnisfreie Konfiguration. Kein allgemeiner Projektdateiserver. Host-/Originprüfung, keine CORS-Wildcards, CSP ohne freie Skriptquellen; WASM-Ausführung explizit erlaubt. Build unkomprimiert, damit kein falsch konfigurierter Content-Encoding-Header vorausgesetzt wird. Keine Serververöffentlichung, öffentliche Domain oder Herstellerzertifikatsausnahme wird angelegt. Ab 0.31.0 erzeugt `npm run example:unity-web-https` bzw. `npm run test:unity-web-https` lokal ein eintägiges Self-Signed-Zertifikat unter `.local/unity-web-https`, liefert die Seite über HTTPS und die Kopplung über WSS auf Loopback. Das ist kein Remote-Hosting. Unity-Playerdateien bleiben unter `.local/unity-web` und außerhalb der öffentlichen Freigabeliste/npm-Paketgrenze.
 
 ## Prüfungen und Herstellergrundlage
 

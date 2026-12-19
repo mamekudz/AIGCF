@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, cpSyn
 import { resolve, dirname, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { CreateGridHost, GridGrant } from "./grid-host.mjs";
+import { CreateGridHost, GridGrant, GridLiveGrant } from "./grid-host.mjs";
 import { VerifyUnrealReplay } from "./unreal-replay.mjs";
 import { GRID_CONFORMANCE } from "../../examples/grid.mjs";
 
@@ -117,7 +117,8 @@ function _GameArgs(_projectOrExecutable, _log, _packaged) {
     const window = ["-windowed", "-ResX=960", "-ResY=800", "-log", "-NoSplash", "-NoAnalytics", "-NoCrashReports", "-nop4", "-abslog=" + _log];
     return _packaged ? window : [_projectOrExecutable, "/Game/AIGCF/Grid", "-game", ...window];
 }
-async function _VisibleRun(_executable, _args, _evidence, _cwd) {
+async function _VisibleRun(_executable, _args, _evidence, _cwd, _options = {}) {
+    const live = _options.live === true;
     mkdirSync(_evidence, { recursive: true });
     for (const name of ["run-1.json", "run-2.json", "visual.json", "grid.png"]) {
         const file = resolve(_evidence, name);
@@ -125,17 +126,26 @@ async function _VisibleRun(_executable, _args, _evidence, _cwd) {
     }
     const host = await CreateGridHost();
     try {
-        const grant = GridGrant(host);
+        const grant = live ? GridLiveGrant(host) : GridGrant(host);
         await _Run(_executable, _args, {
             AIGCF_UNREAL_URL: grant.url, AIGCF_UNREAL_TICKET: grant.ticket, AIGCF_UNREAL_EVIDENCE: _evidence,
             AIGCF_UNREAL_RUNS: "2", AIGCF_UNREAL_AUTOEXIT: "1",
+            ...(live ? { AIGCF_UNREAL_MODE: "live" } : {}),
         }, 600000, { cwd: _cwd, hidden: false });
         const report = JSON.parse(readFileSync(resolve(_evidence, "visual.json")));
         const replays = [1, 2].map((_run) => JSON.parse(readFileSync(resolve(_evidence, `run-${_run}.json`))));
         const verified = replays.map(VerifyUnrealReplay);
-        if (!report.screenshot || !_GoalColors(resolve(_evidence, "grid.png")) || report.runs !== 2 || report.steps !== 8 || report.x !== 4 || report.y !== 4 ||
-            !isDeepStrictEqual(replays[0], replays[1]) || !isDeepStrictEqual(replays[0].actions, GRID_CONFORMANCE.actions) ||
-            verified.some((_result) => !isDeepStrictEqual(_result.result, GRID_CONFORMANCE.result))) throw new Error("unreal_visual_acceptance_missing");
+        if (!report.screenshot || !_GoalColors(resolve(_evidence, "grid.png")) || report.runs !== 2 || report.x !== 4 || report.y !== 4 ||
+            report.steps < 8 || report.steps > 40 ||
+            verified.some((_result) => _result.result.success !== true || _result.result.steps !== report.steps) ||
+            JSON.stringify(replays).includes(grant.ticket)) throw new Error("unreal_visual_acceptance_missing");
+        if (!live) {
+            if (report.steps !== 8 || !isDeepStrictEqual(replays[0], replays[1]) ||
+                !isDeepStrictEqual(replays[0].actions, GRID_CONFORMANCE.actions) ||
+                verified.some((_result) => !isDeepStrictEqual(_result.result, GRID_CONFORMANCE.result))) throw new Error("unreal_visual_acceptance_missing");
+        } else if (replays.some((_replay) => _replay.mode !== "live" || _replay.timeAuthority !== "engine")) {
+            throw new Error("unreal_live_mode_missing");
+        }
         return { report, verified };
     } finally { await host.Close(); }
 }
@@ -175,6 +185,48 @@ export async function TestUnrealPlayer() {
     await _VisibleRun(executable, _GameArgs("", resolve(ROOT, ".local/unreal-player.log"), true), resolve(ROOT, ".local/unreal-evidence/player"), dirname(executable));
     console.log("Unreal packaged game: two visible Python runs, rendered screenshot and independent replays passed.");
 }
+export async function TestUnrealLive() {
+    const { engine, project } = await BuildUnreal();
+    await _VisibleRun(resolve(engine, "Engine/Binaries/Win64/UnrealEditor.exe"),
+        _GameArgs(resolve(project, "AIGCFGrid.uproject"), resolve(ROOT, ".local/unreal-live.log"), false),
+        resolve(ROOT, ".local/unreal-evidence/live"), ROOT, { live: true });
+    console.log("Unreal live editor game: engine-clock runs reached the goal with verified journals.");
+}
+export async function TestUnrealPie() {
+    const { engine, project } = await BuildUnreal();
+    const evidence = resolve(ROOT, ".local/unreal-evidence/pie");
+    mkdirSync(evidence, { recursive: true });
+    for (const name of ["pie.json", "pie-0/run-1.json", "pie-1/run-1.json"]) {
+        const file = resolve(evidence, name);
+        if (existsSync(file)) unlinkSync(file);
+    }
+    const host = await CreateGridHost();
+    try {
+        const first = GridGrant(host), second = GridGrant(host);
+        await _Run(resolve(engine, "Engine/Binaries/Win64/UnrealEditor.exe"), [
+            resolve(project, "AIGCFGrid.uproject"),
+            "-ExecCmds=AIGCFPieAccept",
+            "-log", "-NoSplash", "-NoAnalytics", "-NoCrashReports", "-nop4",
+            "-abslog=" + resolve(ROOT, ".local/unreal-pie.log"),
+        ], {
+            AIGCF_UNREAL_URL: first.url,
+            AIGCF_UNREAL_TICKET_0: first.ticket,
+            AIGCF_UNREAL_TICKET_1: second.ticket,
+            AIGCF_UNREAL_EVIDENCE: evidence,
+            AIGCF_UNREAL_PIE_ACCEPT: "1",
+        }, 600000, { hidden: false });
+        const report = JSON.parse(readFileSync(resolve(evidence, "pie.json")));
+        const replays = [0, 1].map((_index) => JSON.parse(readFileSync(resolve(evidence, `pie-${_index}/run-1.json`))));
+        const verified = replays.map(VerifyUnrealReplay);
+        if (!report.passed || report.pieWindows !== 2 || report.runs !== 2 || !report.isolated ||
+            !isDeepStrictEqual(replays[0].actions, GRID_CONFORMANCE.actions) ||
+            !isDeepStrictEqual(replays[1].actions, GRID_CONFORMANCE.actions) ||
+            verified.some((_result) => !isDeepStrictEqual(_result.result, GRID_CONFORMANCE.result))) {
+            throw new Error("unreal_pie_acceptance_missing");
+        }
+        console.log("Unreal PIE: two windows, isolated Python runs and independent replays passed.");
+    } finally { await host.Close(); }
+}
 export async function TestUnreal() {
     const { project, editor, args } = await BuildUnreal();
     const output = resolve(project, "Saved/AIGCF");
@@ -213,6 +265,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
         else if (process.argv[2] === "build-player") await BuildUnrealPlayer();
         else if (process.argv[2] === "visual") await TestUnrealVisual();
         else if (process.argv[2] === "player") await TestUnrealPlayer();
+        else if (process.argv[2] === "live") await TestUnrealLive();
+        else if (process.argv[2] === "pie") await TestUnrealPie();
         else await TestUnreal();
     } finally { closeSync(lock); unlinkSync(lockPath); }
 }
