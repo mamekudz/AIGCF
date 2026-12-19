@@ -1,10 +1,10 @@
 # Aktuelle Übergabe
 
-Stand 19.12.2026: **AIGCF 0.35.1 – macOS-/WebKit-Befunde veröffentlicht.** Release-Datum `2026-12-19 12:51`. `main` und `origin/main` zeigen `0172c6e`. Grundlage war 0.35.0 (`cfe2c80`).
+Stand 19.12.2026: **AIGCF 0.35.1 – macOS-/WebKit-Befunde veröffentlicht.** Release-Datum `2026-12-19 12:51`. Funktionskorrekturen in `0172c6e`; `main` enthält zusätzlich die Wissenspflege. Grundlage war 0.35.0 (`cfe2c80`).
 
 ## Einstieg
 
-Externer Bericht zu 0.35.0: [stone-cube#134](https://github.com/goodgear25/stone-cube/issues/134), macOS 27.2.1 ARM64, Node 25.9, Playwright 1.62.1. Raster über Chromium und WebKit einschließlich LAN-HTTPS→Loopback-WSS gemeldet; Bolo-Pfad fehlte. Fünf Befunde in 0.35.1 behoben. Nachtest gegen Commit `0172c6e`.
+Externer Bericht zu 0.35.0: [stone-cube#134](https://github.com/goodgear25/stone-cube/issues/134), macOS 27.2.1 ARM64, Node 25.9, Playwright 1.62.1. Raster über Chromium und WebKit einschließlich LAN-HTTPS→Loopback-WSS gemeldet; Bolo-Pfad fehlte. Fünf Befunde in 0.35.1 behoben. Nachtest gegen aktuelles `main`, mindestens Commit `0172c6e`.
 
 ## Abnahme dieses Stands
 
