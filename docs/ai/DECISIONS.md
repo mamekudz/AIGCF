@@ -117,3 +117,11 @@ Quelle: 0.32.0, Hub-Modul `windows-il2cpp` und vorhandene VS Build Tools mit MSV
 ## D28 — Live-Modus nutzt ausschließlich die Engine-Uhr (19.12.2026, abgenommen)
 
 Quelle: 0.33.0, bestehender Kopplungsvertrag mit `mode: live` / `timeAuthority: engine`. Die Rasteraufgabe bleibt diskret; Live prüft Fristen und Steuerbarkeit, nicht identische Tickfolgen. Verspätete Antworten werden verworfen; fehlt eine frische Aktion, wendet der Adapter neutrales `stay` an. Kein zweiter Hosttakt. Unity und Unreal nutzen denselben Python-Bot und dieselbe Profil-ID.
+
+## D29 — Fremde HTTPS-Seite koppelt weiter nur an Loopback-WSS (19.12.2026, abgenommen)
+
+Quelle: 0.34.0, Unity-WebGL in Edge 159 auf `https://192.168.0.69`. Die Kopplung bleibt `ListenBrowserCoupling({ tls })` auf `127.0.0.1`; nur die Seiten-Origin und das Seitenzertifikat wechseln. HTTPS-Origins waren im Kopplungsvertrag bereits zulässig. Das ist kein Remote-Transport und keine öffentliche CA.
+
+## D30 — Unity-Web in Playwright Firefox getrennt von Edge (19.12.2026, abgenommen)
+
+Quelle: 0.35.0, Playwright Firefox 153 gegen lokales HTTP, Loopback-HTTPS/WSS und die LAN-HTTPS-Seite. Desktop-Firefox bleibt ein anderer Nachweis. Voraussetzung ist die Playwright-Firefox-Installation im Referenzprojekt, nicht die vorhandene Edge-Hilfe allein.

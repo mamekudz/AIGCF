@@ -46,7 +46,7 @@ test("real Unity WebGL uses the unchanged Python bot, browser grants and indepen
         await invalidClosed;
         await page.waitForFunction(() => document.getElementById("status").textContent === "Disconnected" && document.getElementById("run").disabled);
         await page.fill("#ticket", grant.ticket); await page.click("#connect");
-        await page.waitForFunction(() => document.getElementById("status").textContent === "Connected");
+        await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Connected"));
         assert.equal(await page.inputValue("#ticket"), "");
         const records = [];
         for (let run = 0; run < 2; run++) {

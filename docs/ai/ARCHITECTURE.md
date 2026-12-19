@@ -1,6 +1,6 @@
 # Architektur und Implementierungsstand
 
-Basis: Paket/Dienst 0.33.0 (19.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+Basis: Paket/Dienst 0.35.0 (19.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
 
 Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATION_CONCEPT.md) mit Codeabgleich, Protokollentwurf, Plattformmatrix und offiziellen Unity-/Unreal-Zielen; Umsetzung und Community-Abhängigkeiten in der [Roadmap](ROADMAP.md). Die nachstehende Tabelle beschreibt weiterhin den Ist-Stand.
 
@@ -26,7 +26,7 @@ Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATIO
 | Replay-Analyse und Training | Bolo-Pilot implementiert | [Analyse](../../dev/docs/replay-analysis.de-DE.src.md), [Training](../../dev/docs/bolo-learning.de-DE.src.md); keine universelle Trainingsplattform |
 | Lokaler Dienst und Erweiterung | Beta implementiert | `src/native-agent.mjs`, `dev/pilots/bolo-native/`; [Native-Beta](../../dev/docs/bolo-native.de-DE.src.md) |
 | WebAssembly, WebGL/WebGPU | Option / nicht im aktuellen Modell | Kleine Netze laufen in JavaScript auf CPU; GPU nur nach konkreter Messung |
-| Unity und Unreal | Gemeinsame Rasteraufgabe mit demselben Python-Bot | [Unity](../../dev/docs/unity.de-DE.src.md): 2022.3.13f1, Windows-Editor, Mono-Player, natives Windows-IL2CPP ab 0.32.0, Live-Modus ab 0.33.0 und lokales WebGL/IL2CPP in Edge über HTTP sowie ab 0.31.0 über HTTPS/WSS. [Unreal](../../dev/docs/unreal.de-DE.src.md): C++ und Blueprint im Windows-Editor 5.8.4, kopflos, sichtbares Editor-Spiel, verpacktes Windows-Spiel, PIE mit zwei Fenstern und Live-Modus ab 0.33.0. Weitere Plattformen und Remote offen. |
+| Unity und Unreal | Gemeinsame Rasteraufgabe mit demselben Python-Bot | [Unity](../../dev/docs/unity.de-DE.src.md): 2022.3.13f1, Windows-Editor, Mono-Player, natives Windows-IL2CPP ab 0.32.0, Live-Modus ab 0.33.0 und lokales WebGL/IL2CPP in Edge über HTTP sowie ab 0.31.0 über HTTPS/WSS; ab 0.34.0 HTTPS-Seite auf LAN-Origin mit Loopback-WSS; ab 0.35.0 Playwright Firefox über HTTP, Loopback-HTTPS und LAN-HTTPS. [Unreal](../../dev/docs/unreal.de-DE.src.md): C++ und Blueprint im Windows-Editor 5.8.4, kopflos, sichtbares Editor-Spiel, verpacktes Windows-Spiel, PIE mit zwei Fenstern und Live-Modus ab 0.33.0. Weitere Plattformen und Remote offen. |
 
 ## Datenflüsse und Zuständigkeit
 
@@ -60,7 +60,7 @@ Node-spezifischer `src/process-agent.mjs`, gemeinsame Prozesshüllen in `src/pro
 
 `game-profile.mjs` ist laufzeitneutral und verwendet den vorhandenen Schemaprüfer: geschlossene begrenzte Datenprofile, Fähigkeiten, Seedoptionen und Aushandlung. `schemas/` wird aus Pflegequellen erzeugt. Neue Erweiterung aigcf-game/1 ausdrücklich getrennt von Challenge/Replay 0.2.0. Kein zweiter Engine-Takt oder Ersatz der bisherigen Sessionverwaltung. [Fachquelle](../../dev/docs/game-profiles.de-DE.src.md).
 
-`browser-coupling.mjs` ist ein separater expliziter Loopback-Host. Nur lokale API erteilt Freigaben an exakte Origins/vorkonfigurierte Agenten/ausgehandelte Profile. Einmalige Tickets, monotone IDs/Ticks, Episodenwechsel und Widerruf binden den Datenweg. `browser-connection.mjs` läuft ohne Node im Browser. Bestehende REST-/WS-Origin-Sperren und Native Messaging unverändert. Raster-Python-Bot und sichtbares Browserbeispiel auf Windows und am 18.12.2026 mit headless Chromium unter Ubuntu 24.04 in WSL2 geprüft; Unity- und Unreal-Bindungen siehe unten. Lokales HTTPS/WSS für Unity-Web ab 0.31.0; Remote und fremd gehostetes HTTPS bleiben offen. macOS bleibt offen. [Vertrag](../../dev/docs/browser-coupling.de-DE.src.md).
+`browser-coupling.mjs` ist ein separater expliziter Loopback-Host. Nur lokale API erteilt Freigaben an exakte Origins/vorkonfigurierte Agenten/ausgehandelte Profile. Einmalige Tickets, monotone IDs/Ticks, Episodenwechsel und Widerruf binden den Datenweg. `browser-connection.mjs` läuft ohne Node im Browser. Bestehende REST-/WS-Origin-Sperren und Native Messaging unverändert. Raster-Python-Bot und sichtbares Browserbeispiel auf Windows und am 18.12.2026 mit headless Chromium unter Ubuntu 24.04 in WSL2 geprüft; Unity- und Unreal-Bindungen siehe unten. Lokales HTTPS/WSS für Unity-Web ab 0.31.0; ab 0.34.0 LAN-HTTPS-Seite zu Loopback-WSS. Remote und öffentliche Zertifikate bleiben offen. macOS bleibt offen. [Vertrag](../../dev/docs/browser-coupling.de-DE.src.md).
 
 ## Erste Unity-Bindung, 0.24.0
 

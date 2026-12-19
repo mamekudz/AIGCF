@@ -19,6 +19,8 @@ Headless Chromium unter WSL braucht NSS und ALSA, auch wenn der übrige Grafikst
 
 Release-Einträge ohne Datum erscheinen als „In Entwicklung“. Das ist kein zulässiger Status: jeder Eintrag braucht Datum und Uhrzeit. Fehlt ein eigener Zeitpunkt, gilt die vorherige Zeit plus eine Minute. Eine rekonstruierte Zeit belegt keine getrennte Veröffentlichung. Framework, Chrome und Protokoll sind unterschiedliche Versionsachsen.
 
+Unity-Web setzt den Status seit dem Live-Modus auf `Connected (steps)` bzw. `Connected (live)`. Browserabnahmen müssen diesen Präfix prüfen; ein exakter Vergleich mit `Connected` ist ein falscher Fehlschlag. Eine HTTPS-Seite auf einer LAN-Origin zu Loopback-WSS braucht ein eigenes Seitenzertifikat; das Loopback-Zertifikat der Kopplung bleibt getrennt.
+
 Maßgebliche Details: [Regeln](../../AGENTS.md), [Native-Beta](../../dev/docs/bolo-native.de-DE.src.md), [Training](../../dev/docs/bolo-learning.de-DE.src.md), [offene Probleme](KNOWN_ISSUES.md).
 
 ## Adapter-Regressionen, 17.12.2026 – lokal behoben in 0.17.2

@@ -51,6 +51,6 @@ Unity ab 0.24.0: [Paket, Szene, gemeinsamer Python-Bot und Engine-Abnahme](../..
 
 Unity 0.25.0 ergänzt den lokalen Windows-Player-Build, grafische Editor-/Player-Abnahme und exportierbare, unabhängig geprüfte Raster-Diagnosejournale. Ab 0.32.0 ist zusätzlich der native Windows-IL2CPP-Player automatisiert abgenommen. Siehe dieselbe Unity-Fachquelle; weitere Plattformen bleiben offen.
 
-Unity-Web ab 0.26.0: [lokaler WebGL-Build, authentifizierte Browserkopplung und Replaydownload](../../dev/docs/unity-web.de-DE.src.md). Echtes WASM/IL2CPP unter Windows/Edge und lokalem HTTP geprüft; ab 0.31.0 zusätzlich lokales HTTPS/WSS auf Loopback. Fremd gehostetes HTTPS und Remote bleiben offen.
+Unity-Web ab 0.26.0: [lokaler WebGL-Build, authentifizierte Browserkopplung und Replaydownload](../../dev/docs/unity-web.de-DE.src.md). Echtes WASM/IL2CPP unter Windows/Edge und lokalem HTTP geprüft; ab 0.31.0 zusätzlich lokales HTTPS/WSS auf Loopback; ab 0.34.0 HTTPS-Seite auf einer LAN-Origin mit Loopback-WSS; ab 0.35.0 Playwright Firefox über HTTP, Loopback-HTTPS und LAN-HTTPS. Öffentliche CA, Remote und Safari bleiben offen.
 
 Unreal ab 0.27.0, sichtbar und verpackt ab 0.28.0, PIE ab 0.30.0, Live ab 0.33.0: [englischer Schnellstart](../../unreal/AIGCF/README.md), [C++-Plugin, Blueprint und Replayprüfung](../../dev/docs/unreal.de-DE.src.md). Windows-Editor 5.8.4 kopflos, als Editor-Spiel, als Windows-Spiel, mit zwei PIE-Fenstern und mit Engine-Uhr-Live geprüft.

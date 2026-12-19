@@ -1,6 +1,6 @@
 # Unity-Web-Brücke
 
-Entwicklungsstand 0.31.0, ausschließlich lokal. Die native Unity-Bindung wird um WebGL ergänzt. Build und tatsächliche Abnahme werden in der Übergabe mit Umgebung und Grenzen festgehalten; eine allgemeine öffentliche HTTPS-/Browser-/Plattformfreigabe folgt daraus nicht.
+Entwicklungsstand 0.35.0, ausschließlich lokal. Die native Unity-Bindung wird um WebGL ergänzt. Build und tatsächliche Abnahme werden in der Übergabe mit Umgebung und Grenzen festgehalten; eine allgemeine öffentliche HTTPS-/Browser-/Plattformfreigabe folgt daraus nicht.
 
 ## Ablauf
 
@@ -31,13 +31,21 @@ node dev/tools/unity-replay.mjs C:/Pfad/aigcf-grid-replay.json
 
 Es bleibt das Format aigcf-grid-diagnostic/1, nun zusätzlich Plattform WebGLPlayer. Alter 0.2.0-Replaykern bleibt unverändert. Konsistenzprüfung ist kein kryptografischer Herkunftsnachweis. Vor Reset/Disconnect exportieren. Disconnect / Stop beziehungsweise Schließen der Seite beendet die Steuerverbindung; Ctrl+C beendet den eigenen Host.
 
-Der lokale Server liefert ausschließlich die drei Seitendateien, vier genau bestimmte Build-Artefakte und geheimnisfreie Konfiguration. Kein allgemeiner Projektdateiserver. Host-/Originprüfung, keine CORS-Wildcards, CSP ohne freie Skriptquellen; WASM-Ausführung explizit erlaubt. Build unkomprimiert, damit kein falsch konfigurierter Content-Encoding-Header vorausgesetzt wird. Keine Serververöffentlichung, öffentliche Domain oder Herstellerzertifikatsausnahme wird angelegt. Ab 0.31.0 erzeugt `npm run example:unity-web-https` bzw. `npm run test:unity-web-https` lokal ein eintägiges Self-Signed-Zertifikat unter `.local/unity-web-https`, liefert die Seite über HTTPS und die Kopplung über WSS auf Loopback. Das ist kein Remote-Hosting. Unity-Playerdateien bleiben unter `.local/unity-web` und außerhalb der öffentlichen Freigabeliste/npm-Paketgrenze.
+Der lokale Server liefert ausschließlich die drei Seitendateien, vier genau bestimmte Build-Artefakte und geheimnisfreie Konfiguration. Kein allgemeiner Projektdateiserver. Host-/Originprüfung, keine CORS-Wildcards, CSP ohne freie Skriptquellen; WASM-Ausführung explizit erlaubt. Build unkomprimiert, damit kein falsch konfigurierter Content-Encoding-Header vorausgesetzt wird. Keine Serververöffentlichung, öffentliche Domain oder Herstellerzertifikatsausnahme wird angelegt. Ab 0.31.0 erzeugt `npm run example:unity-web-https` bzw. `npm run test:unity-web-https` lokal ein eintägiges Self-Signed-Zertifikat unter `.local/unity-web-https`, liefert die Seite über HTTPS und die Kopplung über WSS auf Loopback. Ab 0.34.0 liefert `npm run example:unity-web-https-foreign` bzw. `npm run test:unity-web-https-foreign` dieselbe Build-Ausgabe über HTTPS auf einer privaten LAN-Adresse; die Kopplung bleibt `wss://127.0.0.1`. Das Ticket ist an die fremde Seiten-Origin gebunden. Das ist eine lokale Nachbildung fremden Hostings, kein öffentliches CDN, keine CA und kein Remote-Agent. Unity-Playerdateien bleiben unter `.local/unity-web` und außerhalb der öffentlichen Freigabeliste/npm-Paketgrenze.
 
 ## Prüfungen und Herstellergrundlage
 
 npm run test:challenge enthält portable Brücken-Gegenproben. npm run test:unity prüft weiterhin die native C#-Bindung. npm run test:unity-web verlangt einen tatsächlichen aktuellen WebGL-Build sowie AIGCF_REFERENCE_ROOT mit vorhandener Playwright-Anbindung und AIGCF_PYTHON. Der gesonderte Lauf lädt echtes Unity-WASM, bedient die HTML-Steuerung, exportiert zwei Replays, rekonstruiert sie unabhängig und prüft falsche Origin, falsches/verbrauchtes Ticket und Widerruf. Fehlende Voraussetzungen sind Fehler, kein vorgetäuschter Erfolg. Rohbelege und Screenshots unter .local/unity-web-evidence bleiben lokal.
 
-Herstellervertrag: Unity [Browser-Scripting in 2022.3](https://docs.unity3d.com/ja/2022.3/Manual/webgl-interactingwithbrowserscripting.html), gelesen am 17.12.2026: jslib-Plugins, DllImport und SendMessage. Tatsächlicher Build und Lauf bleiben zusätzlich erforderlich. Nicht geprüft: fremd gehostete HTTPS-Seite zu Loopback, macOS/Linux, Firefox/Safari und Mobilgeräte. Diese Matrix ist weiterhin Planung.
+Herstellervertrag: Unity [Browser-Scripting in 2022.3](https://docs.unity3d.com/ja/2022.3/Manual/webgl-interactingwithbrowserscripting.html), gelesen am 17.12.2026: jslib-Plugins, DllImport und SendMessage. Tatsächlicher Build und Lauf bleiben zusätzlich erforderlich. Nicht geprüft: öffentliche Domain/CA, macOS/Linux, Safari und Mobilgeräte. Diese Matrix ist weiterhin Planung.
+
+## Firefox (0.35.0)
+
+Playwright Firefox 153 (nicht die Desktop-Installation) ist gegen dieselbe Unity-Web-Ausgabe geprüft: `npm run test:unity-web-firefox` über lokales HTTP, `npm run test:unity-web-firefox-https` über Loopback-HTTPS/WSS und `npm run test:unity-web-firefox-https-foreign` über die LAN-HTTPS-Seite zu Loopback-WSS. Je zwei Läufe, acht identische Aktionen und unabhängige Replayprüfung. Voraussetzung: Playwright-Firefox im Referenzprojekt (`npx playwright install firefox` unter `AIGCF_REFERENCE_ROOT`). Edge bleibt der bisherige Standardlauf.
+
+## Fremd gehostete HTTPS-Seite (0.34.0)
+
+Die Seite läuft auf `https://<LAN-IPv4>:<Port>` mit eigenem eintägigem Self-Signed-Zertifikat unter `.local/unity-web-https-foreign`. Die Kopplung bleibt Loopback-WSS mit dem Loopback-Zertifikat. Edge 159 unter Windows, `ignoreHTTPSErrors`, Unity 2022.3.13f1: zwei Läufe, acht identische Aktionen, unabhängige Replayprüfung, Ablehnung einer Loopback-Freigabe von der LAN-Seite, Widerruf und verbrauchtes Ticket. Optional setzt `AIGCF_FOREIGN_HTTPS_HOST` die LAN-Adresse. Ohne private IPv4-Adresse außer Loopback/Link-Local schlägt der Start fehl.
 
 ## Lokale Build-Voraussetzung am 17.12.2026
 

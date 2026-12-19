@@ -1,6 +1,24 @@
 [
     {
         "main": 0,
+        "minor": 35,
+        "revision": 0,
+        "info": [
+            "Accept the Unity WebGL grid reference in Playwright Firefox over local HTTP, loopback HTTPS and a LAN HTTPS page origin.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 09:52"
+    },
+    {
+        "main": 0,
+        "minor": 34,
+        "revision": 0,
+        "info": [
+            "Accept Unity WebGL from a foreign HTTPS page origin with loopback WSS coupling and verified diagnostic replays.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 09:46"
+    },
+    {
+        "main": 0,
         "minor": 33,
         "revision": 0,
         "info": [

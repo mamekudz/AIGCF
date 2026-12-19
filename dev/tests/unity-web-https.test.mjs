@@ -43,7 +43,7 @@ test("Unity WebGL over local HTTPS uses wss coupling and verified downloads", { 
         const grant = service.Grant();
         assert.match(grant.url, /^wss:\/\//);
         await page.fill("#ticket", grant.ticket); await page.click("#connect");
-        await page.waitForFunction(() => document.getElementById("status").textContent === "Connected", { }, { timeout: 60000 });
+        await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Connected"), { }, { timeout: 60000 });
         assert.equal(await page.inputValue("#ticket"), "");
         const records = [];
         for (let run = 0; run < 2; run++) {

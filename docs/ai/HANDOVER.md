@@ -1,22 +1,21 @@
 # Aktuelle Übergabe
 
-Stand 19.12.2026: **AIGCF 0.33.0 – Live-Modus (Engine-Uhr) für Raster in Unity und Unreal.** Release-Datum `2026-12-19 01:05`. Aufgabenbranch `codex/unity-https-il2cpp` (vor Publish auf `main` zusammenführen). Enthält 0.32.0 IL2CPP und 0.31.0 HTTPS. macOS bleibt offen. Git-Publish und NAS-Sicherung sind in diesem Auftrag ausdrücklich freigegeben.
+Stand 19.12.2026: **AIGCF 0.35.0 – Unity-Web in Playwright Firefox, einschließlich HTTPS.** Release-Datum `2026-12-19 09:52`. Aufgabenbranch `codex/foreign-https`. Enthält 0.34.0 LAN-HTTPS-Seite zu Loopback-WSS. macOS bleibt offen. Kein Commit/Push in diesem Auftrag.
 
 ## Einstieg
 
-Live-Freigabe: `GridLiveGrant` / `mode: live`, Zeitautorität `engine`. Unity: `npm run test:unity-live` mit `AIGCF_UNITY` und `AIGCF_PYTHON`. Unreal: `npm run test:unreal-live` mit `AIGCF_UNREAL` (Engine-Wurzel) und `AIGCF_PYTHON`. Nachweise: `.local/unity-evidence/live-player`, `.local/unreal-evidence/live`.
+Firefox braucht `npx playwright install firefox` in `AIGCF_REFERENCE_ROOT`, aktuellen `npm run unity:build-web`, `AIGCF_PYTHON`. Läufe: `test:unity-web-firefox`, `test:unity-web-firefox-https`, `test:unity-web-firefox-https-foreign`. Edge-Pendants bleiben `test:unity-web`, `test:unity-web-https`, `test:unity-web-https-foreign`. Nachweise unter `.local/unity-web-firefox*-evidence`.
 
 ## Abnahme dieses Stands
 
-- Profil `grid-navigation/1` bietet `steps` und `live`. Kopplung erlaubt im Live-Modus monotone, nicht zwingend aufeinanderfolgende Ticks.
-- Unity-Mono-Player: zwei Live-Läufe, Ziel `[4,4]`, `mode/timeAuthority` in Journal und `acceptance.json`. Verspätete Antworten werden nicht angewandt; optional neutrales `stay`.
-- Unreal-Editor-Spiel: dieselbe Live-Freigabe, kurze Engine-Frist, neutrales `stay` bei Fristablauf, späte Antworten verworfen.
-- `npm test`: 141 bestanden, 0 fehlgeschlagen, 1 übersprungen. `test:unity-live` und `test:unreal-live` zusätzlich bestanden. i18x: en-US vollständig, 132 deutsche und je 268 weitere Einträge fehlen, 145 Quellphrasen seit dem Stand hinzugefügt. Keine Übersetzung angelegt.
+- Playwright Firefox 153: HTTP, Loopback-HTTPS/WSS und LAN-HTTPS-Seite zu Loopback-WSS; je zwei Läufe, Ziel `[4,4]`, unabhängige Replays.
+- Edge 159: dieselben drei Wege zuvor bzw. als Regression nach dem 0.35.0-Build.
+- `npm test`: 142 bestanden, 0 fehlgeschlagen, 1 übersprungen. i18x: en-US vollständig, 134 deutsche und je 270 weitere Einträge fehlen, 147 Quellphrasen seit dem Stand hinzugefügt. Keine Übersetzung angelegt.
 
 ## Grenzen und nächste Schritte
 
-Live ist Steuerbarkeits-/Fristnachweis, kein Latenzbenchmark und kein Versprechen identischer Tickfolgen. macOS, fremd gehostetes HTTPS, Remote, Linux-Paket, Signierung und CI bleiben offen.
+Desktop-Firefox, Safari, öffentliche CA/CDN, Remote, macOS, Linux-Paket, Signierung, CI und offizielle Replaydienste bleiben offen. Remote und allgemeine Replaydienste brauchen zuerst einen festgelegten Vertrag.
 
 ## Erhaltener Vorgängerstand
 
-0.32.0: natives Windows-IL2CPP. 0.31.0: lokales Unity-Web HTTPS/WSS. 0.30.0: Unreal-PIE.
+0.34.0: LAN-HTTPS-Seite zu Loopback-WSS. 0.33.0: Live-Modus. 0.32.0: natives Windows-IL2CPP.

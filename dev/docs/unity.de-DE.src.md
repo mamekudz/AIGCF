@@ -1,6 +1,6 @@
 # Erste Unity-Integration
 
-Entwicklungsstand 0.33.0, lokal und unveröffentlicht. Das UPM-Paket unter `unity/com.aigcf.integration/` enthält C#-Laufzeit, Inspector-Komponente, importierbare Raster-Beispielszene, Editor-Menü und gemeinsame Konformitätsprüfungen. Windows-Editor 2022.3.13f1 und eigenständiger Windows-x64-Player (Mono, DX11) sind grafisch abgenommen; natives Windows-IL2CPP ist ab 0.32.0 automatisiert abgenommen; Live-Modus mit Engine-Uhr ab 0.33.0; WebGL/IL2CPP unter lokalem HTTP in Edge ist ab 0.26.0 und unter lokalem HTTPS/WSS ab 0.31.0 separat geprüft. Andere Versionen, macOS, Linux und fremd gehostetes HTTPS bleiben offen.
+Entwicklungsstand 0.35.0, lokal und unveröffentlicht. Das UPM-Paket unter `unity/com.aigcf.integration/` enthält C#-Laufzeit, Inspector-Komponente, importierbare Raster-Beispielszene, Editor-Menü und gemeinsame Konformitätsprüfungen. Windows-Editor 2022.3.13f1 und eigenständiger Windows-x64-Player (Mono, DX11) sind grafisch abgenommen; natives Windows-IL2CPP ist ab 0.32.0 automatisiert abgenommen; Live-Modus mit Engine-Uhr ab 0.33.0; WebGL/IL2CPP unter lokalem HTTP in Edge ist ab 0.26.0 und unter lokalem HTTPS/WSS ab 0.31.0 separat geprüft; ab 0.34.0 zusätzlich eine HTTPS-Seite auf einer LAN-Origin mit Loopback-WSS; ab 0.35.0 Playwright Firefox über HTTP, Loopback-HTTPS und LAN-HTTPS. Andere Versionen, macOS, Linux, öffentliche Zertifikate und Safari bleiben offen.
 
 ## Installation und sichtbarer Lauf
 
@@ -32,7 +32,7 @@ Abnahmedaten: `.local/unity-EditMode.xml`, `.local/unity-PlayMode.xml`, Import- 
 
 Unity-Struktur folgt [Custom packages](https://docs.unity.cn/2022.2/Documentation/Manual/CustomPackages.html), [Pakettests und testables](https://docs.unity.cn/2022.3/Documentation/Manual/cus-tests.html) und [Samples](https://docs.unity.cn/2021.2/Documentation/Manual/cus-samples.html), geprüft am 17.12.2026. Die tatsächlich eingesetzte Editor-/Paketkombination wird zusätzlich lokal kompiliert und getestet; Herstellerdokumentation ersetzt diese Abnahme nicht.
 
-Offen: weitere Player-Plattformen, Drei-Plattform-Matrix, Ereignis-/offizielle Replaydienste sowie fremd gehostetes HTTPS und erweiterte Browsermatrix. Keine Veröffentlichung, Paketregistrierung oder Herstellerzertifizierung erfolgt.
+Offen: weitere Player-Plattformen, Drei-Plattform-Matrix, Ereignis-/offizielle Replaydienste, öffentliche HTTPS-Zertifikate und Safari. Keine Veröffentlichung, Paketregistrierung oder Herstellerzertifizierung erfolgt.
 
 ## Live-Modus (0.33.0)
 
