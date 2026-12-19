@@ -1,6 +1,6 @@
 # Architektur und Implementierungsstand
 
-Basis: Paket/Dienst 0.35.0 (19.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+Basis: Paket/Dienst 0.35.1 (19.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
 
 Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATION_CONCEPT.md) mit Codeabgleich, Protokollentwurf, Plattformmatrix und offiziellen Unity-/Unreal-Zielen; Umsetzung und Community-Abhängigkeiten in der [Roadmap](ROADMAP.md). Die nachstehende Tabelle beschreibt weiterhin den Ist-Stand.
 
@@ -54,13 +54,13 @@ Proxy-Verbindungsaufbau und Antwortwartezeiten sind getrennt begrenzt (je 30 Sek
 
 ## Lokaler Prozesskanal, Entwicklungsstand 0.22.0
 
-Node-spezifischer `src/process-agent.mjs`, gemeinsame Prozesshüllen in `src/process-contract.mjs`. Ein Prozess je Instanz, genau eine offene Anfrage, Session-/Episoden-/ID-Korrelation, begrenzte Frames, Timeout/EOF/Stop. Spielschema, Gate und Engine-Uhr bleiben unverändert bei ihren bisherigen Eigentümern. Echte Python-/Bolo-Abnahme auf Windows und am 18.12.2026 zusätzlich unter Ubuntu 24.04 in WSL2: 323 Ticks, 81 Entscheidungen, zwei verifizierte gleiche Läufe. [Vertrag und Grenzen](../../dev/docs/process-agent.de-DE.src.md). Keine Browserauthentifizierung, Remote-Freigabe oder neue Spielprofilversion implementiert. macOS bleibt offen.
+Node-spezifischer `src/process-agent.mjs`, gemeinsame Prozesshüllen in `src/process-contract.mjs`. Ein Prozess je Instanz, genau eine offene Anfrage, Session-/Episoden-/ID-Korrelation, begrenzte Frames, Timeout/EOF/Stop. Spielschema, Gate und Engine-Uhr bleiben unverändert bei ihren bisherigen Eigentümern. Echte Python-/Bolo-Abnahme auf Windows und am 18.12.2026 zusätzlich unter Ubuntu 24.04 in WSL2: 323 Ticks, 81 Entscheidungen, zwei verifizierte gleiche Läufe. [Vertrag und Grenzen](../../dev/docs/process-agent.de-DE.src.md). Keine Browserauthentifizierung, Remote-Freigabe oder neue Spielprofilversion implementiert. Eigene macOS-Abnahme bleibt offen.
 
 ## Gemeinsame Spielprofile und Browserkopplung, 0.23.0
 
 `game-profile.mjs` ist laufzeitneutral und verwendet den vorhandenen Schemaprüfer: geschlossene begrenzte Datenprofile, Fähigkeiten, Seedoptionen und Aushandlung. `schemas/` wird aus Pflegequellen erzeugt. Neue Erweiterung aigcf-game/1 ausdrücklich getrennt von Challenge/Replay 0.2.0. Kein zweiter Engine-Takt oder Ersatz der bisherigen Sessionverwaltung. [Fachquelle](../../dev/docs/game-profiles.de-DE.src.md).
 
-`browser-coupling.mjs` ist ein separater expliziter Loopback-Host. Nur lokale API erteilt Freigaben an exakte Origins/vorkonfigurierte Agenten/ausgehandelte Profile. Einmalige Tickets, monotone IDs/Ticks, Episodenwechsel und Widerruf binden den Datenweg. `browser-connection.mjs` läuft ohne Node im Browser. Bestehende REST-/WS-Origin-Sperren und Native Messaging unverändert. Raster-Python-Bot und sichtbares Browserbeispiel auf Windows und am 18.12.2026 mit headless Chromium unter Ubuntu 24.04 in WSL2 geprüft; Unity- und Unreal-Bindungen siehe unten. Lokales HTTPS/WSS für Unity-Web ab 0.31.0; ab 0.34.0 LAN-HTTPS-Seite zu Loopback-WSS. Remote und öffentliche Zertifikate bleiben offen. macOS bleibt offen. [Vertrag](../../dev/docs/browser-coupling.de-DE.src.md).
+`browser-coupling.mjs` ist ein separater expliziter Loopback-Host. Nur lokale API erteilt Freigaben an exakte Origins/vorkonfigurierte Agenten/ausgehandelte Profile. Einmalige Tickets, monotone IDs/Ticks, Episodenwechsel und Widerruf binden den Datenweg. `browser-connection.mjs` läuft ohne Node im Browser und akzeptiert ab 0.35.1 Loopback-`ws:` und `wss:`. Bestehende REST-/WS-Origin-Sperren und Native Messaging unverändert. Raster-Python-Bot und sichtbares Browserbeispiel auf Windows und am 18.12.2026 mit headless Chromium unter Ubuntu 24.04 in WSL2 geprüft; Unity- und Unreal-Bindungen siehe unten. Lokales HTTPS/WSS für Unity-Web ab 0.31.0; ab 0.34.0 LAN-HTTPS-Seite zu Loopback-WSS. Remote und öffentliche Zertifikate bleiben offen. Eigene macOS-Abnahme bleibt offen. [Vertrag](../../dev/docs/browser-coupling.de-DE.src.md).
 
 ## Erste Unity-Bindung, 0.24.0
 

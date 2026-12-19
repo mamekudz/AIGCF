@@ -3,7 +3,7 @@ import { ValidateGameProfile } from "./game-profile.mjs";
 export class BrowserConnection {
     constructor({ url: _url, ticket: _ticket, timeoutMs: _timeoutMs = 5000, onState: _onState = () => {} }) {
         const url = new URL(_url);
-        if (url.protocol !== "ws:" || url.hostname !== "127.0.0.1" || url.pathname !== "/couple" || url.search || url.hash || url.username || url.password) throw new Error("invalid_coupling_url");
+        if (!["ws:", "wss:"].includes(url.protocol) || url.hostname !== "127.0.0.1" || url.pathname !== "/couple" || url.search || url.hash || url.username || url.password) throw new Error("invalid_coupling_url");
         if (typeof _ticket !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(_ticket) || !Number.isInteger(_timeoutMs) || _timeoutMs < 1 || _timeoutMs > 120000) throw new Error("invalid_coupling_credentials");
         if (typeof _onState !== "function") throw new Error("invalid_state_callback");
         this.onState = _onState;

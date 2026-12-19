@@ -95,11 +95,16 @@ function _WriteCertificate(_directory, _certFile, _keyFile, _spec) {
         "keyUsage=digitalSignature,keyEncipherment", "extendedKeyUsage=serverAuth",
         "[alt]", ..._spec.alt, "",
     ].join("\n"));
-    const linuxConfig = _WslPath(config), linuxKey = _WslPath(_keyFile), linuxCert = _WslPath(_certFile);
-    const result = spawnSync("wsl.exe", ["-d", "Ubuntu", "--", "openssl", "req", "-x509", "-newkey", "rsa:2048",
-        "-sha256", "-days", "1", "-nodes", "-keyout", linuxKey, "-out", linuxCert, "-config", linuxConfig],
-    { encoding: "utf8" });
-    if (result.status !== 0) throw new Error((result.stderr || "openssl_loopback_failed").trim());
+    const windows = process.platform === "win32";
+    const configPath = windows ? _WslPath(config) : config;
+    const keyPath = windows ? _WslPath(_keyFile) : _keyFile;
+    const certPath = windows ? _WslPath(_certFile) : _certFile;
+    const opensslArgs = ["req", "-x509", "-newkey", "rsa:2048", "-sha256", "-days", "1", "-nodes",
+        "-keyout", keyPath, "-out", certPath, "-config", configPath];
+    const result = windows
+        ? spawnSync("wsl.exe", ["-d", "Ubuntu", "--", "openssl", ...opensslArgs], { encoding: "utf8" })
+        : spawnSync("openssl", opensslArgs, { encoding: "utf8" });
+    if (result.status !== 0) throw new Error((result.stderr || result.error?.message || "openssl_loopback_failed").trim());
 }
 
 function _WslPath(_path) {

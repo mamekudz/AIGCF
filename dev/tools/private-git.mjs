@@ -16,19 +16,24 @@ function _Config() {
     if (!Array.isArray(config.files) || !config.files.length || new Set(config.files).size !== config.files.length) throw new Error('Invalid private document allowlist.<context="build message"/>'.i18xTrans());
     for (const file of config.files) {
         if (!IsPrivateDocumentPath(file)) throw new Error('Invalid private document path.<context="build message"/>'.i18xTrans());
-        _Regular(path.join(ROOT, file));
+        _Regular(path.join(ROOT, file), ROOT);
     }
     return { checkout, files: config.files };
 }
 
-function _Regular(_file) {
+function _Regular(_file, _base) {
+    const unresolvedBase = path.resolve(_base);
+    const root = realpathSync(unresolvedBase);
     const resolved = path.resolve(_file);
-    let current = path.parse(resolved).root;
-    for (const part of resolved.slice(current.length).split(path.sep)) {
+    const mapped = resolved === unresolvedBase || resolved.startsWith(unresolvedBase + path.sep)
+        ? path.join(root, path.relative(unresolvedBase, resolved)) : resolved;
+    if (mapped !== root && !mapped.startsWith(root + path.sep)) throw new Error('Private publication path leaves the approved root.<context="build message"/>'.i18xTrans());
+    let current = root;
+    for (const part of path.relative(root, mapped).split(path.sep).filter(Boolean)) {
         current = path.join(current, part);
         if (existsSync(current) && lstatSync(current).isSymbolicLink()) throw new Error('Symbolic links are not allowed in private publication paths.<context="build message"/>'.i18xTrans());
     }
-    if (existsSync(resolved) && !lstatSync(resolved).isFile()) throw new Error('Expected a regular private document.<context="build message"/>'.i18xTrans());
+    if (existsSync(mapped) && !lstatSync(mapped).isFile()) throw new Error('Expected a regular private document.<context="build message"/>'.i18xTrans());
 }
 
 export function VerifyPrivateRepository(_checkout, _files) {
@@ -45,7 +50,7 @@ export function VerifyPrivateRepository(_checkout, _files) {
     }
     for (const file of git("diff", "--cached", "--name-only", "-z").split("\0").filter(Boolean)) {
         if (!_files.includes(file)) throw new Error('Unapproved staged private file: <file/><context="build message"/>'.i18xTrans({ file }));
-        _Regular(path.join(_checkout, file));
+        _Regular(path.join(_checkout, file), _checkout);
         const staged = Run("git", ["show", ":" + file], { cwd: _checkout, encoding: "buffer" });
         if (!staged.equals(readFileSync(path.join(_checkout, file)))) throw new Error('Private index differs from working file: <file/><context="build message"/>'.i18xTrans({ file }));
     }
@@ -65,7 +70,7 @@ export function PreparePrivateGit() {
     if (git("status", "--porcelain")) throw new Error('The private checkout has local changes. Preserve or commit them there before preparing another snapshot.<context="build message"/>'.i18xTrans());
     for (const file of config.files) {
         const destination = path.join(config.checkout, file);
-        _Regular(destination);
+        _Regular(destination, config.checkout);
         mkdirSync(path.dirname(destination), { recursive: true });
         copyFileSync(path.join(ROOT, file), destination);
     }
@@ -80,7 +85,7 @@ export function PublishPrivateGit() {
     _CheckPrivacy();
     // Publish exactly the reviewed snapshot; do not silently refresh from sources.
     for (const file of config.files) {
-        _Regular(path.join(config.checkout, file));
+        _Regular(path.join(config.checkout, file), config.checkout);
         if (!readFileSync(path.join(ROOT, file)).equals(readFileSync(path.join(config.checkout, file)))) throw new Error('Private snapshot differs from source; reconcile it before publication: <file/><context="build message"/>'.i18xTrans({ file }));
     }
     git("add", "--", ...config.files);

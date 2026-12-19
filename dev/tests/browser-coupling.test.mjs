@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { join } from "node:path";
 import WebSocket from "ws";
 import { ListenBrowserCoupling } from "../../src/browser-coupling.mjs";
+import { BrowserConnection } from "../../src/browser-connection.mjs";
 import { ProcessAgent } from "../../src/process-agent.mjs";
 import { ValidateProfileData } from "../../src/game-profile.mjs";
 import { GRID_PROFILE, GRID_REQUIREMENTS, GridReference } from "../../examples/grid.mjs";
@@ -201,6 +202,16 @@ test("the visible grid example connects, runs, resets and disconnects without ex
         assert(requests.every((_url) => !_url.includes(service.grant.ticket)));
         assert.deepEqual(errors, []);
     } finally { await browser.close(); await service.Close(); }
+});
+
+test("browser client accepts loopback ws and wss coupling URLs only", () => {
+    const ticket = "A".repeat(43);
+    assert.equal(new BrowserConnection({ url: "ws://127.0.0.1:8123/couple", ticket }).url, "ws://127.0.0.1:8123/couple");
+    assert.equal(new BrowserConnection({ url: "wss://127.0.0.1:8123/couple", ticket }).url, "wss://127.0.0.1:8123/couple");
+    for (const url of ["wss://localhost:8123/couple", "https://127.0.0.1:8123/couple", "wss://127.0.0.1:8123/other",
+        "wss://192.168.0.69:8123/couple", "ws://127.0.0.1:8123/couple?ticket=1"]) {
+        assert.throws(() => new BrowserConnection({ url, ticket }), /invalid_coupling_url/);
+    }
 });
 
 test("oversized and binary frames, extra pairing fields and invalid agent output fail closed", async () => {

@@ -2,6 +2,18 @@
     {
         "main": 0,
         "minor": 35,
+        "revision": 1,
+        "info": [
+            "Create local HTTPS certificates with the system OpenSSL outside Windows and keep the WSL helper on Windows.<context=\"release note\"/>",
+            "Accept loopback wss URLs in the browser coupling client so HTTPS pages can connect from WebKit.<context=\"release note\"/>",
+            "Ignore operating-system directory links when checking private publication paths.<context=\"release note\"/>",
+            "Read skip results through the TAP reporter and give the oversized process handshake a longer startup limit.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 12:51"
+    },
+    {
+        "main": 0,
+        "minor": 35,
         "revision": 0,
         "info": [
             "Accept the Unity WebGL grid reference in Playwright Firefox over local HTTP, loopback HTTPS and a LAN HTTPS page origin.<context=\"release note\"/>"

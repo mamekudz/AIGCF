@@ -13,7 +13,7 @@ test("optional Bolo pilot reports a skip when either reference path is absent", 
     for (const paths of [{}, { AIGCF_BOLO_ROOT: ROOT }, { AIGCF_REFERENCE_ROOT: ROOT }]) {
         const environment = { ...process.env, AIGCF_BOLO_ROOT: "", AIGCF_REFERENCE_ROOT: "", ...paths };
         delete environment.NODE_TEST_CONTEXT;
-        const output = Run(process.execPath, ["--test", "dev/tests/bolo-pilot.test.mjs"], {
+        const output = Run(process.execPath, ["--test", "--test-reporter=tap", "dev/tests/bolo-pilot.test.mjs"], {
             env: environment,
         });
         assert.match(output, /# SKIP Set AIGCF_BOLO_ROOT and AIGCF_REFERENCE_ROOT/);

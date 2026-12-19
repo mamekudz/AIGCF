@@ -1,21 +1,19 @@
 # Aktuelle Übergabe
 
-Stand 19.12.2026: **AIGCF 0.35.0 – Unity-Web in Playwright Firefox, einschließlich HTTPS.** Release-Datum `2026-12-19 09:52`. Aufgabenbranch `codex/foreign-https`. Enthält 0.34.0 LAN-HTTPS-Seite zu Loopback-WSS. macOS bleibt offen. Kein Commit/Push in diesem Auftrag.
+Stand 19.12.2026: **AIGCF 0.35.1 – macOS-/WebKit-Befunde lokal korrigiert.** Release-Datum `2026-12-19 12:51`. Grundlage 0.35.0 auf `main` (`cfe2c80`). Veröffentlichung von 0.35.1 auf `main` ist beauftragt.
 
 ## Einstieg
 
-Firefox braucht `npx playwright install firefox` in `AIGCF_REFERENCE_ROOT`, aktuellen `npm run unity:build-web`, `AIGCF_PYTHON`. Läufe: `test:unity-web-firefox`, `test:unity-web-firefox-https`, `test:unity-web-firefox-https-foreign`. Edge-Pendants bleiben `test:unity-web`, `test:unity-web-https`, `test:unity-web-https-foreign`. Nachweise unter `.local/unity-web-firefox*-evidence`.
+Externer Bericht zu 0.35.0: [stone-cube#134](https://github.com/goodgear25/stone-cube/issues/134), macOS 27.2.1 ARM64, Node 25.9, Playwright 1.62.1. Raster über Chromium und WebKit einschließlich LAN-HTTPS→Loopback-WSS gemeldet; Bolo-Pfad fehlte. Fünf Befunde in 0.35.1 behoben. Nachtest braucht den veröffentlichten Commit.
 
 ## Abnahme dieses Stands
 
-- Playwright Firefox 153: HTTP, Loopback-HTTPS/WSS und LAN-HTTPS-Seite zu Loopback-WSS; je zwei Läufe, Ziel `[4,4]`, unabhängige Replays.
-- Edge 159: dieselben drei Wege zuvor bzw. als Regression nach dem 0.35.0-Build.
-- `npm test`: 142 bestanden, 0 fehlgeschlagen, 1 übersprungen. i18x: en-US vollständig, 134 deutsche und je 270 weitere Einträge fehlen, 147 Quellphrasen seit dem Stand hinzugefügt. Keine Übersetzung angelegt.
+Lokal unter Windows x64, Node 22.19.0, Python 3.12.10: Zertifikatsneuerzeugung über WSL, gezielte Gegenproben und `npm test` mit 143 bestanden, 0 fehlgeschlagen, 1 übersprungen. Der neue Fall prüft Loopback-`ws:`/`wss:`. macOS selbst hier nicht erneut ausgeführt. i18x: en-US vollständig, 139 deutsche und je 275 weitere Einträge fehlen, 152 Quellphrasen seit dem Stand hinzugefügt. Keine Übersetzung angelegt.
 
 ## Grenzen und nächste Schritte
 
-Desktop-Firefox, Safari, öffentliche CA/CDN, Remote, macOS, Linux-Paket, Signierung, CI und offizielle Replaydienste bleiben offen. Remote und allgemeine Replaydienste brauchen zuerst einen festgelegten Vertrag.
+T2.4 bleibt offen, bis der Bolo-Prozesslauf und eine eigene oder bestätigte macOS-Wiederholung vorliegen. Echtes Safari, Desktop-Firefox, öffentliche CA/CDN, Remote, Linux-Paket, Signierung, CI und offizielle Replaydienste bleiben offen.
 
 ## Erhaltener Vorgängerstand
 
-0.34.0: LAN-HTTPS-Seite zu Loopback-WSS. 0.33.0: Live-Modus. 0.32.0: natives Windows-IL2CPP.
+0.35.0: Unity-Web in Playwright Firefox. 0.34.0: LAN-HTTPS-Seite zu Loopback-WSS. 0.33.0: Live-Modus.

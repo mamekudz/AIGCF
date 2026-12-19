@@ -1,6 +1,6 @@
 # Unity-Web-Brücke
 
-Entwicklungsstand 0.35.0, ausschließlich lokal. Die native Unity-Bindung wird um WebGL ergänzt. Build und tatsächliche Abnahme werden in der Übergabe mit Umgebung und Grenzen festgehalten; eine allgemeine öffentliche HTTPS-/Browser-/Plattformfreigabe folgt daraus nicht.
+Entwicklungsstand 0.35.1, ausschließlich lokal. Die native Unity-Bindung wird um WebGL ergänzt. Build und tatsächliche Abnahme werden in der Übergabe mit Umgebung und Grenzen festgehalten; eine allgemeine öffentliche HTTPS-/Browser-/Plattformfreigabe folgt daraus nicht.
 
 ## Ablauf
 

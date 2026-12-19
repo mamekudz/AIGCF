@@ -43,7 +43,7 @@ Diese operativen deutschen Dateien werden direkt gepflegt; keine parallelen `.sr
 
 Die Anbieterimporte sind anhand ihrer Dokumentation eingerichtet; separate Claude-/Gemini-/Grok-Laufzeittests wurden nicht durchgeführt.
 
-Externe lokale KI-Prozesse: [Prozessvertrag und Python-/Bolo-Lauf](../../dev/docs/process-agent.de-DE.src.md), ab Entwicklungsstand 0.22.0 lokal auf Windows und ab 0.29.0 unter Ubuntu 24.04 in WSL2 geprüft; macOS offen; Browserkopplung siehe folgenden Abschnitt.
+Externe lokale KI-Prozesse: [Prozessvertrag und Python-/Bolo-Lauf](../../dev/docs/process-agent.de-DE.src.md), ab Entwicklungsstand 0.22.0 lokal auf Windows und ab 0.29.0 unter Ubuntu 24.04 in WSL2 geprüft; eigene macOS-Abnahme offen; Browserkopplung siehe folgenden Abschnitt.
 
 Gemeinsame Enginegrundlage ab 0.23.0: [Spielprofile und Fähigkeiten](../../dev/docs/game-profiles.de-DE.src.md), [authentifizierte Browserkopplung und sichtbarer Schnellstart](../../dev/docs/browser-coupling.de-DE.src.md). Erste Unity- und Unreal-Bindungen siehe unten.
 

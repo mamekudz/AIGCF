@@ -23,7 +23,7 @@ test("isolated processes correlate fragmented actions, stop and never restart", 
 for (const [mode, code] of [["version", /agent_incompatible/], ["eof", /agent_eof/],
     ["oversize", /agent_frame_limit/], ["timeout", /agent_timeout/]]) {
     test(`handshake fails closed: ${mode}`, async () => {
-        const agent = Make(mode, { maxBytes: 512, timeoutMs: mode === "timeout" ? 200 : 2000 });
+        const agent = Make(mode, { maxBytes: 512, timeoutMs: mode === "timeout" ? 200 : 10000 });
         try { await assert.rejects(agent.Start(), code); }
         finally { await agent.Stop(); }
         assert.equal(agent.state, "stopped");
