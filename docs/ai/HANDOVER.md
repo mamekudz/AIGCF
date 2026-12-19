@@ -1,14 +1,14 @@
 # Aktuelle Übergabe
 
-Stand 19.12.2026: **AIGCF 0.35.1 – macOS-/WebKit-Befunde lokal korrigiert.** Release-Datum `2026-12-19 12:51`. Grundlage 0.35.0 auf `main` (`cfe2c80`). Veröffentlichung von 0.35.1 auf `main` ist beauftragt.
+Stand 19.12.2026: **AIGCF 0.35.1 – macOS-/WebKit-Befunde veröffentlicht.** Release-Datum `2026-12-19 12:51`. `main` und `origin/main` zeigen `0172c6e`. Grundlage war 0.35.0 (`cfe2c80`).
 
 ## Einstieg
 
-Externer Bericht zu 0.35.0: [stone-cube#134](https://github.com/goodgear25/stone-cube/issues/134), macOS 27.2.1 ARM64, Node 25.9, Playwright 1.62.1. Raster über Chromium und WebKit einschließlich LAN-HTTPS→Loopback-WSS gemeldet; Bolo-Pfad fehlte. Fünf Befunde in 0.35.1 behoben. Nachtest braucht den veröffentlichten Commit.
+Externer Bericht zu 0.35.0: [stone-cube#134](https://github.com/goodgear25/stone-cube/issues/134), macOS 27.2.1 ARM64, Node 25.9, Playwright 1.62.1. Raster über Chromium und WebKit einschließlich LAN-HTTPS→Loopback-WSS gemeldet; Bolo-Pfad fehlte. Fünf Befunde in 0.35.1 behoben. Nachtest gegen Commit `0172c6e`.
 
 ## Abnahme dieses Stands
 
-Lokal unter Windows x64, Node 22.19.0, Python 3.12.10: Zertifikatsneuerzeugung über WSL, gezielte Gegenproben und `npm test` mit 143 bestanden, 0 fehlgeschlagen, 1 übersprungen. Der neue Fall prüft Loopback-`ws:`/`wss:`. macOS selbst hier nicht erneut ausgeführt. i18x: en-US vollständig, 139 deutsche und je 275 weitere Einträge fehlen, 152 Quellphrasen seit dem Stand hinzugefügt. Keine Übersetzung angelegt.
+Lokal unter Windows x64, Node 22.19.0, Python 3.12.10: Zertifikatsneuerzeugung über WSL, gezielte Gegenproben und `npm test` mit 143 bestanden, 0 fehlgeschlagen, 1 übersprungen. Der neue Fall prüft Loopback-`ws:`/`wss:`. Veröffentlichung über `git:prepare` und `git:publish`. macOS selbst hier nicht erneut ausgeführt. i18x: en-US vollständig, 139 deutsche und je 275 weitere Einträge fehlen, 152 Quellphrasen seit dem Stand hinzugefügt. Keine Übersetzung angelegt.
 
 ## Grenzen und nächste Schritte
 

@@ -126,6 +126,6 @@ Quelle: 0.34.0, Unity-WebGL in Edge 159 auf `https://192.168.0.69`. Die Kopplung
 
 Quelle: 0.35.0, Playwright Firefox 153 gegen lokales HTTP, Loopback-HTTPS/WSS und die LAN-HTTPS-Seite. Desktop-Firefox bleibt ein anderer Nachweis. Voraussetzung ist die Playwright-Firefox-Installation im Referenzprojekt, nicht die vorhandene Edge-Hilfe allein.
 
-## D31 — macOS- und WebKit-Befunde ohne neuen Kopplungsvertrag (19.12.2026, lokal umgesetzt)
+## D31 — macOS- und WebKit-Befunde ohne neuen Kopplungsvertrag (19.12.2026, umgesetzt und veröffentlicht)
 
 Quelle: externer Prüfbericht zu AIGCF 0.35.0 auf macOS ARM64, Issue stone-cube#134. Fünf lokale Fehler, kein neuer Transport: Zertifikate außerhalb von Windows mit dem System-OpenSSL erzeugen; `BrowserConnection` akzeptiert Loopback-`wss:`; private Pfadprüfung beginnt an der aufgelösten Wurzel statt an `/var`; Skip-Nachweis über TAP; Oversize-Handshake mit längerer Startfrist. Das schließt T2.4 und Safari nicht ab. Bolo-Prozesslauf, echtes Safari und eine eigene Wiederholung auf macOS bleiben offen.
