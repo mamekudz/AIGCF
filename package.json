@@ -1,8 +1,9 @@
 {
     "name": "aigcf",
-    "version": "0.35.1",
+    "version": "0.36.0",
     "private": true,
-    "description": "AI Game Challenge Framework â€” engine-independent AI agent development, testing and benchmarking infrastructure.",
+    "keywords": ["game-testing", "replay", "game-adapter", "ai-agents", "mcp", "python"],
+  "description": "Run game adapters with controlled inputs and verify replays for reproducible agent and implementation comparisons.",
     "type": "module",
     "engines": {
         "node": ">=22"
@@ -19,6 +20,7 @@
         "tasks": "gulp --tasks",
         "start": "gulp serve",
         "stop": "gulp stop",
+        "test:situation": "node --test dev/tests/situation.test.mjs",
         "test:challenge": "node --test dev/tests/challenge.test.mjs",
         "test:reference": "node --test dev/tests/reference.test.mjs",
         "test:transport": "node --test dev/tests/transport.test.mjs",
@@ -79,6 +81,8 @@
     "exports": {
         ".": "./src/index.mjs",
         "./core": "./src/core.mjs",
+        "./situation": "./src/situation.mjs",
+        "./situation-file": "./src/situation-file.mjs",
         "./gate": "./src/gate.mjs",
         "./contract": "./src/contract.mjs",
         "./protocol": "./src/protocol.mjs",

@@ -1,6 +1,6 @@
 {
     "name": "com.aigcf.integration",
-    "version": "0.35.1",
+    "version": "0.36.0",
     "displayName": "AIGCF Unity Integration",
     "description": "Local authenticated agent connection and deterministic grid reference.",
     "unity": "2022.3",

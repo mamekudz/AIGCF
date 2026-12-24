@@ -4,9 +4,57 @@
 
 # AIGCF
 
+Use the same controlled inputs and replay protocol to test game rules or compare agents across implementations. AIGCF takes a **game adapter, session specification and input sequence**, producing **observations, replay records and verification results**. The common protocol reduces duplicated test infrastructure; each adapter still supplies game rules, timing and state representation. Matching results require compatible seeds, versions and input/timing semantics. This is not a game-code translator or a proof that unrelated engines behave identically.
+
+## Platform scope and evidence (0.35.1)
+
+| Layer | Implemented / tested scope | Boundary |
+| --- | --- | --- |
+| Host | Node.js 22+; local Windows tests; process-agent/grid tests under Ubuntu 24.04 in WSL2 | macOS ARM64/WebKit results reported externally for 0.35.0; 0.35.1 retest remains open |
+| Game connections | Adapter API, REST/WebSocket, MCP stdio, Python client; browser worker pilot | Engine-specific adapters and explicit capabilities required |
+| Unity | 2022.3.13f1 Windows editor/player, IL2CPP player, WebGL/WASM; local browser and HTTPS/WSS fixtures | No mobile, console or arbitrary project acceptance |
+| Unreal | 5.8.4 Windows editor, packaged player, PIE and live-clock fixtures | No Linux/macOS/mobile Unreal build proven |
+| Shared result | Versioned inputs, observations and replays | These fixtures do not prove general JS/C#/C++ numerical equivalence |
+
+Evidence and setup: [Unity](https://github.com/mamekudz/AIGCF/blob/main/dev/docs/unity.de-DE.src.md), [Unity Web](https://github.com/mamekudz/AIGCF/blob/main/dev/docs/unity-web.de-DE.src.md), [Unreal](https://github.com/mamekudz/AIGCF/blob/main/unreal/AIGCF/README.md), [process agents](https://github.com/mamekudz/AIGCF/blob/main/dev/docs/process-agent.de-DE.src.md). These are prior project acceptance records, not new engine runs performed for this README.
+
+## Package quickstart without a game installation
+
+`aigcf` is currently a **private local npm package**, not a public registry release. Use the source checkout or an archive supplied by its maintainer under the included license; do not install an unrelated registry package by name. Node.js 22+ is required for this example.
+
+```sh
+# In an AIGCF source checkout:
+npm pack --ignore-scripts
+# Copy aigcf-0.35.1.tgz into a fresh application directory, then there:
+npm init -y
+npm install ./aigcf-0.35.1.tgz
+```
+
+```javascript
+// quickstart.mjs - node quickstart.mjs
+import { Challenge, Gate, Contract, PRACTICE } from 'aigcf';
+// Small, public fixture shipped in the archive; replace it with your game adapter.
+import { Rotation, SPEC, DESCRIPTOR } from './node_modules/aigcf/examples/rotation.mjs';
+const gate = new Gate(Contract(DESCRIPTOR).registry, { enabled: PRACTICE });
+const challenge = new Challenge({ adapter: new Rotation(), gate });
+try {
+    const { id } = await challenge.dispatch('create', SPEC);
+    await challenge.dispatch('step', { id, atTick: 3, inputs: [{ ticks: 1, rotate: 1 }] });
+    const replay = await challenge.dispatch('export', { id });
+    const check = await challenge.dispatch('verify', { replay });
+    console.log(JSON.stringify({ solved: replay.result.solved, ticks: replay.result.ticks, verified: check.valid }));
+    // {"solved":true,"ticks":4,"verified":true}
+} finally {
+    await challenge.close();
+}
+```
+
+This verifies a replay against the same small adapter, not cross-engine equivalence. To compare implementations, supply their adapters and compare normalized observations/results for the same versioned input sequence. `gulp-mu-js2cs` can generate selected native methods upstream; AIGCF tests the resulting game adapter, rather than consuming compiler source artifacts directly.
+
+
 <img src="assets/logo.svg" alt="AIGCF logo" width="112" height="112">
 
-**In development.** AIGCF is not yet a complete framework. Since 0.3.0 it includes an executable core migrated from OxydClassics alongside project tools and documentation: step-based sessions, permissions, an operation registry, replay verification, isolated predictions and local practice reports. Version 0.4.0 added local REST, WebSocket and MCP stdio interfaces with a shared proxy bridge. The [shared Python client](dev/docs/python.de-DE.src.md) has been available since 0.5.0. Version 0.6.0 added a [real-time clock and timing measurements](dev/docs/timing.de-DE.src.md) through explicit adapter capabilities. Bolo 1986 is the first complete reference pilot; other engines and native systems are long-term targets. Further extensions are being migrated incrementally.
+**In development.** AIGCF is not yet a complete framework. Since 0.3.0 it includes an executable core migrated from OxydClassics alongside project tools and documentation: step-based sessions, permissions, an operation registry, replay verification, isolated predictions and local practice reports. Version 0.4.0 added local REST, WebSocket and MCP stdio interfaces with a shared proxy bridge. The [shared Python client](dev/docs/python.de-DE.src.md) has been available since 0.5.0. Version 0.6.0 added a [real-time clock and timing measurements](dev/docs/timing.de-DE.src.md) through explicit adapter capabilities. Bolo 1986 is the first complete reference pilot; the current Unity and Unreal fixture scope is listed above. Further extensions are being migrated incrementally.
 
 ## Project description
 
@@ -128,3 +176,9 @@ Extract the service ZIP, run `Install.cmd`, and enter the extension ID shown in 
 Publication sequence: `git:publish`, then `beta:prepare`, followed explicitly by `beta:publish`. The last task checks the source commit, versions and checksums, uploads to a GitHub draft, and publishes the prerelease only after verifying the uploaded hashes. It does not submit anything to the Chrome Web Store.
 
 Since version **0.17.0**, the local service also includes the previously trained Bolo model. With extension **0.2.0**, Bolo offers separate local rule bot and model options. Inference runs on the CPU in the local service, with no online learning. The service packages were verified locally and in Chrome on the public Bolo page.
+
+## Development with AI tools
+
+Binding rules: [AGENTS.md](AGENTS.md). The [provider-independent project memory](docs/ai/README.md) records context, architecture decisions and handover and is maintained with each task.
+
+For a game-independent entry point, `npm run example:rotation` runs the [rotation adapter](examples/rotation.mjs) with replay verification. Adapter budgets and the session specification are described in the [core documentation](dev/docs/migration.de-DE.src.md); proxy timeouts are covered in the [transport documentation](dev/docs/transports.de-DE.src.md).

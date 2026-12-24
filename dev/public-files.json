@@ -355,5 +355,16 @@
     "unreal/AIGCF/Source/AIGCFEditor/Private/AIGCFPieAccept.cpp",
     "unreal/AIGCF/Source/AIGCFEditor/Public/AIGCFGridTestCommandlet.h",
     "unreal/AIGCF/TDM_POLICY.md",
-    "unreal/AIGCF/THIRD_PARTY_NOTICES.md"
+    "unreal/AIGCF/THIRD_PARTY_NOTICES.md",
+    "dev/docs/examples/situations/file.situation.json",
+    "dev/docs/examples/situations/https.situation.json",
+    "dev/docs/examples/situations/inline.situation.json",
+    "dev/docs/examples/situations/rotation.replay.json",
+    "dev/docs/situations.de-DE.src.md",
+    "dev/tools/situation-draft-check.mjs",
+    "src/situation.mjs",
+    "src/situation-file.mjs",
+    "src/situation-json.mjs",
+    "dev/tests/situation.test.mjs",
+    "docs/ai/SNAPSHOT_RESTORE.md"
 ]

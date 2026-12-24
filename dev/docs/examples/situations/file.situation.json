@@ -1,0 +1,18 @@
+{
+  "format": "aigcf-situation/1-draft.1",
+  "replay": {
+    "kind": "file",
+    "name": "rotation.replay.json",
+    "bytes": 3420,
+    "sha256": "95ec8b1e8cf78e1f9bf018117ef30e47b5c94f941fa758e735937f2196db0fdc"
+  },
+  "target": {
+    "attempt": 2,
+    "tick": 1,
+    "logIndex": 4,
+    "digest": {
+      "profile": "aigcf-observation-json/0.2.0",
+      "value": "a7c136a161a27dbd76ff5734dada3f41eaa256b65c384c80c4b50eafe81c8254"
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "aigcf-situation/1-draft.1",
+  "replay": {
+    "kind": "inline",
+    "value": {
+      "version": "0.2.0",
+      "division": {
+        "game": "rotation",
+        "scoring": "accuracy@1",
+        "generation": "rotation-v1",
+        "variant": "test",
+        "bank": "sample",
+        "platform": "virtual",
+        "level": 1,
+        "landscape": "rotation-1",
+        "seed": 9,
+        "engine": "rotation-build",
+        "benchmark": "0.2.0",
+        "renderer": "rotation",
+        "category": "direct",
+        "mode": "reasoning",
+        "clock": "steps",
+        "split": "public-practice",
+        "discipline": "solve",
+        "policy": "practice",
+        "control": "reactive",
+        "study": "transfer"
+      },
+      "spec": {
+        "game": "rotation",
+        "generation": "rotation-v1",
+        "bank": "sample",
+        "platform": "virtual",
+        "level": 1,
+        "seed": 9,
+        "mode": "reasoning",
+        "agent": {
+          "study": "transfer",
+          "sourceGame": "baseline"
+        }
+      },
+      "log": [
+        {
+          "op": "step",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 0,
+          "atMs": 0,
+          "inputs": [
+            {
+              "ticks": 1,
+              "rotate": -1
+            }
+          ]
+        },
+        {
+          "op": "observe",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 1,
+          "atMs": 0,
+          "digest": "393b021212c914da95d9e0ca5c49542ff3e9f145fc0f32ebb43d260ea937b788"
+        },
+        {
+          "op": "reset",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 1,
+          "atMs": 0
+        },
+        {
+          "op": "step",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 0,
+          "atMs": 0,
+          "inputs": [
+            {
+              "ticks": 1,
+              "rotate": 0
+            }
+          ]
+        },
+        {
+          "op": "observe",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 1,
+          "atMs": 0,
+          "digest": "a7c136a161a27dbd76ff5734dada3f41eaa256b65c384c80c4b50eafe81c8254"
+        },
+        {
+          "op": "step",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 1,
+          "atMs": 0,
+          "inputs": [
+            {
+              "ticks": 1,
+              "rotate": 1
+            }
+          ]
+        },
+        {
+          "op": "observe",
+          "source": "local",
+          "profile": "reasoning",
+          "engine": "rotation-build",
+          "benchmark": "0.2.0",
+          "botVersion": "",
+          "tick": 2,
+          "atMs": 0,
+          "digest": "dd398fe9718b304676d8f540cc8a9129cf98d9078426de56e89acc3f84c62184"
+        }
+      ],
+      "result": {
+        "metrics": {
+          "accuracy": 0.5
+        },
+        "bestTicks": 2,
+        "solved": true,
+        "attempts": 2,
+        "lives": 0,
+        "ticks": 3,
+        "simulatedMs": 300,
+        "inputs": 3,
+        "observations": 3,
+        "history": [
+          {
+            "ticks": 1,
+            "lives": 0,
+            "status": "running",
+            "inputs": 1,
+            "observations": 1
+          },
+          {
+            "ticks": 2,
+            "lives": 0,
+            "status": "won",
+            "inputs": 2,
+            "observations": 2
+          }
+        ]
+      },
+      "elapsedMs": 0,
+      "final": "dd398fe9718b304676d8f540cc8a9129cf98d9078426de56e89acc3f84c62184"
+    }
+  },
+  "target": {
+    "attempt": 2,
+    "tick": 1,
+    "logIndex": 4,
+    "digest": {
+      "profile": "aigcf-observation-json/0.2.0",
+      "value": "a7c136a161a27dbd76ff5734dada3f41eaa256b65c384c80c4b50eafe81c8254"
+    }
+  }
+}

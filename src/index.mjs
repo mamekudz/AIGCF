@@ -21,3 +21,5 @@ export { ProcessAgent, PROCESS_PROTOCOL, PROCESS_FRAMES, ValidateProcessFrame } 
 
 export { GAME_PROFILE_VERSION, GAME_PROFILE_SCHEMA, CAPABILITY_SCHEMA, REQUIREMENTS_SCHEMA, ValidateGameProfile, ValidateProfileData, ValidateEpisode, NegotiateProfile } from "./game-profile.mjs";
 export { ListenBrowserCoupling } from "./browser-coupling.mjs";
+export { ValidateSituation, SITUATION_FORMAT, SITUATION_LIMITS } from "./situation.mjs";
+export { ImportSituationFile } from "./situation-file.mjs";

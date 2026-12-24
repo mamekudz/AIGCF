@@ -101,6 +101,19 @@ Am 17.12.2026 in 0.21.0 lokal umgesetzt: gemeinsame Begrenzungsbausteine und Pre
 
 ## Nächster konkret umsetzbarer Schritt
 
-0.35.1 (`0172c6e`) behebt macOS-/WebKit-Befunde zu 0.35.0. 0.35.0 (Playwright Firefox), 0.34.0 (LAN-HTTPS-Seite zu Loopback-WSS), 0.33.0 (Live-Modus), 0.32.0 (natives Windows-IL2CPP) und 0.31.0 (lokales Unity-Web HTTPS/WSS) sind abgenommen. T4/T5: Safari und weitere Plattformen gesondert. T2.4 bleibt für macOS ARM64 offen, bis Bolo und eine bestätigte Wiederholung vorliegen. Linux-Installationspaket, Signierung und CI folgen mit T6. Geplante Modi/Plattformen nicht als abgenommen bezeichnen.
+0.35.1 (`0172c6e`) behebt macOS-/WebKit-Befunde zu 0.35.0. 0.35.0 (Playwright Firefox), 0.34.0 (LAN-HTTPS-Seite zu Loopback-WSS), 0.33.0 (Live-Modus), 0.32.0 (natives Windows-IL2CPP) und 0.31.0 (lokales Unity-Web HTTPS/WSS) sind abgenommen. T4/T5: Safari und weitere Plattformen gesondert. Nachtrag 24.12.2026: Externer Safari-/macOS-ARM64-Nachtest und Bolo-Prozesslauf für 0.35.1 liegen vor (siehe HANDOVER); keine pauschale Abnahme für weitere Fassungen oder Geräte. Linux-Installationspaket, Signierung und CI folgen mit T6. Geplante Modi/Plattformen nicht als abgenommen bezeichnen.
 
 Öffentliche HTTPS-Zertifikate/CDN, allgemeine Teilnehmer-/Ergebnis-/Replaydienste für neue Profile und Remote bleiben gesonderte Abnahmen. C2-Unterlagen bleiben vorbereitet; externe Kontakte und Veröffentlichung benötigen weiterhin den jeweiligen Auftrag.
+
+
+## P1 · Ergänzung zu T0/T1: unabhängige native Verifikation (geplant, 21.12.2026)
+
+Bestehende Adapter, Prozesskanäle und Replays wiederverwenden. Eigenes versioniertes Verifikationsprofil für Aktionsliste, Tick, Seed, Status und kanonischen Zustandsdigest abstimmen. Abhängigkeit: portabler Spielkernel, JS/.NET/C++-Runner und gemeinsamer Zustandsvertrag. Abnahme: zwei Wiederholungen je Adapter stimmen überein; absichtlich abweichender Zustand meldet ersten Tick und Feld. Ohne µGulp ausführbar; vorhandene Gate-/Sessionrechte bleiben wirksam. Risiko: unterschiedliche Float-/Identitätsserialisierung; keine Gleichwertigkeit allein aus gleichem Endscore ableiten.
+
+## Snapshot/Restore: Befund und offener Ausbau (22.12.2026)
+
+[Codepruefung](SNAPSHOT_RESTORE.md): bestehendes predict rekonstruiert vom Anfang; Pilot-Klon und Monitorzustand sind kein allgemeiner Spielsnapshot. scan und regions bleiben vorerst im Adapter (Nutzerentscheidung). Optionalen gemeinsamen Snapshot-/Restore-Vertrag erst mit vollstaendiger Adapterserialisierung, Eingabefilterzustand, Gate-/Budgetregeln und Replay-Praefixbindung spezifizieren und unabhaengig testen. Dies ist ein Vorschlag, noch keine implementierte Funktion oder freigegebene API.
+
+## Situationsaustausch: konkreter Entwurf (22.12.2026)
+
+[Pflegequelle](../../dev/docs/situations.de-DE.src.md): `aigcf-situation/1-draft.1` um unveränderte Replay-0.2.0-Daten. Ziel über Versuch, Takt und observe-Logindex; Datei- und Beobachtungsprüfsummen getrennt; Inline-/Datei-/HTTPS-Quellen; Abbild optional und ohne neue Rechte. Drei Rotationsbeispiele einschließlich Reset und Manipulationsgegenproben lokal geprüft. Ab 0.36.0 begrenzter Validator und expliziter lokaler Dateiimport implementiert; Integration mit unabhängigem Rotationsadapter geprüft. Nächste Schritte: Format abstimmen, kontrolliertes Zielnachspielen als Hostablauf ergänzen, danach optional HTTPS und Restore mit Cache-unabhängigem verify. Keine Freigabe für Ranglisten, Echtzeit oder Mehrspieler.

@@ -348,3 +348,4 @@ import "./unity-replay.test.mjs";
 
 import "./unity-web-bridge.test.mjs";
 import "./unreal-package.test.mjs";
+import "./situation.test.mjs";

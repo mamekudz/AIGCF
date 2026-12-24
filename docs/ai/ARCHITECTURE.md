@@ -1,6 +1,6 @@
 # Architektur und Implementierungsstand
 
-Basis: Paket/Dienst 0.35.1 (19.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
+Basis: Paket/Dienst 0.36.0 (22.12.2026), Chrome-Erweiterung 0.2.4, Replay-/Vertragskern 0.2.0. **Implementiert** bedeutet vorhandener Code; es ersetzt keinen aktuellen End-to-End-Test.
 
 Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATION_CONCEPT.md) mit Codeabgleich, Protokollentwurf, Plattformmatrix und offiziellen Unity-/Unreal-Zielen; Umsetzung und Community-Abhängigkeiten in der [Roadmap](ROADMAP.md). Die nachstehende Tabelle beschreibt weiterhin den Ist-Stand.
 
@@ -8,6 +8,7 @@ Verbindliche Weiterentwicklung seit 17.12.2026: [Integrationskonzept](INTEGRATIO
 
 | Bereich | Status | Verantwortlichkeit und maßgebliche Quelle |
 | --- | --- | --- |
+| Situationsimport | Lokal implementiert, Format vorläufig | `situation.mjs`, `situation-json.mjs`, `situation-file.mjs`: strenge JSON-/Ziel-/Integritätsprüfung und expliziter Dateiimport; keine Spielausführung, HTTPS oder Restore. [Vertrag](../../dev/docs/situations.de-DE.src.md) |
 | Eingabeprofile | Lokal implementiert | `input-limits.mjs`: getrennte Achsen-, Tasten-, Rad-/Touchgrenzen, Presets und Offline-Kandidaten; optionale Replay-Profilbindung. [Konzept und Spielgrenzen](../../dev/docs/input-profiles.de-DE.src.md). Oxyd-Profil im Spieladapter, keine pauschalen Bolo-/Enginewerte |
 | Sitzungen und Dispatcher | Implementiert | `src/core.mjs`: serialisierte Spieloperationen, Adapterzustand und Lebenszyklus; [Migration](../../dev/docs/migration.de-DE.src.md) |
 | Befehlsregister, Gate, Schemas | Implementiert | `src/contract.mjs`, `extended-contract.mjs`, `gate.mjs`: erlaubte Operationen, Profile, Eingabeprüfung und Berechtigungsentzug |
