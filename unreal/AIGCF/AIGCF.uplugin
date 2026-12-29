@@ -7,15 +7,7 @@
     "Category": "AI",
     "CanContainContent": true,
     "Modules": [
-        {
-            "Name": "AIGCF",
-            "Type": "Runtime",
-            "LoadingPhase": "Default"
-        },
-        {
-            "Name": "AIGCFEditor",
-            "Type": "Editor",
-            "LoadingPhase": "Default"
-        }
+        { "Name": "AIGCF", "Type": "Runtime", "LoadingPhase": "Default" },
+        { "Name": "AIGCFEditor", "Type": "Editor", "LoadingPhase": "Default" }
     ]
 }
