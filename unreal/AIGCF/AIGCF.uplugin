@@ -1,6 +1,6 @@
 {
     "FileVersion": 3,
-    "Version": 35,
+    "Version": 36,
     "VersionName": "0.36.1",
     "FriendlyName": "AIGCF Grid Integration",
     "Description": "Local authenticated Python agent coupling and a reproducible grid example.",
