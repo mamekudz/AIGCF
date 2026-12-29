@@ -1,6 +1,25 @@
 [
     {
         "main": 0,
+        "minor": 36,
+        "revision": 1,
+        "date": "2026-12-29 21:27",
+        "info": [
+            "Update converter references to µJS2XXL and gulp-mu-js2xxl; preserve historical compatibility evidence.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 36,
+        "revision": 0,
+        "info": [
+            "Validate draft situation envelopes, target references and selected replay file integrity with bounded strict JSON parsing.<context=\"release note\"/>",
+            "Import explicitly selected local situation and replay files without network access, restore or implicit replay execution.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-22 18:08"
+    },
+    {
+        "main": 0,
         "minor": 35,
         "revision": 1,
         "info": [

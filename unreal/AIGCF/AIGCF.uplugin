@@ -1,13 +1,21 @@
 {
     "FileVersion": 3,
     "Version": 35,
-    "VersionName": "0.35.1",
+    "VersionName": "0.36.1",
     "FriendlyName": "AIGCF Grid Integration",
     "Description": "Local authenticated Python agent coupling and a reproducible grid example.",
     "Category": "AI",
     "CanContainContent": true,
     "Modules": [
-        { "Name": "AIGCF", "Type": "Runtime", "LoadingPhase": "Default" },
-        { "Name": "AIGCFEditor", "Type": "Editor", "LoadingPhase": "Default" }
+        {
+            "Name": "AIGCF",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        },
+        {
+            "Name": "AIGCFEditor",
+            "Type": "Editor",
+            "LoadingPhase": "Default"
+        }
     ]
 }
