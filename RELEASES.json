@@ -1,403 +1,403 @@
 [
-        {
-                "main": 0,
-                "minor": 36,
-                "revision": 1,
-                "date": "2026-12-29 21:27",
-                "info": [
-                        "Update converter references to µJS2XXL and gulp-mu-js2xxl; preserve historical compatibility evidence.<context=\"release note\"/>"
-                ]
-        },
-        {
-                "main": 0,
-                "minor": 36,
-                "revision": 0,
-                "info": [
-                        "Validate draft situation envelopes, target references and selected replay file integrity with bounded strict JSON parsing.<context=\"release note\"/>",
-                        "Import explicitly selected local situation and replay files without network access, restore or implicit replay execution.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-22 18:08"
-        },
-        {
-                "main": 0,
-                "minor": 35,
-                "revision": 1,
-                "info": [
-                        "Create local HTTPS certificates with the system OpenSSL outside Windows and keep the WSL helper on Windows.<context=\"release note\"/>",
-                        "Accept loopback wss URLs in the browser coupling client so HTTPS pages can connect from WebKit.<context=\"release note\"/>",
-                        "Ignore operating-system directory links when checking private publication paths.<context=\"release note\"/>",
-                        "Read skip results through the TAP reporter and give the oversized process handshake a longer startup limit.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-19 12:51"
-        },
-        {
-                "main": 0,
-                "minor": 35,
-                "revision": 0,
-                "info": [
-                        "Accept the Unity WebGL grid reference in Playwright Firefox over local HTTP, loopback HTTPS and a LAN HTTPS page origin.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-19 09:52"
-        },
-        {
-                "main": 0,
-                "minor": 34,
-                "revision": 0,
-                "info": [
-                        "Accept Unity WebGL from a foreign HTTPS page origin with loopback WSS coupling and verified diagnostic replays.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-19 09:46"
-        },
-        {
-                "main": 0,
-                "minor": 33,
-                "revision": 0,
-                "info": [
-                        "Add engine-clock live mode for the shared grid in Unity and Unreal with verified deadline handling.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-19 01:05"
-        },
-        {
-                "main": 0,
-                "minor": 32,
-                "revision": 0,
-                "info": [
-                        "Add native Windows IL2CPP player acceptance with automated grid runs and verified diagnostic replays.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-19 00:48"
-        },
-        {
-                "main": 0,
-                "minor": 31,
-                "revision": 0,
-                "info": [
-                        "Add local HTTPS Unity Web serving with WSS coupling and a verified loopback TLS acceptance.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-18 23:59"
-        },
-        {
-                "main": 0,
-                "minor": 30,
-                "revision": 0,
-                "info": [
-                        "Add Unreal multi-window PIE acceptance with isolated GameInstance sessions and verified grid replays.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-18 23:45"
-        },
-        {
-                "main": 0,
-                "minor": 29,
-                "revision": 0,
-                "info": [
-                        "Add the Linux x64 WSL acceptance for the shared grid, loopback browser and Bolo process run.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-18 23:30"
-        },
-        {
-                "main": 0,
-                "minor": 28,
-                "revision": 0,
-                "info": [
-                        "Add the visible Unreal grid sample and packaged Windows game with rendered replay export.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 18:52"
-        },
-        {
-                "main": 0,
-                "minor": 27,
-                "revision": 0,
-                "info": [
-                        "Add the Unreal C++ and Blueprint grid integration with the shared Python bot and independent replay verification.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 18:51"
-        },
-        {
-                "main": 0,
-                "minor": 26,
-                "revision": 0,
-                "info": [
-                        "Add the Unity WebGL bridge with authenticated browser coupling and verified grid replay downloads.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 15:20"
-        },
-        {
-                "main": 0,
-                "minor": 25,
-                "revision": 0,
-                "info": [
-                        "Add the Windows Unity player build and verified grid replay export.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 15:19"
-        },
-        {
-                "main": 0,
-                "minor": 24,
-                "revision": 0,
-                "info": [
-                        "Add the Unity C# package and shared Python grid conformance scene.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 15:18"
-        },
-        {
-                "main": 0,
-                "minor": 23,
-                "revision": 0,
-                "info": [
-                        "Add versioned game profiles, capability negotiation, seed policies and a shared vector-grid conformance task for future engine integrations.<context=\"release note\"/>",
-                        "Add explicit local browser pairing with origin-bound single-use grants, registered agents, episode isolation and revocation.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 15:17"
-        },
-        {
-                "main": 0,
-                "minor": 22,
-                "revision": 0,
-                "info": [
-                        "Add a local, versioned external-agent process interface with bounded frames, correlated episodes, timeouts and owned-process shutdown.<context=\"release note\"/>",
-                        "Verify the existing Python Bolo policy through the process interface with repeated runs and replay checks.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 15:16"
-        },
-        {
-                "main": 0,
-                "minor": 21,
-                "revision": 0,
-                "info": [
-                        "Add game-defined input presets, independent analog, digital, wheel and touch limits, and offline replay-based profile proposals.<context=\"release note\"/>",
-                        "Record optional adapter-owned input profiles in replay divisions and reject mismatched profiles while retaining unprofiled adapters.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 15:15"
-        },
-        {
-                "main": 0,
-                "minor": 20,
-                "revision": 0,
-                "info": [
-                        "Prepare reproducible separate AIGCF and Bolo tester packages with verified installation into a fresh workspace.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 10:25"
-        },
-        {
-                "main": 0,
-                "minor": 19,
-                "revision": 0,
-                "info": [
-                        "Add a reproducible Bolo reference run with a Python practice bot, replay verification and an English quickstart.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 10:24"
-        },
-        {
-                "main": 0,
-                "minor": 18,
-                "revision": 0,
-                "info": [
-                        "Bound proxy connection and response waits without replaying commands, and honor validated adapter session budgets.<context=\"release note\"/>",
-                        "Pass isolated session specifications to adapters, report MCP implementation versions and provide a standalone rotation example.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 10:23"
-        },
-        {
-                "main": 0,
-                "minor": 17,
-                "revision": 2,
-                "info": [
-                        "Recover permitted operations after failed revocation cleanup and retain cleanup diagnostics.<context=\"release note\"/>",
-                        "Use adapter-neutral scheduled steps, reject incomplete replay profiles early, update ws and skip optional pilot tests without game references.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-17 10:13"
-        },
-        {
-                "main": 0,
-                "minor": 17,
-                "revision": 1,
-                "info": [
-                        "Repair native tab bridge reinjection after extension updates and report when a legacy tab requires reloading.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 17:42"
-        },
-        {
-                "main": 0,
-                "minor": 17,
-                "revision": 0,
-                "info": [
-                        "Add the offline-trained Bolo model to the standalone native service with explicit agent selection and validated obstacle and motion observations.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 16:48"
-        },
-        {
-                "main": 0,
-                "minor": 16,
-                "revision": 1,
-                "info": [
-                        "Fix Windows native host registration with resolved physical paths and add verified installation repair.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 16:32"
-        },
-        {
-                "main": 0,
-                "minor": 16,
-                "revision": 0,
-                "info": [
-                        "Prepare a standalone Windows native AI service, explicit connection diagnostics, the public Bolo adapter and Chrome Web Store beta artifacts.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 16:12"
-        },
-        {
-                "main": 0,
-                "minor": 15,
-                "revision": 0,
-                "info": [
-                        "Add an opt-in Bolo Native Messaging pilot with a local agent host, bounded messages and control release on disconnect.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 16:12"
-        },
-        {
-                "main": 0,
-                "minor": 14,
-                "revision": 1,
-                "info": [
-                        "Restrict dashboard discovery to the root gulpfile and support a local NAS target with a read-only backup preview.<context=\"release note\"/>",
-                        "Use the white project logo for better contrast in the dark dashboard.<context=\"release note\"/>",
-                        "Document the verified ÂµGulp Ready development workflow and add the official README badge.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 14,
-                "revision": 0,
-                "info": [
-                        "Add isolated Bolo counterfactual action checks, motion observations and learned maneuver selection with held-out browser evaluation.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 13,
-                "revision": 0,
-                "info": [
-                        "Export the experimental Bolo model policy and observation adapter for reproducible browser integration from the installed package.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 12,
-                "revision": 0,
-                "info": [
-                        "Add targeted Bolo failure-window sampling and weighted corrective retraining with fresh held-out comparisons.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 11,
-                "revision": 0,
-                "info": [
-                        "Add obstacle clearance and causal stall observations, corrective Bolo demonstrations and retraining evaluated on fresh held-out seeds.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 10,
-                "revision": 0,
-                "info": [
-                        "Add verified Bolo replay training examples, an initial behavioral-cloning model pipeline, held-out rulebot comparisons and a portable browser worker.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 9,
-                "revision": 0,
-                "info": [
-                        "Add local Bolo replay analysis using the original playback engine, repeatability checks, loss windows and explicit training-data limitations.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 13:47"
-        },
-        {
-                "main": 0,
-                "minor": 8,
-                "revision": 1,
-                "info": [
-                        "Allow browser adapters to consume the unexpired portion of delayed worker actions without extending their validity.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:50"
-        },
-        {
-                "main": 0,
-                "minor": 8,
-                "revision": 0,
-                "info": [
-                        "Integrate Bolo and Oxyd Classics through local AIGCF package dependencies while retaining game-specific extensions.<context=\"release note\"/>",
-                        "Expose narrow host extension points for compatible replay analysis, clocks and local read-only views.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:32"
-        },
-        {
-                "main": 0,
-                "minor": 7,
-                "revision": 0,
-                "info": [
-                        "Add a local Bolo browser pilot using frozen tracking rules, limited observations and worker lifecycle controls.<context=\"release note\"/>",
-                        "Add separate preparation and commit/push tasks for approved internal concepts in a verified private repository.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:32"
-        },
-        {
-                "main": 0,
-                "minor": 6,
-                "revision": 0,
-                "info": [
-                        "Add adapter-driven realtime scheduling, simulation and elapsed-time measurements, and engine-neutral planning.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:32"
-        },
-        {
-                "main": 0,
-                "minor": 5,
-                "revision": 0,
-                "info": [
-                        "Add the shared standard-library Python client with generated commands and cross-transport integration checks.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:32"
-        },
-        {
-                "main": 0,
-                "minor": 4,
-                "revision": 0,
-                "info": [
-                        "Add shared local REST, WebSocket and MCP stdio transports with compatible proxy connections and lifecycle checks.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:32"
-        },
-        {
-                "main": 0,
-                "minor": 3,
-                "revision": 0,
-                "info": [
-                        "Extract step-based challenge sessions, permissions, contracts, replay verification and practice reports from OxydClassics.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 11:32"
-        },
-        {
-                "main": 0,
-                "minor": 2,
-                "revision": 0,
-                "info": [
-                        "Define the migration of reusable AI Challenge functionality from OxydClassics and add the German handbook foundation.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 10:14"
-        },
-        {
-                "main": 0,
-                "minor": 1,
-                "revision": 0,
-                "info": [
-                        "Establish the project conventions, reproducible documentation, local checks and guarded publication tasks.<context=\"release note\"/>",
-                        "Add a geometric SVG logo in two colors and matching black and white editions.<context=\"release note\"/>"
-                ],
-                "date": "2026-12-16 10:14"
-        }
+    {
+        "main": 0,
+        "minor": 36,
+        "revision": 1,
+        "date": "2026-12-29 21:27",
+        "info": [
+            "Update converter references to µJS2XXL and gulp-mu-js2xxl; preserve historical compatibility evidence.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 0,
+        "minor": 36,
+        "revision": 0,
+        "info": [
+            "Validate draft situation envelopes, target references and selected replay file integrity with bounded strict JSON parsing.<context=\"release note\"/>",
+            "Import explicitly selected local situation and replay files without network access, restore or implicit replay execution.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-22 18:08"
+    },
+    {
+        "main": 0,
+        "minor": 35,
+        "revision": 1,
+        "info": [
+            "Create local HTTPS certificates with the system OpenSSL outside Windows and keep the WSL helper on Windows.<context=\"release note\"/>",
+            "Accept loopback wss URLs in the browser coupling client so HTTPS pages can connect from WebKit.<context=\"release note\"/>",
+            "Ignore operating-system directory links when checking private publication paths.<context=\"release note\"/>",
+            "Read skip results through the TAP reporter and give the oversized process handshake a longer startup limit.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 12:51"
+    },
+    {
+        "main": 0,
+        "minor": 35,
+        "revision": 0,
+        "info": [
+            "Accept the Unity WebGL grid reference in Playwright Firefox over local HTTP, loopback HTTPS and a LAN HTTPS page origin.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 09:52"
+    },
+    {
+        "main": 0,
+        "minor": 34,
+        "revision": 0,
+        "info": [
+            "Accept Unity WebGL from a foreign HTTPS page origin with loopback WSS coupling and verified diagnostic replays.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 09:46"
+    },
+    {
+        "main": 0,
+        "minor": 33,
+        "revision": 0,
+        "info": [
+            "Add engine-clock live mode for the shared grid in Unity and Unreal with verified deadline handling.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 01:05"
+    },
+    {
+        "main": 0,
+        "minor": 32,
+        "revision": 0,
+        "info": [
+            "Add native Windows IL2CPP player acceptance with automated grid runs and verified diagnostic replays.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-19 00:48"
+    },
+    {
+        "main": 0,
+        "minor": 31,
+        "revision": 0,
+        "info": [
+            "Add local HTTPS Unity Web serving with WSS coupling and a verified loopback TLS acceptance.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-18 23:59"
+    },
+    {
+        "main": 0,
+        "minor": 30,
+        "revision": 0,
+        "info": [
+            "Add Unreal multi-window PIE acceptance with isolated GameInstance sessions and verified grid replays.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-18 23:45"
+    },
+    {
+        "main": 0,
+        "minor": 29,
+        "revision": 0,
+        "info": [
+            "Add the Linux x64 WSL acceptance for the shared grid, loopback browser and Bolo process run.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-18 23:30"
+    },
+    {
+        "main": 0,
+        "minor": 28,
+        "revision": 0,
+        "info": [
+            "Add the visible Unreal grid sample and packaged Windows game with rendered replay export.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 18:52"
+    },
+    {
+        "main": 0,
+        "minor": 27,
+        "revision": 0,
+        "info": [
+            "Add the Unreal C++ and Blueprint grid integration with the shared Python bot and independent replay verification.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 18:51"
+    },
+    {
+        "main": 0,
+        "minor": 26,
+        "revision": 0,
+        "info": [
+            "Add the Unity WebGL bridge with authenticated browser coupling and verified grid replay downloads.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:20"
+    },
+    {
+        "main": 0,
+        "minor": 25,
+        "revision": 0,
+        "info": [
+            "Add the Windows Unity player build and verified grid replay export.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:19"
+    },
+    {
+        "main": 0,
+        "minor": 24,
+        "revision": 0,
+        "info": [
+            "Add the Unity C# package and shared Python grid conformance scene.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:18"
+    },
+    {
+        "main": 0,
+        "minor": 23,
+        "revision": 0,
+        "info": [
+            "Add versioned game profiles, capability negotiation, seed policies and a shared vector-grid conformance task for future engine integrations.<context=\"release note\"/>",
+            "Add explicit local browser pairing with origin-bound single-use grants, registered agents, episode isolation and revocation.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:17"
+    },
+    {
+        "main": 0,
+        "minor": 22,
+        "revision": 0,
+        "info": [
+            "Add a local, versioned external-agent process interface with bounded frames, correlated episodes, timeouts and owned-process shutdown.<context=\"release note\"/>",
+            "Verify the existing Python Bolo policy through the process interface with repeated runs and replay checks.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:16"
+    },
+    {
+        "main": 0,
+        "minor": 21,
+        "revision": 0,
+        "info": [
+            "Add game-defined input presets, independent analog, digital, wheel and touch limits, and offline replay-based profile proposals.<context=\"release note\"/>",
+            "Record optional adapter-owned input profiles in replay divisions and reject mismatched profiles while retaining unprofiled adapters.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 15:15"
+    },
+    {
+        "main": 0,
+        "minor": 20,
+        "revision": 0,
+        "info": [
+            "Prepare reproducible separate AIGCF and Bolo tester packages with verified installation into a fresh workspace.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 10:25"
+    },
+    {
+        "main": 0,
+        "minor": 19,
+        "revision": 0,
+        "info": [
+            "Add a reproducible Bolo reference run with a Python practice bot, replay verification and an English quickstart.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 10:24"
+    },
+    {
+        "main": 0,
+        "minor": 18,
+        "revision": 0,
+        "info": [
+            "Bound proxy connection and response waits without replaying commands, and honor validated adapter session budgets.<context=\"release note\"/>",
+            "Pass isolated session specifications to adapters, report MCP implementation versions and provide a standalone rotation example.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 10:23"
+    },
+    {
+        "main": 0,
+        "minor": 17,
+        "revision": 2,
+        "info": [
+            "Recover permitted operations after failed revocation cleanup and retain cleanup diagnostics.<context=\"release note\"/>",
+            "Use adapter-neutral scheduled steps, reject incomplete replay profiles early, update ws and skip optional pilot tests without game references.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-17 10:13"
+    },
+    {
+        "main": 0,
+        "minor": 17,
+        "revision": 1,
+        "info": [
+            "Repair native tab bridge reinjection after extension updates and report when a legacy tab requires reloading.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 17:42"
+    },
+    {
+        "main": 0,
+        "minor": 17,
+        "revision": 0,
+        "info": [
+            "Add the offline-trained Bolo model to the standalone native service with explicit agent selection and validated obstacle and motion observations.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:48"
+    },
+    {
+        "main": 0,
+        "minor": 16,
+        "revision": 1,
+        "info": [
+            "Fix Windows native host registration with resolved physical paths and add verified installation repair.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:32"
+    },
+    {
+        "main": 0,
+        "minor": 16,
+        "revision": 0,
+        "info": [
+            "Prepare a standalone Windows native AI service, explicit connection diagnostics, the public Bolo adapter and Chrome Web Store beta artifacts.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:12"
+    },
+    {
+        "main": 0,
+        "minor": 15,
+        "revision": 0,
+        "info": [
+            "Add an opt-in Bolo Native Messaging pilot with a local agent host, bounded messages and control release on disconnect.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:12"
+    },
+    {
+        "main": 0,
+        "minor": 14,
+        "revision": 1,
+        "info": [
+            "Restrict dashboard discovery to the root gulpfile and support a local NAS target with a read-only backup preview.<context=\"release note\"/>",
+            "Use the white project logo for better contrast in the dark dashboard.<context=\"release note\"/>",
+            "Document the verified ÂµGulp Ready development workflow and add the official README badge.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 14,
+        "revision": 0,
+        "info": [
+            "Add isolated Bolo counterfactual action checks, motion observations and learned maneuver selection with held-out browser evaluation.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 13,
+        "revision": 0,
+        "info": [
+            "Export the experimental Bolo model policy and observation adapter for reproducible browser integration from the installed package.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 12,
+        "revision": 0,
+        "info": [
+            "Add targeted Bolo failure-window sampling and weighted corrective retraining with fresh held-out comparisons.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 11,
+        "revision": 0,
+        "info": [
+            "Add obstacle clearance and causal stall observations, corrective Bolo demonstrations and retraining evaluated on fresh held-out seeds.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 10,
+        "revision": 0,
+        "info": [
+            "Add verified Bolo replay training examples, an initial behavioral-cloning model pipeline, held-out rulebot comparisons and a portable browser worker.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 9,
+        "revision": 0,
+        "info": [
+            "Add local Bolo replay analysis using the original playback engine, repeatability checks, loss windows and explicit training-data limitations.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 13:47"
+    },
+    {
+        "main": 0,
+        "minor": 8,
+        "revision": 1,
+        "info": [
+            "Allow browser adapters to consume the unexpired portion of delayed worker actions without extending their validity.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:50"
+    },
+    {
+        "main": 0,
+        "minor": 8,
+        "revision": 0,
+        "info": [
+            "Integrate Bolo and Oxyd Classics through local AIGCF package dependencies while retaining game-specific extensions.<context=\"release note\"/>",
+            "Expose narrow host extension points for compatible replay analysis, clocks and local read-only views.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:32"
+    },
+    {
+        "main": 0,
+        "minor": 7,
+        "revision": 0,
+        "info": [
+            "Add a local Bolo browser pilot using frozen tracking rules, limited observations and worker lifecycle controls.<context=\"release note\"/>",
+            "Add separate preparation and commit/push tasks for approved internal concepts in a verified private repository.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:32"
+    },
+    {
+        "main": 0,
+        "minor": 6,
+        "revision": 0,
+        "info": [
+            "Add adapter-driven realtime scheduling, simulation and elapsed-time measurements, and engine-neutral planning.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:32"
+    },
+    {
+        "main": 0,
+        "minor": 5,
+        "revision": 0,
+        "info": [
+            "Add the shared standard-library Python client with generated commands and cross-transport integration checks.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:32"
+    },
+    {
+        "main": 0,
+        "minor": 4,
+        "revision": 0,
+        "info": [
+            "Add shared local REST, WebSocket and MCP stdio transports with compatible proxy connections and lifecycle checks.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:32"
+    },
+    {
+        "main": 0,
+        "minor": 3,
+        "revision": 0,
+        "info": [
+            "Extract step-based challenge sessions, permissions, contracts, replay verification and practice reports from OxydClassics.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 11:32"
+    },
+    {
+        "main": 0,
+        "minor": 2,
+        "revision": 0,
+        "info": [
+            "Define the migration of reusable AI Challenge functionality from OxydClassics and add the German handbook foundation.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 10:14"
+    },
+    {
+        "main": 0,
+        "minor": 1,
+        "revision": 0,
+        "info": [
+            "Establish the project conventions, reproducible documentation, local checks and guarded publication tasks.<context=\"release note\"/>",
+            "Add a geometric SVG logo in two colors and matching black and white editions.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 10:14"
+    }
 ]
